@@ -1,0 +1,282 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Genesis to Today</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: course home. Links to every course page up top, then hash views for the map and each running thread. Same tokens as the units. */
+:root{
+  --bg:#F2F4F8; --surface:#FFFFFF; --ink:#16213A; --muted:#566079; --line:#D6DCE7;
+  --tek:#2645A6; --tek-soft:#E2E8F8; --olive:#5E5C12; --olive-soft:#EFEED6; --wine:#8E2A37; --wine-soft:#F6E5E7; --ok:#1F6B43; --ok-soft:#E1F1E7; --pink:#8A2D63; --pink-soft:#F7E6F0;
+  --display:"Frank Ruhl Libre", "Times New Roman", serif;
+  --body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0E1322;--surface:#161D31;--ink:#E5E9F2;--muted:#9AA3BA;--line:#2A3350;--tek:#91A9F2;--tek-soft:#1D2950;--olive:#D2CF83;--olive-soft:#2A2A16;--wine:#EE9AA5;--wine-soft:#3A1C22;--ok:#86D3A6;--ok-soft:#163323;--pink:#F0A6CF;--pink-soft:#3A1A2D;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1322;--surface:#161D31;--ink:#E5E9F2;--muted:#9AA3BA;--line:#2A3350;--tek:#91A9F2;--tek-soft:#1D2950;--olive:#D2CF83;--olive-soft:#2A2A16;--wine:#EE9AA5;--wine-soft:#3A1C22;--ok:#86D3A6;--ok-soft:#163323;--pink:#F0A6CF;--pink-soft:#3A1A2D;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:760px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,7vw,44px)} h2{font-size:clamp(24px,5vw,30px)} h3{font-size:19px}
+p{margin:0}
+a{color:var(--tek);text-underline-offset:3px}
+.mono{font-family:var(--mono);font-size:12px}
+.eyebrow,.label{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px;margin-bottom:22px}
+.brand{font-family:var(--display);font-size:18px;text-decoration:none;color:var(--ink)}
+nav.tabsnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:8px}
+nav.tabsnav a{flex:none;font-family:var(--mono);font-size:12px;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--surface)}
+nav.tabsnav a.on{background:var(--tek);color:var(--surface);border-color:var(--tek)}
+section{display:flex;flex-direction:column;gap:18px}
+.lede{font-size:18px;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.pages a{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.pages a b{font-family:var(--display);font-weight:500;font-size:18px}
+.pages a span{font-size:13px;color:var(--muted)}
+.pages a.soon{border-style:dashed;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chips button.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+details.unit{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+details.unit summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center}
+details.unit summary::-webkit-details-marker{display:none}
+details.unit .n{font-family:var(--mono);font-size:13px;color:var(--muted)}
+details.unit .t{font-family:var(--display);font-size:19px}
+details.unit .d{font-size:13px;color:var(--muted)}
+details.unit[open] summary{border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:120px minmax(0,1fr);gap:0}
+.grid>div{padding:9px 16px;border-bottom:1px solid var(--line);font-size:15px}
+.grid>div:nth-child(odd){font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:12px}
+.grid>div:nth-last-child(-n+2){border-bottom:none}
+@media (max-width:480px){.grid{grid-template-columns:1fr}.grid>div:nth-child(odd){border-bottom:none;padding-bottom:0}}
+.w{color:var(--pink);font-weight:500}
+.badge{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.b-ready{background:var(--ok-soft);color:var(--ok)} .b-soon{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.b-sup{background:var(--ok-soft);color:var(--ok)} .b-comp{background:var(--wine-soft);color:var(--wine)} .b-deb{background:var(--olive-soft);color:var(--olive)}
+.b-exp{background:var(--tek-soft);color:var(--tek)} .b-trad{background:var(--olive-soft);color:var(--olive)}
+.b-faith{background:var(--tek-soft);color:var(--tek)} .b-schol{background:var(--olive-soft);color:var(--olive)} .b-crit{background:var(--wine-soft);color:var(--wine)} .b-tool{background:var(--ok-soft);color:var(--ok)}
+.b-w{background:var(--pink-soft);color:var(--pink)}
+.chain{position:relative;display:flex;flex-direction:column;gap:12px;padding-left:26px}
+.chain::before{content:"";position:absolute;left:9px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.link{position:relative}
+.link::before{content:"";position:absolute;left:-23px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--surface);border:3px solid var(--tek)}
+.link.lds::before{border-color:var(--wine)}
+.link.side::before{border-color:var(--olive);border-style:dashed}
+.kv{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 10px;font-size:15px}
+.kv span:nth-child(odd){font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-top:3px}
+.refs{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.list{display:flex;flex-direction:column;gap:10px}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.person{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-size:14px}
+.person b{font-family:var(--display);font-size:17px;font-weight:500}
+.person.w{border-color:var(--pink)}
+.person.met{background:var(--tek-soft);border-color:var(--tek)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:var(--muted);align-items:center}
+.note{font-size:14px;color:var(--muted)}
+.sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.side{border-radius:8px;padding:12px 14px;font-size:15px;display:flex;flex-direction:column;gap:6px}
+.side.f{background:var(--tek-soft)} .side.c{background:var(--olive-soft)}
+.side b{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.side.f b{color:var(--tek)} .side.c b{color:var(--olive)}
+.scroll{overflow-x:auto}
+svg text{font-family:var(--body)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--tek);outline-offset:2px}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="#map">Genesis to Today</a>
+  <nav class="tabsnav" id="nav"></nav>
+</header>
+<main id="views"></main>
+</div>
+
+<script>
+const U0="unit0.html",U1="unit1.html",LEDGER="law-ledger.html",REVIEW="review.html";
+const W=n=>`<span class="w">${n}</span>`;
+
+const UNITS=[
+ {n:0,t:"How to read and think like a Jew",d:"Foundations",ready:1,scr:"How the canons formed; the Jewish library",ppl:`Ezra, Tyndale, Philo, Jerome, Plato, Akiva, Hillel and Shammai, ${W("Beruriah")}, Spinoza`,cov:"What a covenant is",tem:"Synagogue as \"small sanctuary\"",chr:"Alpha and Omega; Jesus as interpreter of Torah",ev:"Dead Sea Scrolls; Leningrad Codex",lang:"Hebrew letters, vowels, roots, prefixes, Genesis 1:1",mind:"Athens vs. Jerusalem; body and soul; wrestling with God; critical methods",life:"Shabbat, the Hebrew year, Torah scrolls, Daf Yomi",world:"Vedas, Homer, Confucius; Greek philosophy"},
+ {n:1,t:"Creation to the patriarchs",d:"Beginnings to c. 1700 BC",ready:1,scr:"Genesis 1–50 · Moses 1–8 · Abraham 1–5 · 1 Enoch and Jubilees (selections)",ppl:`Adam, ${W("Eve")}, Enoch, Noah, Abraham, ${W("Sarah")}, ${W("Hagar")}, Isaac, ${W("Rebekah")}, Jacob, ${W("Rachel")}, ${W("Leah")}, ${W("Tamar")}, Joseph`,cov:"Adam, Noah, Abraham",tem:"Eden as the first sanctuary; Bethel; Moriah",chr:"Adam, Abel's offering, Isaac on Moriah, Melchizedek, Joseph",ev:"Mesopotamian flood stories; patriarch customs; the camel question",lang:"Hebrew verbs: the narrative \"and he said\" form",mind:"Story over system; names that mean something",life:"Circumcision (brit milah); hospitality; blessings from parents",world:"Sumer, Egypt's pyramids, Hammurabi. Islam's view of Abraham and Ishmael"},
+ {n:2,t:"Moses, Exodus, and the Law",d:"c. 1500–1200 BC",scr:"Exodus–Deuteronomy",ppl:`Moses, ${W("Miriam")}, Aaron, ${W("Jochebed")}, ${W("Shiphrah and Puah")}, ${W("Zipporah")}, Jethro, Joshua, Balaam`,cov:"Sinai",tem:"The Tabernacle",chr:"Passover lamb, manna, the struck rock, bronze serpent, Yom Kippur, a prophet like Moses",ev:"Merneptah Stele; the Exodus debate; Ketef Hinnom amulets",lang:"Verb stems (binyanim); the Ten Words in Hebrew",mind:"Law as love; holiness as separation",life:"Passover seder, Shavuot, Sukkot, Yom Kippur, kosher, tzitzit, mezuzah",world:"New Kingdom Egypt; Bronze Age collapse; Shang China"},
+ {n:3,t:"Judges and kings",d:"c. 1200–930 BC",scr:"Joshua–2 Samuel · 1 Kings 1–11 · Ruth · Psalms · Proverbs",ppl:`Joshua, ${W("Rahab")}, ${W("Deborah")}, Gideon, Samson, ${W("Ruth")}, ${W("Naomi")}, ${W("Hannah")}, Samuel, Saul, David, ${W("Abigail")}, ${W("Bathsheba")}, Solomon`,cov:"David",tem:"Shiloh; Solomon's Temple",chr:"Boaz the redeemer; David the shepherd-king",ev:"Tel Dan Stele; Khirbet Qeiyafa; how big was David's kingdom?",lang:"Hebrew poetry in the original",mind:"Wisdom literature; kingship under God",life:"Psalms in Jewish prayer; Tu BiShvat",world:"Phoenician alphabet; Olmecs; Zhou dynasty"},
+ {n:4,t:"Prophets, exile, and Lehi",d:"930–539 BC",scr:"1 Kings 12–2 Kings · Isaiah · Jeremiah · Lamentations · Ezekiel · Daniel · minor prophets · 1 Nephi–Omni",ppl:`Elijah, Elisha, ${W("Jezebel")}, ${W("the widow of Zarephath")}, Jonah, Hosea, Amos, Isaiah, Hezekiah, ${W("Huldah")}, Josiah, Jeremiah, Ezekiel, Daniel, Lehi, ${W("Sariah")}, Nephi, Laman, Jacob`,cov:"The promised New Covenant",tem:"First Temple destroyed (586 BC); Ezekiel's temple; Nephi's temple",chr:"Immanuel; Isaiah 53; Jonah's three days; Nephi's vision of Christ",ev:"Mesha Stele; Siloam inscription; Sennacherib's prism; Lachish letters; Nahom altars; Second Isaiah",lang:"Aramaic begins: Daniel 2–7, Jeremiah 10:11",mind:"Prophetic protest; lament",life:"Tisha B'Av; the synagogue born in exile",world:"Assyria, Babylon; Buddha, Confucius, Laozi; Greek city-states"},
+ {n:5,t:"Second Temple Judaism and the Apocrypha",d:"539 BC–4 BC",scr:"Ezra · Nehemiah · Esther · Haggai · Zechariah · Malachi · 1–2 Maccabees · Sirach · Wisdom · Tobit · Judith · Dead Sea Scrolls · Mosiah–Helaman",ppl:`Ezra, Nehemiah, ${W("Esther")}, Mordecai, ${W("Judith")}, Judah Maccabee, Hillel, Shammai; King Benjamin, Abinadi, Alma, Ammon, ${W("Abish")}, Captain Moroni, ${W("the mothers of the stripling warriors")}, Samuel the Lamanite`,cov:"Covenant renewal (Nehemiah 9–10; Mosiah 5)",tem:"Second Temple; Hanukkah rededication; Herod's expansion",chr:"Messianic hopes; Abinadi's testimony",ev:"Cyrus Cylinder; Elephantine papyri; Qumran",lang:"Koine Greek begins with the Septuagint",mind:"Hellenism vs. Torah; Pharisees, Sadducees, Essenes",life:"Hanukkah, Purim, synagogue worship",world:"Persia, Alexander, Rome rises, Han China, Ashoka"},
+ {n:6,t:"Jesus of Nazareth",d:"c. 4 BC–AD 33",scr:"Matthew · Mark · Luke · John · 3 Nephi",ppl:`${W("Mary")}, Joseph, ${W("Elisabeth")}, John the Baptist, Peter, ${W("Mary Magdalene")}, ${W("Martha and Mary")}, ${W("the Samaritan woman")}, Nicodemus, Caiaphas, Pilate, Judas`,cov:"The New Covenant at the Last Supper",tem:"Herod's Temple; \"destroy this temple\"; 3 Nephi at the temple in Bountiful",chr:"His life, personality, teachings, death, and resurrection; the case for and against",ev:"Pilate Stone; Caiaphas ossuary; Pool of Siloam; Josephus and Tacitus",lang:"Jesus' Aramaic words; Greek of the Gospels",mind:"Jesus as a Jewish rabbi",life:"Passover in Jesus' time; Sabbath controversies",world:"Augustus and Tiberius; the Silk Road; Han China"},
+ {n:7,t:"Apostles and the early church",d:"AD 33–100",scr:"Acts · Paul's letters · general epistles · Revelation · 4 Nephi · Mormon · Moroni",ppl:`Peter, Paul, Stephen, James, John, ${W("Lydia")}, ${W("Priscilla")} and Aquila, ${W("Phoebe")}, ${W("Junia")}, ${W("Tabitha")}; Mormon, Moroni`,cov:"Gentiles grafted in",tem:"Temple destroyed (AD 70); the church as God's temple",chr:"The risen Lord; Paul's Christ",ev:"Gallio inscription; Arch of Titus",lang:"Reading Paul in Greek",mind:"Grace and works; Jew and Gentile",life:"Rabbinic Judaism after the Temple",world:"Nero, Pompeii, the Kushan Empire"},
+ {n:8,t:"Church fathers and the great debates",d:"AD 100–500",scr:"Apostolic Fathers · Justin · Irenaeus · Tertullian · Origen · creeds · Mishnah and Talmud",ppl:`Ignatius, Polycarp, Justin Martyr, Irenaeus, ${W("Perpetua")}, Tertullian, Origen, Arius, Athanasius, ${W("Macrina")}, Augustine, ${W("Monica")}`,cov:"Baptism and Eucharist in early theology",tem:"Jerusalem renamed Aelia Capitolina",chr:"Christology debates: Nicaea (325) and Chalcedon (451)",ev:"Nag Hammadi library; Codex Sinaiticus",lang:"Greek and Latin theology terms",mind:"Where Greek philosophy entered the creeds",life:"Mishnah and Talmud formed",world:"Constantine; fall of Rome; Gupta India",note:"The Latter-day Saint view of the Great Apostasy beside Catholic, Orthodox, and Protestant views"},
+ {n:9,t:"Middle Ages to Reformation",d:"500–1800",scr:"The Quran on Abraham, Moses, Mary, and Jesus (selections) · Rashi · Maimonides · Luther · Tyndale · KJV",ppl:`Benedict, Muhammad, Rashi, Maimonides, ${W("Hildegard of Bingen")}, Francis of Assisi, Wycliffe, Hus, Luther, ${W("Katharina von Bora")}, Tyndale, Calvin, ${W("Teresa of Ávila")}, Roger Williams`,cov:"Reformation debates on covenant and grace",tem:"Dome of the Rock (691)",chr:"Jesus in Islam: prophet and Messiah, not divine",ev:"Aleppo Codex; the printing press",lang:"Rashi's Hebrew commentary",mind:"Scholasticism; Kabbalah; sola scriptura",life:"Expulsions (1492); Kabbalah; Jewish life under Islam",world:"Rise of Islam; Crusades; Mongols; Columbus; Enlightenment"},
+ {n:10,t:"The Restoration",d:"1805–1844",scr:"Joseph Smith—History · Book of Mormon translation · D&C · Moses · Abraham · Joseph Smith Papers",ppl:`Joseph Smith, ${W("Emma Smith")}, ${W("Lucy Mack Smith")}, Oliver Cowdery, Martin Harris, Hyrum Smith, Sidney Rigdon, Brigham Young, ${W("Eliza R. Snow")}`,cov:"The new and everlasting covenant",tem:"Kirtland and Nauvoo temples",chr:"The First Vision; D&C 76; D&C 110",ev:"First Vision accounts; Book of Mormon witnesses; the Joseph Smith Papyri",lang:"Joseph Smith's Hebrew study in Kirtland",mind:"Restoration thought vs. the creeds",life:"Orson Hyde's dedication of Palestine (1841)",world:"Second Great Awakening; Industrial Revolution",note:"Hard topics from faithful and critical sources, presented fairly"},
+ {n:11,t:"Pioneers to a global church",d:"1844–today",scr:"Official Declarations 1 and 2 · D&C 138 · proclamations · Gospel Topics essays",ppl:`Brigham Young, ${W("Eliza R. Snow")}, John Taylor, Wilford Woodruff, Joseph F. Smith, Spencer W. Kimball, ${W("Chieko Okazaki")}, Gordon B. Hinckley; Theodor Herzl, ${W("Golda Meir")}`,cov:"Covenant path in a worldwide church",tem:"Hundreds of temples worldwide; the Western Wall",chr:"Christ-centered emphasis in modern teaching",ev:"Mountain Meadows; the Church's own essays",lang:"Modern Hebrew revived",mind:"Faith and modern scholarship",life:"Holocaust, Israel (1948), Judaism today",world:"World wars; decolonization; the Church in Africa, Asia, and Eastern Europe"},
+ {n:12,t:"Capstone",d:"Synthesis",scr:"Your own reading across all units",ppl:"The prophet gallery, compared",cov:"The full covenant chain",tem:"From Eden to the New Jerusalem",chr:"Your own thesis on who Jesus is",ev:"Weighing the whole case",lang:"Read Isaiah 53 and John 1 in the original",mind:"Messiah in Jewish and Christian thought",life:"Observing a Jewish holiday with understanding",world:"Master timeline of the course"}
+];
+
+const COV=[
+ {c:"",t:"Adam and the first covenant",era:"Creation",refs:"Genesis 1:28; 2:16–17 · Moses 5:5–8; 6:64–66",sign:"Sacrifice (Moses 5:5–7)",prom:"Dominion, life, and a Redeemer",obl:"Obey, sacrifice, repent",note:"Restoration scripture shows Adam baptized and taught the gospel. Genesis itself never uses the word covenant for Adam."},
+ {c:"",t:"Noah",era:"After the flood",refs:"Genesis 9:8–17 · JST Genesis 9:21–25",sign:"The rainbow",prom:"No flood will destroy all life again",obl:"Respect life; no eating blood",note:"Judaism teaches seven \"Noahide laws\" binding on all people (Talmud, Sanhedrin 56a)."},
+ {c:"",t:"Abraham",era:"c. 2000–1700 BC",refs:"Genesis 12; 15; 17; 22 · Abraham 2:9–11",sign:"Circumcision",prom:"Land, countless seed, and all nations blessed",obl:"Walk before God and be perfect (Genesis 17:1)",note:"Latter-day Saints teach that the Abrahamic covenant continues in them (Galatians 3:29; D&C 132:30)."},
+ {c:"side",t:"Ishmael, Abraham's other son",era:"c. 2000–1700 BC",refs:"Genesis 16; 17:20; 21:13–21",sign:"—",prom:"A great nation",obl:"—",note:"Genesis says the covenant passes through Isaac (17:21) but God blesses Ishmael too. Muslims trace their faith through Ishmael, and the Quran (2:127) has Abraham and Ishmael building the Kaaba."},
+ {c:"",t:"Sinai",era:"c. 1500–1200 BC",refs:"Exodus 19–24 · D&C 84:23–27",sign:"The Sabbath (Exodus 31:13)",prom:"A kingdom of priests and a holy nation",obl:"Keep the Torah",note:"Sealed with blood: \"Behold the blood of the covenant\" (Exodus 24:8). Jesus echoes it at the Last Supper."},
+ {c:"",t:"David",era:"c. 1000 BC",refs:"2 Samuel 7 · Psalm 89 · Luke 1:32–33",sign:"—",prom:"An everlasting house and throne",obl:"The king keeps God's law",note:"The root of Jewish hope for a Messiah, son of David."},
+ {c:"",t:"The New Covenant, promised",era:"c. 600 BC",refs:"Jeremiah 31:31–34 · Ezekiel 36:26",sign:"A new heart",prom:"God's law written on hearts; sins remembered no more",obl:"Know the Lord",note:"Spoken by Jeremiah while Lehi was in Jerusalem."},
+ {c:"",t:"The New Covenant, given",era:"AD 30–33",refs:"Luke 22:20 · Hebrews 8 · 3 Nephi 18",sign:"Bread and wine",prom:"Forgiveness through his blood",obl:"Remember him; keep his commandments",note:"\"This cup is the new testament in my blood\": testament and covenant are the same word in Greek."},
+ {c:"lds",t:"Baptismal covenant",era:"Book of Mormon and today",refs:"Mosiah 18:8–10 · D&C 20:37 · Moroni 4–5",sign:"Baptism; the sacrament",prom:"Redemption and his Spirit",obl:"Take his name, bear one another's burdens, serve",note:""},
+ {c:"lds",t:"Oath and covenant of the priesthood",era:"1832",refs:"D&C 84:33–44",sign:"Ordination",prom:"\"All that my Father hath\"",obl:"Magnify the calling; live by every word of God",note:""},
+ {c:"lds",t:"New and everlasting covenant",era:"1830s–1840s",refs:"D&C 22:1 · D&C 66:2 · D&C 132:4–20",sign:"Temple ordinances",prom:"Exaltation and eternal family",obl:"Abide the law of the covenant",note:"The Restoration's name for the fulness of the gospel covenant."}
+];
+
+const TEM=[
+ ["Eden","Creation","Genesis 2–3 · Ezekiel 28:13–14","Many scholars read Eden as the first sanctuary: God walks there, the entrance faces east, and cherubim guard it, just like the later Tabernacle."],
+ ["Altars of the patriarchs","c. 2000–1700 BC","Genesis 22 · Genesis 28:16–22","Jacob calls Bethel \"the house of God\" and \"the gate of heaven.\" 2 Chronicles 3:1 places Solomon's Temple on Mount Moriah."],
+ ["The Tabernacle","c. 1500–1200 BC","Exodus 25–40","A portable sanctuary. Its plan is shown above. God says, \"let them make me a sanctuary; that I may dwell among them\" (25:8)."],
+ ["Shiloh","c. 1100 BC","Joshua 18:1 · 1 Samuel 1–3","Where Hannah prayed for a son and the boy Samuel heard God call."],
+ ["Solomon's Temple","c. 960–586 BC","1 Kings 6–8 · 2 Kings 25","Built on the Tabernacle's plan in stone. Destroyed by Babylon, mourned on Tisha B'Av."],
+ ["Nephite temples","c. 570 BC–AD 34","2 Nephi 5:16 · Mosiah 2 · 3 Nephi 11","Nephi built a temple \"after the manner of the temple of Solomon.\" The risen Christ appears at the temple in Bountiful."],
+ ["Ezekiel's vision","c. 573 BC","Ezekiel 40–48","A future temple with a river flowing from it that heals the Dead Sea (Ezekiel 47)."],
+ ["Second Temple","516 BC–AD 70","Ezra 3–6 · 1 Maccabees 4 · John 2","Rebuilt after exile, rededicated at Hanukkah (164 BC), expanded by Herod from about 20 BC. Destroyed by Rome in AD 70; the Western Wall remains."],
+ ["Jesus and his people as temple","AD 30 onward","John 2:19–21 · 1 Corinthians 3:16 · Hebrews 9 · Revelation 21:22","Jesus calls his body the temple. Paul calls believers God's temple. Revelation's New Jerusalem needs no temple: God and the Lamb are its temple."],
+ ["Synagogue","After AD 70","Ezekiel 11:16 · Talmud, Megillah 29a","Rabbis called the synagogue a \"small sanctuary.\" Jews pray facing Jerusalem."],
+ ["Dome of the Rock","691","—","An Islamic shrine on the Temple Mount, where tradition places Muhammad's night journey."],
+ ["Kirtland Temple","1836","D&C 109–110","Christ, Moses, Elias, and Elijah appear during Passover week. Owned by the Community of Christ until 2024, when it passed to The Church of Jesus Christ of Latter-day Saints."],
+ ["Nauvoo Temple","1846","D&C 124","Ordinances for the living and the dead. Burned in 1848; rebuilt in 2002."],
+ ["Temples today","Present","D&C 138 · Malachi 4:5–6","Hundreds of Latter-day Saint temples worldwide. Jews still pray for the Temple's rebuilding three times a day."]
+];
+
+const CHR=[
+ ["Adam","Romans 5:14 · 1 Corinthians 15:45","\"The figure of him that was to come\"; Christ is the \"last Adam.\"",1],
+ ["Abel's offering","Genesis 4:4 · Hebrews 12:24 · Moses 5:7","A firstling of the flock, accepted by God.",1],
+ ["Isaac on Moriah","Genesis 22 · Jacob 4:5 · Hebrews 11:17–19","A father offers his only son, who carries the wood up the mountain.",1],
+ ["Melchizedek","Genesis 14:18–20 · Psalm 110:4 · Hebrews 7 · Alma 13","A priest-king of Salem who brings bread and wine.",1],
+ ["Joseph","Genesis 37–50 · Acts 7:9–14","Betrayed by his brothers for silver, he rises to save them.",0],
+ ["The Passover lamb","Exodus 12 · 1 Corinthians 5:7 · John 19:36","Spotless, no bone broken, its blood saves.",1],
+ ["Manna","Exodus 16 · John 6:31–35","Bread from heaven, given daily.",1],
+ ["The struck rock","Exodus 17:6 · 1 Corinthians 10:4","Struck, it gives living water. \"That Rock was Christ.\"",1],
+ ["The bronze serpent","Numbers 21:8–9 · John 3:14 · Helaman 8:14–15 · Alma 33:19–22","Lifted up; whoever looks, lives.",1],
+ ["A prophet like Moses","Deuteronomy 18:15 · Acts 3:22 · 3 Nephi 20:23","A lawgiver and deliverer to come.",1],
+ ["The scapegoat","Leviticus 16:20–22 · Hebrews 9","Carries the people's sins away into the wilderness.",0],
+ ["Joshua","Numbers 27:18 · Hebrews 4:8","Same name as Jesus (Yehoshua/Yeshua); leads Israel into the promised land.",0],
+ ["Boaz the redeemer","Ruth 3–4","A kinsman who redeems and marries an outsider.",0],
+ ["David the shepherd-king","Ezekiel 34:23 · John 10:11","Born in Bethlehem; shepherd and king.",1],
+ ["Jonah","Jonah 1:17 · Matthew 12:40","Three days in the depths, then delivered.",1],
+ ["The suffering servant","Isaiah 53 · Acts 8:32–35 · Mosiah 14–15","Wounded for our transgressions.",1],
+ ["The Liahona","1 Nephi 16 · Alma 37:38–45","A guide that works by faith; Alma calls it a type of Christ's words.",1],
+ ["The Temple","John 2:19–21","\"Destroy this temple, and in three days I will raise it up.\"",1]
+];
+
+const EV=[
+ ["Merneptah Stele","c. 1208 BC","Egyptian Museum, Cairo","First known mention of \"Israel\" outside the Bible, as a people in Canaan.","sup",2],
+ ["The Exodus and conquest","c. 1500–1200 BC","Sinai and Canaan","No direct archaeological record of a large Exodus or a sweeping conquest. Some scholars propose a smaller exodus; others defend the account's Egyptian details.","comp",2],
+ ["Domesticated camels","Patriarchal era","Timna and Aravah Valley","A 2014 study dated widespread camel use in Israel to about the 900s BC, later than Abraham. Others argue for earlier, limited use.","deb",1],
+ ["Ketef Hinnom amulets","c. 600 BC","Israel Museum","Silver scrolls with the priestly blessing (Numbers 6:24–26), the oldest known fragments of biblical text.","sup",2],
+ ["Tel Dan Stele","9th century BC","Israel Museum","An Aramean victory inscription mentioning the \"House of David.\"","sup",3],
+ ["Size of David's kingdom","10th century BC","Judah","Scholars debate whether David ruled a real state or a small chiefdom. Khirbet Qeiyafa is evidence on both sides.","deb",3],
+ ["Mesha Stele","c. 840 BC","Louvre","Moab's king Mesha (2 Kings 3) records his revolt against Israel and mentions Omri and YHWH.","sup",4],
+ ["Siloam inscription","c. 700 BC","Istanbul Archaeology Museums","Workers' inscription in Hezekiah's water tunnel (2 Kings 20:20).","sup",4],
+ ["Sennacherib's prism","c. 690 BC","British Museum and others","Assyria's account: Hezekiah shut up \"like a bird in a cage.\" It claims no capture of Jerusalem, matching 2 Kings 18–19.","sup",4],
+ ["Lachish letters","c. 588 BC","British Museum and Israel Museum","Notes from soldiers as Babylon closed in (compare Jeremiah 34:7).","sup",4],
+ ["Jehoiachin ration tablets","c. 595–570 BC","Pergamon Museum, Berlin","Babylonian records of rations for Judah's exiled king (2 Kings 25:27–30).","sup",4],
+ ["NHM altars","7th–6th century BC","Marib, Yemen","Altars naming the tribe NHM, near where 1 Nephi 16:34 places Nahom. Latter-day Saint scholars see support; critics see coincidence.","deb",4],
+ ["Book of Mormon anachronisms","c. 600 BC–AD 421","The Americas","Horses, steel, wheat, and chariots appear in the text but are absent or rare in pre-Columbian archaeology. Believing scholars propose translation or identification explanations.","comp",4],
+ ["Second Isaiah","Isaiah 40–55","Textual evidence","Most scholars date these chapters to the exile, after Lehi left Jerusalem. See Unit 0, Lesson 0.14.","comp",4],
+ ["Cyrus Cylinder","539 BC","British Museum","Cyrus restores peoples and their gods after taking Babylon. It doesn't name the Jews, but fits Ezra 1.","sup",5],
+ ["Dead Sea Scrolls","c. 250 BC–AD 68","Israel Museum and others","Every Old Testament book except Esther, plus sectarian texts.","sup",5],
+ ["Pilate Stone","AD 26–36","Israel Museum","Names \"Pontius Pilate, prefect of Judea.\"","sup",6],
+ ["Caiaphas ossuary","1st century AD","Israel Museum","A bone box inscribed \"Joseph son of Caiaphas,\" likely the high priest.","sup",6],
+ ["Pool of Siloam","1st century AD","Jerusalem","Found in 2004; where Jesus sent the blind man to wash (John 9:7).","sup",6],
+ ["Josephus and Tacitus","c. AD 93 and 116","Roman-era histories","Non-Christian writers mention Jesus. Scholars agree Christians later added to Josephus' main passage, but most think a shorter original existed.","deb",6],
+ ["Gallio inscription","c. AD 52","Delphi","Dates Gallio's term in Corinth, anchoring Paul's timeline (Acts 18:12).","sup",7],
+ ["Arch of Titus","AD 81","Rome","Shows Roman soldiers carrying the Temple menorah after AD 70.","sup",7],
+ ["Nag Hammadi library","4th century AD","Coptic Museum, Cairo","Found 1945: Gnostic texts, including the Gospel of Thomas.","sup",8],
+ ["Joseph Smith Papyri","Ptolemaic era","Church History Library","Rediscovered in 1966: Egyptian funerary texts. Egyptologists say they don't match the Book of Abraham's text; the Church's own essay discusses explanations.","comp",10]
+];
+const EVB={sup:["Supports","b-sup"],comp:["Complicates","b-comp"],deb:["Debated","b-deb"]};
+
+const LIB=[
+ [0,[["Robert Alter, The Art of Biblical Narrative","schol"],["James Kugel, How to Read the Bible","crit"],["Abraham Joshua Heschel, The Sabbath","faith"],["Pratico and Van Pelt, Basics of Biblical Hebrew","tool"],["Sefaria.org and STEPBible.org","tool"],["Bart Ehrman, Misquoting Jesus","crit"]]],
+ [1,[["Robert Alter, Genesis (translation and commentary)","schol"],["Leon Kass, The Beginning of Wisdom","schol"],["Hugh Nibley, Abraham in Egypt","faith"],["James Kugel, The Bible as It Was","schol"]]],
+ [2,[["Nahum Sarna, Exploring Exodus","schol"],["Joshua Berman, Inconvenient History","faith"],["Israel Finkelstein and Neil Silberman, The Bible Unearthed","crit"]]],
+ [3,[["Robert Alter, The David Story","schol"],["Robert Alter, The Book of Psalms","schol"]]],
+ [4,[["Abraham Joshua Heschel, The Prophets","faith"],["Welch, Seely, and Seely, eds., Glimpses of Lehi's Jerusalem","faith"],["Grant Hardy, Understanding the Book of Mormon","faith"]]],
+ [5,[["Shaye Cohen, From the Maccabees to the Mishnah","schol"],["Geza Vermes, The Complete Dead Sea Scrolls in English","tool"]]],
+ [6,[["Amy-Jill Levine, The Misunderstood Jew","schol"],["Richard Bauckham, Jesus and the Eyewitnesses","faith"],["Bart Ehrman, How Jesus Became God","crit"],["Bird et al., How God Became Jesus (a response to Ehrman)","faith"],["James E. Talmage, Jesus the Christ","faith"],["N. T. Wright, Jesus and the Victory of God","faith"]]],
+ [7,[["E. P. Sanders, Paul and Palestinian Judaism","schol"],["N. T. Wright, Paul: A Biography","faith"],["Thomas Wayment, The New Testament: A Translation for Latter-day Saints","tool"]]],
+ [8,[["Henry Chadwick, The Early Church","schol"],["Noel Reynolds, ed., Early Christians in Disarray","faith"],["Bart Ehrman, Lost Christianities","crit"]]],
+ [9,[["Diarmaid MacCulloch, Christianity: The First Three Thousand Years","schol"],["David Daniell, William Tyndale: A Biography","schol"],["Jonathan Brown, Muhammad: A Very Short Introduction","schol"]]],
+ [10,[["Richard Bushman, Joseph Smith: Rough Stone Rolling","faith"],["Saints, Volume 1","faith"],["The Joseph Smith Papers (josephsmithpapers.org)","tool"],["Terryl Givens, By the Hand of Mormon","faith"],["Fawn Brodie, No Man Knows My History","crit"]]],
+ [11,[["Leonard Arrington, Brigham Young: American Moses","faith"],["Saints, Volumes 2–4","faith"],["Gospel Topics Essays (churchofjesuschrist.org)","tool"],["Walker, Turley, and Leonard, Massacre at Mountain Meadows","faith"],["Martin Gilbert, The Holocaust","schol"]]]
+];
+const LB={faith:["Faithful","b-faith"],schol:["Scholarly","b-schol"],crit:["Critical","b-crit"],tool:["Tool","b-tool"]};
+
+const MET=[["Ezra","Scribe and reformer","0.1",0],["William Tyndale","Translator, martyr","0.2",0],["Philo of Alexandria","Jewish philosopher","0.3",0],["The Masoretes","Scribes","0.4",0],["Jerome","Translator","0.6",0],["Plato","Greek philosopher","0.7",0],["John W. Welch","Latter-day Saint scholar","0.9",0],["Rabbi Akiva","Teacher, martyr","0.10",0],["Hillel II","Calendar maker","0.11",0],["Hillel and Shammai","Rival rabbis","0.12",0],["Beruriah","Torah scholar","0.12",1],["Baruch Spinoza","Philosopher","0.14",0],["Augustine","Bishop, theologian","1.1",0],["Moses","Seer, lawgiver","1.2",0],["Adam","First man","1.3",0],["Eve","Mother of all living","1.4",1],["Joshua Seixas","Hebrew teacher","1.5",0],["Cain","Firstborn of Adam","1.6",0],["Enoch","Builder of Zion","1.7",0],["Noah","Preacher, ark builder","1.8",0],["The brother of Jared","Jaredite prophet","1.9",0],["Abraham","Father of the faithful","1.10",0],["Sarah","Mother of nations","1.11",1],["Hagar","Mother of Ishmael","1.11",1],["Isaac","The quiet patriarch","1.12",0],["Rebekah","Mother of Jacob and Esau","1.12",1],["Jacob","Israel","1.13",0],["Rachel and Leah","Builders of Israel","1.13",1],["Joseph","Ruler in Egypt","1.14",0],["Tamar","Ancestor of David","1.14",1],["Job","Man of Uz","1.15",0]];
+
+/* ============ RENDER ============ */
+const $=s=>document.querySelector(s);
+const VIEWS=[["map","Course map"],["covenants","Covenants"],["temples","Temples"],["christ","Patterns of Christ"],["people","People"],["evidence","Evidence"],["library","Reading"]];
+$("#nav").innerHTML=VIEWS.map(v=>`<a href="#${v[0]}" data-v="${v[0]}">${v[1]}</a>`).join("");
+
+const pages=`<div class="pages"><a href="${U0}"><b>Unit 0</b><span>How to read and think like a Jew</span></a><a href="atlas.html"><b>Atlas</b><span>20 maps, including the Book of Mormon in the Americas</span></a><a href="reading-plan.html"><b>Reading plan</b><span>Day-by-day, chronological, Book of Mormon interwoven</span></a><a href="common-ground.html"><b>Common Ground</b><span>Strongest arguments, honest replies, and common ground</span></a><a href="${REVIEW}"><b>Review deck</b><span>Spaced-repetition flashcards</span></a><a href="${LEDGER}"><b>Law Ledger</b><span>Laws fulfilled and decreed in heaven</span></a><a href="${U1}"><b>Unit 1</b><span>Creation to the patriarchs</span></a><a class="soon" aria-disabled="true"><b>Unit 2</b><span>Moses, Exodus, and the Law · next</span></a></div>`;
+
+const mapV=`<section id="map"><p class="eyebrow">Course home</p><h1>Genesis to Today</h1><p class="lede">The Bible, the Apocrypha, and the Restoration scriptures, from creation to today, centered on Jesus Christ. Thirteen units, about 15–20 minutes a lesson.</p>${pages}
+<div class="legend"><span>Tap a unit to open its plan.</span><span><span class="w">Pink names</span> are women.</span></div>
+<div class="list">${UNITS.map(u=>`<details class="unit"${u.ready?" open":""}><summary><span class="n">U${u.n}</span><span><span class="t">${u.t}</span><br><span class="d">${u.d}</span></span><span class="badge ${u.ready?"b-ready":"b-soon"}">${u.ready?"Ready":"Planned"}</span></summary><div class="grid">
+<div>Scripture</div><div>${u.scr}</div><div>People</div><div>${u.ppl}</div><div>Covenant</div><div>${u.cov}</div><div>Temple</div><div>${u.tem}</div><div>Christ</div><div>${u.chr}</div><div>Evidence</div><div>${u.ev}</div><div>Language</div><div>${u.lang}</div><div>Mind</div><div>${u.mind}</div><div>Living Judaism</div><div>${u.life}</div><div>Meanwhile</div><div>${u.world}</div>${u.note?`<div>Also</div><div>${u.note}</div>`:""}</div></details>`).join("")}</div></section>`;
+
+const covV=`<section id="covenants" hidden><p class="eyebrow">Running thread</p><h2>The covenant chain</h2><p class="lede"><span style="font-family:var(--display)">בְּרִית</span> <i>berit</i>, covenant, is the backbone of the Bible: a binding relationship with signs, promises, and obligations on both sides. Each one builds on the last.</p>
+<div class="legend"><span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;border:3px solid var(--tek);vertical-align:-1px"></span> Bible</span><span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;border:3px solid var(--wine);vertical-align:-1px"></span> Restoration</span><span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;border:3px dashed var(--olive);vertical-align:-1px"></span> Related line</span></div>
+<div class="chain">${COV.map(c=>`<div class="card link ${c.c}"><div class="row"><h3>${c.t}</h3><span class="mono" style="color:var(--muted)">${c.era}</span></div><div class="kv"><span>Sign</span><span>${c.sign}</span><span>Promise</span><span>${c.prom}</span><span>Obligation</span><span>${c.obl}</span></div>${c.note?`<p class="note">${c.note}</p>`:""}<p class="refs">${c.refs}</p></div>`).join("")}</div></section>`;
+
+const temV=`<section id="temples" hidden><p class="eyebrow">Running thread</p><h2>From Eden to the New Jerusalem</h2><p class="lede">God wanting to dwell with his people runs through the whole story. The Tabernacle's floor plan shapes every temple after it.</p>
+<div class="card"><p class="label">The Tabernacle, from above · tap a part</p><div class="scroll"><svg id="tab" viewBox="0 0 400 230" width="100%" role="img" aria-label="Floor plan of the Tabernacle"></svg></div><div id="tabInfo"></div></div>
+<div class="chain">${TEM.map(t=>`<div class="card link"><div class="row"><h3>${t[0]}</h3><span class="mono" style="color:var(--muted)">${t[1]}</span></div><p style="font-size:15px">${t[3]}</p><p class="refs">${t[2]}</p></div>`).join("")}</div></section>`;
+
+const chrV=`<section id="christ" hidden><p class="eyebrow">Running thread</p><h2>Patterns of Christ</h2><p class="lede">Types and shadows: people, objects, and events that point forward to Jesus. "All things… bear record of me" (Moses 6:63).</p>
+<div class="chips" id="chrF"></div><div class="list" id="chrL"></div>
+<div class="card"><p class="label">Hard question</p><h3>Are these patterns really there, or read in later?</h3><div class="sides"><div class="side f"><b>Believing view</b>The New Testament and Book of Mormon name many of these types directly, and Jesus said Moses wrote of him (John 5:46). Nephi says all things \"are the typifying of him\" (2 Nephi 11:4).</div><div class="side c"><b>Critical and Jewish view</b>The original authors had their own meanings. Jews read Isaac's binding, the servant songs, and the Passover in their own contexts. Typology can find Christ anywhere if you look hard enough.</div></div><p class="note">That's why each line is marked: named in scripture, or a traditional Christian reading.</p></div></section>`;
+
+const pplV=`<section id="people" hidden><p class="eyebrow">Running thread</p><h2>Prophet and people gallery</h2><p class="lede">Everyone with a person card, and everyone coming. Compare personalities, flaws, and roles across 4,000 years.</p>
+<div class="legend"><span class="badge b-faith">Met</span><span class="badge b-w">Woman</span></div>
+<p class="label">Met so far</p><div class="people">${MET.map(m=>`<a class="person met ${m[3]?"w":""}" href="${m[2].startsWith("1.")?U1:U0}" style="text-decoration:none;color:inherit"><b>${m[0]}</b><span>${m[1]}</span><span class="refs">Lesson ${m[2]}</span></a>`).join("")}</div>
+<div class="chips" id="pplF"></div><div id="pplL" class="list"></div></section>`;
+
+const evV=`<section id="evidence" hidden><p class="eyebrow">Running thread</p><h2>Archaeology and evidence</h2><p class="lede">What the ground and the documents say. Some finds support the text, some complicate it, and some are argued both ways. You should know all three.</p><div class="chips" id="evF"></div><div class="list" id="evL"></div></section>`;
+
+const libV=`<section id="library" hidden><p class="eyebrow">Go deeper</p><h2>Reading list by unit</h2><p class="lede">The best faithful, scholarly, and critical voices, so you hear every side from its strongest advocates.</p><div class="legend">${Object.values(LB).map(b=>`<span class="badge ${b[1]}">${b[0]}</span>`).join("")}</div>
+<div class="list">${LIB.map(l=>`<div class="card"><div class="row"><h3>Unit ${l[0]}: ${UNITS[l[0]].t}</h3></div>${l[1].map(b=>`<div class="row" style="border-top:1px solid var(--line);padding-top:8px"><span style="font-size:15px;min-width:0;flex:1">${b[0]}</span><span class="badge ${LB[b[1]][1]}">${LB[b[1]][0]}</span></div>`).join("")}</div>`).join("")}</div></section>`;
+
+$("#views").innerHTML=mapV+covV+temV+chrV+pplV+evV+libV;
+
+/* filters */
+function chips(el,opts,onPick){let cur=opts[0][0];function d(){el.innerHTML=opts.map(o=>`<button data-k="${o[0]}" class="${o[0]===cur?"on":""}">${o[1]}</button>`).join("");el.querySelectorAll("button").forEach(b=>b.onclick=()=>{cur=b.dataset.k;d();onPick(cur)})}d();onPick(cur)}
+chips($("#chrF"),[["all","All"],["1","Named in scripture"],["0","Traditional reading"]],k=>{$("#chrL").innerHTML=CHR.filter(c=>k==="all"||String(c[3])===k).map(c=>`<div class="card"><div class="row"><h3>${c[0]}</h3><span class="badge ${c[3]?"b-exp":"b-trad"}">${c[3]?"Named in scripture":"Traditional reading"}</span></div><p style="font-size:15px">${c[2]}</p><p class="refs">${c[1]}</p></div>`).join("")});
+chips($("#evF"),[["all","All"],["sup","Supports"],["comp","Complicates"],["deb","Debated"]],k=>{$("#evL").innerHTML=EV.filter(e=>k==="all"||e[4]===k).map(e=>`<div class="card"><div class="row"><h3>${e[0]}</h3><span class="badge ${EVB[e[4]][1]}">${EVB[e[4]][0]}</span></div><p style="font-size:15px">${e[3]}</p><p class="refs">${e[1]} · ${e[2]} · Unit ${e[5]}</p></div>`).join("")});
+const ROSTER=UNITS.slice(1,12).map(u=>({u:u.n,t:u.t,names:u.ppl.split(/[,;] (?![^<]*>)/)}));
+chips($("#pplF"),[["all","Everyone coming"],["w","Women only"]],k=>{$("#pplL").innerHTML=ROSTER.map(r=>{const ns=r.names.map(n=>n.trim()).filter(n=>k==="all"||n.includes('class="w"'));if(!ns.length)return"";return `<div class="card"><p class="label">Unit ${r.u} · ${r.t}</p><div class="people">${ns.map(n=>{const w=n.includes('class="w"'),clean=n.replace(/<[^>]+>/g,"").replace(/^and /,"");return `<div class="person ${w?"w":""}"><b>${clean}</b>${w?`<span class="badge b-w" style="width:max-content">Woman</span>`:""}</div>`}).join("")}</div></div>`}).join("")});
+
+/* Tabernacle */
+(function(){const svg=$("#tab");const P=[
+ ["court",'<rect x="20" y="25" width="360" height="180" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>',"Courtyard","100 by 50 cubits, about 150 by 75 feet, fenced with linen curtains (Exodus 27:9–18). Anyone of Israel could enter here.",200,218],
+ ["gate",'<rect x="376" y="79" width="8" height="72" fill="var(--wine)"/>',"Gate (east)","The only entrance, facing east, woven in blue, purple, and scarlet (Exodus 27:16). Eden's entrance also faced east. Jesus: \"I am the door\" (John 10:9).",0,0],
+ ["altar",'<rect x="281" y="106" width="18" height="18" fill="var(--wine-soft)" stroke="var(--wine)"/>',"Altar of burnt offering","First thing you meet: sacrifice before approaching God (Exodus 27:1–8). Points to Christ's sacrifice.",290,100],
+ ["laver",'<circle cx="240" cy="115" r="7" fill="var(--tek-soft)" stroke="var(--tek)"/>',"Laver","A bronze basin where priests washed before serving (Exodus 30:17–21). Washing and cleansing.",240,100],
+ ["holy",'<rect x="128" y="97" width="72" height="36" fill="var(--surface)" stroke="var(--ink)"/>',"Holy Place","Only priests entered. Lit by the menorah, with bread and incense (Exodus 26:33–35).",164,92],
+ ["hoh",'<rect x="92" y="97" width="36" height="36" fill="var(--tek-soft)" stroke="var(--ink)"/>',"Holy of Holies","A perfect cube in Solomon's Temple. Only the high priest entered, once a year on Yom Kippur (Leviticus 16). The veil before it tore at Jesus' death (Matthew 27:51).",110,92],
+ ["ark",'<rect x="104" y="111" width="12" height="8" fill="var(--olive)"/>',"Ark of the covenant","A gold-covered chest holding the tablets of the law, with the mercy seat (kapporet) and two cherubim on top. God's throne on earth (Exodus 25:10–22).",0,0],
+ ["menorah",'<circle cx="160" cy="126" r="4" fill="var(--olive)"/>',"Menorah","Seven-branched gold lampstand on the south side, shaped like an almond tree (Exodus 25:31–40). Light, life, and the tree of life.",0,0],
+ ["table",'<rect x="154" y="101" width="12" height="6" fill="var(--olive)"/>',"Table of showbread","Twelve loaves on the north side, one for each tribe, renewed every Sabbath (Leviticus 24:5–9). \"Bread of the presence.\"",0,0],
+ ["incense",'<rect x="134" y="112" width="6" height="6" fill="var(--olive)"/>',"Altar of incense","Just before the veil. Incense rises like prayer (Psalm 141:2; Revelation 8:3–4).",0,0]];
+let s=P.map((p,i)=>`<g class="tp" data-i="${i}" tabindex="0" role="button" aria-label="${p[2]}" style="cursor:pointer">${p[1]}</g>`).join("");
+s+=`<text x="110" y="91" text-anchor="middle" font-size="9" fill="var(--muted)">Most Holy</text><text x="164" y="91" text-anchor="middle" font-size="9" fill="var(--muted)">Holy Place</text><text x="290" y="100" text-anchor="middle" font-size="9" fill="var(--muted)">Altar</text><text x="240" y="135" text-anchor="middle" font-size="9" fill="var(--muted)">Laver</text><text x="200" y="198" text-anchor="middle" font-size="9" fill="var(--muted)">Courtyard</text><text x="392" y="70" text-anchor="end" font-size="9" fill="var(--wine)">Gate</text><text x="10" y="120" font-size="10" fill="var(--muted)">W</text><text x="390" y="20" text-anchor="end" font-size="10" fill="var(--muted)">E →</text><text x="200" y="16" text-anchor="middle" font-size="10" fill="var(--muted)">North ↑</text>`;
+svg.innerHTML=s;const info=$("#tabInfo");function sel(i){const p=P[i];info.innerHTML=`<h3>${p[2]}</h3><p style="font-size:15px">${p[3]}</p>`;svg.querySelectorAll(".tp").forEach((g,j)=>g.style.opacity=j===i||j===0?"1":"0.75")}
+svg.querySelectorAll(".tp").forEach(g=>{const f=e=>{e.stopPropagation();sel(+g.dataset.i)};g.addEventListener("click",f);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f(e)}})});sel(5)})();
+
+/* routing */
+function show(){let h=(location.hash||"#map").slice(1);if(!VIEWS.some(v=>v[0]===h))h="map";VIEWS.forEach(v=>$("#"+v[0]).hidden=v[0]!==h);document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===h));const on=document.querySelector("#nav a.on");if(on)on.scrollIntoView({block:"nearest",inline:"center"});window.scrollTo(0,0)}
+window.addEventListener("hashchange",show);show();
+</script>
+
+<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^='http']");if(a){a.target="_blank";a.rel="noopener"}},true);try{parent.postMessage({sl:"page",p:location.pathname.split("/").pop().replace(/\.html$/,"")},"*")}catch(e){}</script></body></html>

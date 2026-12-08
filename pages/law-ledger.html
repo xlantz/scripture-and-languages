@@ -1,0 +1,252 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Law Ledger</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: companion to Genesis to Today. Three hash views (Jesus and the Law, Laws decreed in heaven, Your entries). Entries read like ledger lines: law on the left, outcome on the right. */
+:root{
+  --bg:#F2F4F8; --surface:#FFFFFF; --ink:#16213A; --muted:#566079; --line:#D6DCE7;
+  --tek:#2645A6; --tek-soft:#E2E8F8; --olive:#5E5C12; --olive-soft:#EFEED6; --wine:#8E2A37; --wine-soft:#F6E5E7; --ok:#1F6B43; --ok-soft:#E1F1E7;
+  --display:"Frank Ruhl Libre", "Times New Roman", serif;
+  --body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0E1322;--surface:#161D31;--ink:#E5E9F2;--muted:#9AA3BA;--line:#2A3350;--tek:#91A9F2;--tek-soft:#1D2950;--olive:#D2CF83;--olive-soft:#2A2A16;--wine:#EE9AA5;--wine-soft:#3A1C22;--ok:#86D3A6;--ok-soft:#163323;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1322;--surface:#161D31;--ink:#E5E9F2;--muted:#9AA3BA;--line:#2A3350;--tek:#91A9F2;--tek-soft:#1D2950;--olive:#D2CF83;--olive-soft:#2A2A16;--wine:#EE9AA5;--wine-soft:#3A1C22;--ok:#86D3A6;--ok-soft:#163323;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:760px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,7vw,42px)} h2{font-size:clamp(24px,5vw,30px)} h3{font-size:19px}
+p{margin:0}
+a{color:var(--tek);text-underline-offset:3px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.02em}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px;margin-bottom:22px}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:18px;text-decoration:none;color:var(--ink)}
+nav.tabsnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:8px}
+nav.tabsnav a{flex:none;font-family:var(--mono);font-size:12px;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--surface)}
+nav.tabsnav a.on{background:var(--tek);color:var(--surface);border-color:var(--tek)}
+section{display:flex;flex-direction:column;gap:20px}
+.lede{font-size:18px;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.quote{font-family:var(--display);font-size:20px;line-height:1.45}
+.label{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chips button.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.chips button .n{font-family:var(--mono);font-size:11px;opacity:.7;margin-left:4px}
+.ledger{display:flex;flex-direction:column;gap:10px}
+.line{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.line .head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.line .head h3{font-size:18px}
+.badge{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.b-higher{background:var(--tek-soft);color:var(--tek)} .b-fulfilled{background:var(--wine-soft);color:var(--wine)} .b-reint{background:var(--olive-soft);color:var(--olive)} .b-kept{background:var(--ok-soft);color:var(--ok)}
+.b-scripture{background:var(--ok-soft);color:var(--ok)} .b-covenant{background:var(--tek-soft);color:var(--tek)} .b-teaching{background:var(--olive-soft);color:var(--olive)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}
+.cols>div{padding:12px 16px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.cols .arrow{padding:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:18px}
+.cols .before{background:var(--bg)}
+.foot{padding:8px 16px 12px;font-size:14px;color:var(--muted);border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:4px}
+.refs{font-family:var(--mono);font-size:12px;color:var(--muted)}
+@media (max-width:560px){.cols{grid-template-columns:1fr}.cols .arrow{padding:4px 0;transform:rotate(90deg)}}
+.sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.side{border-radius:8px;padding:12px 14px;font-size:15px;display:flex;flex-direction:column;gap:6px}
+.side.f{background:var(--tek-soft)} .side.c{background:var(--olive-soft)}
+.side b{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.side.f b{color:var(--tek)} .side.c b{color:var(--olive)}
+.legend{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.legend div{display:flex;gap:10px;align-items:baseline}
+form{display:flex;flex-direction:column;gap:10px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}
+input,textarea,select{font:inherit;font-size:15px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 11px;width:100%}
+textarea{min-height:70px;resize:vertical}
+.err{font-size:13px;color:var(--wine)}
+button.btn{font:inherit;font-size:15px;font-weight:500;cursor:pointer;border-radius:8px;padding:10px 16px;border:1px solid var(--tek);background:var(--tek);color:var(--surface);width:max-content}
+button.link{font:inherit;font-size:13px;background:none;border:none;color:var(--wine);cursor:pointer;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--tek);outline-offset:2px}
+.note{font-size:14px;color:var(--muted)}
+.empty{padding:18px;text-align:center;color:var(--muted);font-size:15px}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="toprow"><a class="brand" href="#jesus">Law Ledger</a><a class="eyebrow" href="course-home.html" style="text-decoration:none">Genesis to Today · course home</a></div>
+  <nav class="tabsnav" id="nav">
+    <a href="#jesus" data-v="jesus">Jesus and the Law</a>
+    <a href="#heaven" data-v="heaven">Laws decreed in heaven</a>
+    <a href="#mine" data-v="mine">Your entries</a>
+  </nav>
+</header>
+
+<!-- ============ JESUS AND THE LAW ============ -->
+<section id="jesus">
+  <p class="eyebrow">Part 1 · Taught in Units 2, 6, and 7</p>
+  <h1>Jesus and the law of Moses</h1>
+  <p class="lede">Each line shows a law from the Torah on the left and what Jesus did with it on the right. You'll study the Torah side in Unit 2 and Jesus' side in Units 6 and 7.</p>
+
+  <div class="card">
+    <p class="quote">"Think not that I am come to destroy the law, or the prophets: I am not come to destroy, but to fulfil."</p>
+    <p class="refs">Matthew 5:17 · 3 Nephi 12:17</p>
+    <p>The Greek word for "fulfil," <i>plēroō</i>, means to fill full, to complete. Readers disagree on what Jesus meant by it:</p>
+    <div class="sides">
+      <div class="side f"><b>Latter-day Saint view</b>Moses first received a higher law, but Israel rejected it, so God gave a lesser, preparatory law (D&C 84:23–27; JST Exodus 34:1–2). Jesus ended that system as a whole: "the law which was given unto Moses hath an end in me" (3 Nephi 15:5). His higher law remains.</div>
+      <div class="side c"><b>Jewish and many scholarly views</b>Jews see the Torah as eternal, not lesser. Many scholars read Jesus' sayings as a Jewish teacher deepening Torah from within, much like rabbis who built "a fence around the Torah." In Matthew, Jesus says not one jot will pass from it (5:18).</div>
+    </div>
+  </div>
+
+  <div class="card legend">
+    <p class="label">Four kinds of change</p>
+    <div><span class="badge b-higher">Raised higher</span><span>The law stays, but now it reaches the heart.</span></div>
+    <div><span class="badge b-fulfilled">Fulfilled</span><span>Its purpose is completed in Christ, so the practice ends.</span></div>
+    <div><span class="badge b-reint">Reinterpreted</span><span>Jesus restores the law's true intent against how it was being used.</span></div>
+    <div><span class="badge b-kept">Kept and summarized</span><span>Jesus affirms it and puts it at the center.</span></div>
+  </div>
+
+  <div class="chips" id="jFilter"></div>
+  <div class="ledger" id="jList"></div>
+</section>
+
+<!-- ============ LAWS DECREED IN HEAVEN ============ -->
+<section id="heaven" hidden>
+  <p class="eyebrow">Part 2 · Restoration teaching</p>
+  <h1>Laws decreed in heaven</h1>
+  <div class="card">
+    <p class="quote">"There is a law, irrevocably decreed in heaven before the foundations of this world, upon which all blessings are predicated— And when we obtain any blessing from God, it is by obedience to that law upon which it is predicated."</p>
+    <p class="refs">D&C 130:20–21 · Nauvoo, April 2, 1843</p>
+    <p>Section 130 states the principle but doesn't list the laws. The pairings below come from other passages and teachings, so each line is marked by how directly its promise is stated.</p>
+  </div>
+
+  <div class="card legend">
+    <p class="label">Source of the promise</p>
+    <div><span class="badge b-scripture">Scripture promise</span><span>A verse states the law and the blessing together.</span></div>
+    <div><span class="badge b-covenant">Covenant</span><span>The blessing is promised in an ordinance's own words.</span></div>
+    <div><span class="badge b-teaching">Prophetic teaching</span><span>Taught by Church leaders; scripture supports it less directly.</span></div>
+  </div>
+
+  <div class="chips" id="hFilter"></div>
+  <div class="ledger" id="hList"></div>
+
+  <div class="card">
+    <p class="label">Read the ledger carefully</p>
+    <h3>Is God's blessing a transaction?</h3>
+    <div class="sides">
+      <div class="side f"><b>Believing view</b>God is a God of law and order (D&C 132:8), so blessings follow obedience reliably. But scripture also says we stay "indebted" to God even when we obey (Mosiah 2:21–24), that grace saves "after all we can do" (2 Nephi 25:23), and that some faithful people "died in faith, not having received the promises" in this life (Hebrews 11:13). Blessings are sure, but their form and timing are God's.</div>
+      <div class="side c"><b>Critical view</b>A blessings-for-obedience model can slide into a "prosperity gospel" and can make people blame the suffering for their suffering. Jesus rejected that link for the man born blind (John 9:2–3), and Job's friends were wrong to assume it. Critics also note the Word of Wisdom was first given "not by commandment" (D&C 89:2) and became a requirement for temple attendance only in the early 1900s.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="label">Jewish parallels</p>
+    <p><b>A law before creation.</b> A famous midrash (Genesis Rabbah 1:1) says God looked into the Torah like an architect's blueprint and created the world from it. Like D&C 130, it pictures God's law existing before the world.</p>
+    <p><b>Blessings and curses.</b> Deuteronomy 28 and the second paragraph of the Shema (Deuteronomy 11:13–21) tie rain and harvest to faithfulness. Jews pray these words every day.</p>
+    <p><b>The reward of a commandment.</b> The rabbis taught, "the reward of a mitzvah is a mitzvah" (Pirkei Avot 4:2). Obeying makes you more able to obey, a blessing that is part of the law itself.</p>
+  </div>
+</section>
+
+<!-- ============ YOUR ENTRIES ============ -->
+<section id="mine" hidden>
+  <p class="eyebrow">Part 3 · Your ledger</p>
+  <h1>Your entries</h1>
+  <p class="lede">Record laws and blessings you find in your own reading, or what you've seen in your life. They save in this browser only.</p>
+  <div class="card">
+    <form id="mineForm" novalidate>
+      <label class="f">Type
+        <select id="mType"><option value="jesus">Jesus and the law</option><option value="heaven">Law and blessing</option><option value="other">Other</option></select></label>
+      <label class="f">Law or commandment<input id="mLaw" placeholder="Pay a full tithe"></label>
+      <label class="f">What it became, or the blessing promised<input id="mOut" placeholder="Windows of heaven opened"></label>
+      <label class="f">Scripture references<input id="mRef" placeholder="Malachi 3:10; 3 Nephi 24:10"></label>
+      <label class="f">Notes<textarea id="mNote" placeholder="What you noticed, or how you've seen it in your life"></textarea></label>
+      <p class="err" id="mErr" hidden></p>
+      <button class="btn" type="submit">Add to ledger</button>
+    </form>
+  </div>
+  <div class="ledger" id="mList"></div>
+</section>
+</div>
+
+<script>
+const J=[
+ {cat:"higher",t:"Do not kill",law:"\"Thou shalt not kill.\"",lawRef:"Exodus 20:13",then:"",now:"Don't stay angry with your brother. Reconcile before you bring your gift to the altar.",nowRef:"Matthew 5:21–26 · 3 Nephi 12:21–24",note:"3 Nephi 12:22 drops the KJV's \"without a cause\" from \"whosoever is angry with his brother.\" Many of the oldest Greek manuscripts of Matthew also lack that phrase.",u:"Units 2, 6"},
+ {cat:"higher",t:"Do not commit adultery",law:"\"Thou shalt not commit adultery.\"",lawRef:"Exodus 20:14",then:"",now:"Looking on a woman to lust after her is adultery in the heart.",nowRef:"Matthew 5:27–30 · 3 Nephi 12:27–30",note:"3 Nephi adds: \"suffer none of these things to enter into your heart\" (12:29).",u:"Units 2, 6"},
+ {cat:"higher",t:"Divorce",law:"A man could divorce his wife with a written certificate.",lawRef:"Deuteronomy 24:1–4",then:"Shammai's school allowed divorce only for serious misconduct; Hillel's for almost any reason.",now:"Divorce only for fornication. Moses allowed it \"because of the hardness of your hearts; but from the beginning it was not so.\"",nowRef:"Matthew 5:31–32 · Matthew 19:3–9",note:"Jesus appeals past Moses to Genesis 2:24, God's original design.",u:"Units 2, 6"},
+ {cat:"higher",t:"Oaths",law:"Keep the oaths you swear to the Lord.",lawRef:"Numbers 30:2 · Leviticus 19:12",then:"People ranked oaths by what they swore on, leaving loopholes (Matthew 23:16–22).",now:"Swear not at all. Let your yes be yes and your no be no.",nowRef:"Matthew 5:33–37 · 3 Nephi 12:33–37",note:"The goal is a person so honest that oaths become unnecessary.",u:"Units 2, 6"},
+ {cat:"higher",t:"An eye for an eye",law:"\"Eye for eye, tooth for tooth.\"",lawRef:"Exodus 21:24 · Leviticus 24:20",then:"In the Torah this limited punishment in court to fit the crime. Some used it to justify personal revenge.",now:"Resist not evil. Turn the other cheek, give your cloak too, go the second mile.",nowRef:"Matthew 5:38–42 · 3 Nephi 12:38–42",note:"\"Go the second mile\" refers to Roman soldiers, who could force a civilian to carry gear for one mile.",u:"Units 2, 6"},
+ {cat:"higher",t:"Love your neighbor, hate your enemy",law:"\"Thou shalt love thy neighbour as thyself.\"",lawRef:"Leviticus 19:18",then:"\"Hate thine enemy\" is not in the Torah. It was a popular reading. The Dead Sea Scrolls' Community Rule told members to hate the \"sons of darkness.\"",now:"Love your enemies, bless them that curse you, pray for those who persecute you.",nowRef:"Matthew 5:43–48 · 3 Nephi 12:43–48",note:"Jesus said \"Ye have heard that it hath been said,\" not \"it is written.\" He was correcting a tradition, not a verse.",u:"Units 2, 6"},
+ {cat:"higher",t:"Love your neighbor as yourself",law:"\"Love thy neighbour as thyself.\"",lawRef:"Leviticus 19:18",then:"Debated: who counts as my neighbor?",now:"A new commandment: \"love one another; as I have loved you.\" And the Samaritan, Israel's enemy, is the model neighbor.",nowRef:"John 13:34 · Luke 10:25–37",note:"The standard moves from \"as yourself\" to \"as I have loved you.\"",u:"Units 2, 6"},
+ {cat:"fulfilled",t:"Animal sacrifice",law:"Burnt, sin, and peace offerings of animals.",lawRef:"Leviticus 1–7",then:"",now:"Christ is the last great sacrifice. Instead, offer \"a broken heart and a contrite spirit.\"",nowRef:"3 Nephi 9:19–20 · Hebrews 10:1–12 · Alma 34:13–14",note:"Sacrifice was \"a similitude of the sacrifice of the Only Begotten\" from the beginning (Moses 5:7).",u:"Units 1, 2, 6"},
+ {cat:"fulfilled",t:"The Passover lamb",law:"A spotless lamb, no bone broken, its blood on the doorposts.",lawRef:"Exodus 12",then:"",now:"\"Christ our passover is sacrificed for us.\" He gives the sacrament at a Passover meal.",nowRef:"1 Corinthians 5:7 · John 19:36 · Luke 22:15–20",note:"John notes that none of Jesus' bones were broken, as with the Passover lamb.",u:"Units 2, 6"},
+ {cat:"fulfilled",t:"The Day of Atonement",law:"Once a year the high priest enters the Holy of Holies with blood.",lawRef:"Leviticus 16",then:"",now:"Christ, the great high priest, enters heaven itself, once for all, with his own blood.",nowRef:"Hebrews 9:11–12, 24–28",note:"The Temple veil tears from top to bottom at his death (Matthew 27:51).",u:"Units 2, 6"},
+ {cat:"fulfilled",t:"The law of Moses as a whole",law:"The full system of rituals and performances.",lawRef:"Exodus–Deuteronomy",then:"",now:"\"The law which was given unto Moses hath an end in me.\" It was a schoolmaster to bring us to Christ.",nowRef:"3 Nephi 15:4–8 · Galatians 3:24 · Alma 25:15–16",note:"Nephites kept the law of Moses while looking forward to Christ (2 Nephi 25:24–30).",u:"Unit 6"},
+ {cat:"fulfilled",t:"Circumcision",law:"Every male circumcised on the eighth day as a sign of the covenant.",lawRef:"Genesis 17:10–14 · Leviticus 12:3",then:"",now:"Not required of Gentile converts. What matters is circumcision \"of the heart.\"",nowRef:"Acts 15 · Romans 2:28–29 · Moroni 8:8",note:"The heart idea was already in the Torah (Deuteronomy 10:16; 30:6).",u:"Units 1, 7"},
+ {cat:"reint",t:"The Sabbath",law:"Remember the Sabbath day; do no work.",lawRef:"Exodus 20:8–11",then:"Detailed rules about what counted as work, including healing.",now:"\"The sabbath was made for man.\" It is lawful to do good and to heal on the Sabbath. He is Lord of the Sabbath.",nowRef:"Mark 2:23–3:5 · Luke 13:10–17",note:"The Sabbath continues, moved to the Lord's day (Acts 20:7; D&C 59:9–12).",u:"Units 0, 2, 6"},
+ {cat:"reint",t:"Clean and unclean foods",law:"Eat only animals declared clean.",lawRef:"Leviticus 11",then:"",now:"What defiles a person comes out of the heart, not into the mouth. Peter's vision opens fellowship with Gentiles.",nowRef:"Mark 7:14–23 · Acts 10",note:"Mark's aside in 7:19 is read by most modern translations as \"he declared all foods clean.\"",u:"Units 2, 6, 7"},
+ {cat:"reint",t:"Ritual impurity",law:"Touching a leper, a corpse, or certain bodily fluids made you unclean.",lawRef:"Leviticus 13–15 · Numbers 19",then:"",now:"Jesus touches the leper, the bleeding woman, and the dead girl. Instead of becoming unclean, he makes them whole.",nowRef:"Mark 1:40–42 · Mark 5:25–43",note:"Holiness flows outward from him.",u:"Units 2, 6"},
+ {cat:"reint",t:"Tithing",law:"A tenth of produce is holy to the Lord.",lawRef:"Leviticus 27:30 · Malachi 3:10",then:"Some tithed even garden herbs while neglecting justice.",now:"Keep tithing, but don't leave undone \"the weightier matters of the law, judgment, mercy, and faith.\"",nowRef:"Matthew 23:23",note:"Tithing continues in the Restoration (D&C 119). See Part 2.",u:"Units 1, 6"},
+ {cat:"kept",t:"Love God with everything",law:"\"Thou shalt love the Lord thy God with all thine heart, and with all thy soul, and with all thy might.\"",lawRef:"Deuteronomy 6:5",then:"",now:"\"This is the first and great commandment.\"",nowRef:"Matthew 22:36–40 · Mark 12:28–34",note:"Part of the Shema, prayed by Jews morning and evening (Lesson 0.9).",u:"Units 0, 2, 6"},
+ {cat:"kept",t:"The Golden Rule",law:"Hillel: \"What is hateful to you, do not do to your neighbor.\"",lawRef:"Talmud, Shabbat 31a",then:"Stated negatively: don't harm.",now:"\"All things whatsoever ye would that men should do to you, do ye even so to them: for this is the law and the prophets.\"",nowRef:"Matthew 7:12 · 3 Nephi 14:12",note:"Jesus states it positively: actively do good.",u:"Units 0, 6"},
+ {cat:"kept",t:"The Ten Commandments",law:"The Ten Words given at Sinai.",lawRef:"Exodus 20 · Deuteronomy 5",then:"",now:"\"If thou wilt enter into life, keep the commandments,\" then he lists them.",nowRef:"Matthew 19:16–19 · Mosiah 12:33–13:24",note:"Abinadi teaches them to King Noah's priests while defending the law of Moses as pointing to Christ.",u:"Units 2, 6"}
+];
+const JC={higher:["Raised higher","b-higher"],fulfilled:["Fulfilled","b-fulfilled"],reint:["Reinterpreted","b-reint"],kept:["Kept and summarized","b-kept"]};
+
+const H=[
+ {src:"scripture",area:"Body",law:"Word of Wisdom",bless:"Health, wisdom, \"great treasures of knowledge,\" running without weariness, and the destroying angel passing by.",ref:"D&C 89:18–21",note:"Given in 1833 \"not by commandment\" (89:2); later made a temple requirement."},
+ {src:"scripture",area:"Means",law:"Tithing",bless:"The windows of heaven opened, the devourer rebuked, and not being burned at his coming.",ref:"Malachi 3:10–12 · 3 Nephi 24:10 · D&C 64:23",note:"The Restoration law of tithing was given in D&C 119 (1838)."},
+ {src:"scripture",area:"Means",law:"The fast and caring for the poor",bless:"Light breaking forth, health, the Lord answering, and continual guidance.",ref:"Isaiah 58:6–11",note:"The basis for the monthly fast and fast offering."},
+ {src:"scripture",area:"Time",law:"Keeping the Sabbath holy",bless:"Being kept unspotted from the world, joy, and \"the fulness of the earth.\"",ref:"D&C 59:9–20 · Isaiah 58:13–14",note:""},
+ {src:"scripture",area:"Family",law:"Honoring father and mother",bless:"Long life in the land.",ref:"Exodus 20:12 · Ephesians 6:2–3",note:"Paul calls it \"the first commandment with promise.\""},
+ {src:"scripture",area:"General",law:"Keeping the commandments",bless:"Prospering in the land and happiness, temporal and spiritual.",ref:"2 Nephi 1:20 · Mosiah 2:41",note:"The Book of Mormon's most repeated promise."},
+ {src:"scripture",area:"General",law:"Celestial law",bless:"Celestial glory.",ref:"D&C 88:21–22, 34–39",note:"\"He who is not able to abide the law of a celestial kingdom cannot abide a celestial glory.\""},
+ {src:"covenant",area:"Ordinances",law:"Baptism and receiving the Holy Ghost",bless:"Remission of sins, the gift of the Holy Ghost, entering the path to eternal life.",ref:"2 Nephi 31:17–21 · John 3:5 · Acts 2:38",note:""},
+ {src:"covenant",area:"Ordinances",law:"Partaking of the sacrament and always remembering him",bless:"That they \"may always have his Spirit to be with them.\"",ref:"Moroni 4:3 · D&C 20:77",note:"The blessing is in the sacrament prayer itself."},
+ {src:"covenant",area:"Ordinances",law:"The oath and covenant of the priesthood",bless:"Sanctification, renewal of the body, and \"all that my Father hath.\"",ref:"D&C 84:33–38",note:""},
+ {src:"covenant",area:"Ordinances",law:"The new and everlasting covenant of marriage",bless:"Exaltation, thrones and kingdoms, and \"a continuation of the seeds forever.\"",ref:"D&C 131:1–4 · D&C 132:19–20",note:""},
+ {src:"scripture",area:"Heart",law:"Virtue in thought",bless:"Confidence in the presence of God, priesthood doctrine distilling \"as the dews from heaven,\" and the Holy Ghost as constant companion.",ref:"D&C 121:45–46",note:""},
+ {src:"scripture",area:"Heart",law:"Charity",bless:"Being found possessed of it at the last day, becoming like him, and being purified.",ref:"Moroni 7:47–48",note:""},
+ {src:"scripture",area:"Heart",law:"Forgiving others",bless:"Being forgiven by the Father.",ref:"Matthew 6:14–15 · D&C 64:9–10",note:"The only line of the Lord's Prayer Jesus explains afterward."},
+ {src:"scripture",area:"Mind",law:"Asking God in faith",bless:"Wisdom given liberally, and knowing the truth by the Holy Ghost.",ref:"James 1:5 · Moroni 10:4–5 · D&C 42:61",note:"James 1:5 led to the First Vision."},
+ {src:"scripture",area:"Mind",law:"Gaining knowledge and intelligence through diligence",bless:"An advantage in the world to come.",ref:"D&C 130:18–19",note:"Stated just before the verses on laws decreed in heaven."},
+ {src:"scripture",area:"Heart",law:"Praying always",bless:"Not being led away by Satan, and escaping temptation.",ref:"3 Nephi 18:15–21 · D&C 10:5",note:""},
+ {src:"scripture",area:"Service",law:"Bringing souls to Christ",bless:"Great joy with them in the kingdom; sins forgiven.",ref:"D&C 18:15–16 · D&C 31:5 · D&C 84:61",note:""},
+ {src:"scripture",area:"Means",law:"Consecration",bless:"Building Zion, a people with \"no poor among them.\"",ref:"D&C 42:30–39 · Moses 7:18 · D&C 105:5",note:"Tried in the 1830s and later set aside; Zion remains the goal."},
+ {src:"covenant",area:"Covenant",law:"The Abrahamic covenant",bless:"A posterity like the stars, the land, the priesthood and the gospel, and through Abraham's seed all families of the earth blessed.",ref:"Genesis 12:2–3; 17:1–8 · Abraham 2:9–11 · D&C 132:30–31 · Galatians 3:29",note:"Renewed with Isaac and Jacob (Unit 1). Latter-day Saints teach it is received through baptism and the temple; patriarchal blessings declare lineage in Israel."},
+ {src:"teaching",area:"Family",law:"Family home evening and family scripture study",bless:"Protection for families, faith in children, and greater spiritual strength in the home.",ref:"First Presidency letters, 1915 and later",note:"Taught repeatedly by prophets; the specific promises come from leaders rather than a canonized verse."},
+ {src:"teaching",area:"Ordinances",law:"Regular temple attendance",bless:"Personal revelation, protection, and power in the home.",ref:"D&C 109:22–23 · D&C 97:15–17",note:"Scripture promises power and God's presence in the temple; the wider list of personal blessings comes largely from modern leaders' teaching."}
+];
+const HC={scripture:["Scripture promise","b-scripture"],covenant:["Covenant","b-covenant"],teaching:["Prophetic teaching","b-teaching"]};
+
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+
+function filterBar(el,items,key,names,onPick){let cur="all";function draw(){el.innerHTML=`<button data-k="all" class="${cur==="all"?"on":""}">All<span class="n">${items.length}</span></button>`+Object.keys(names).map(k=>`<button data-k="${k}" class="${cur===k?"on":""}">${names[k][0]}<span class="n">${items.filter(i=>i[key]===k).length}</span></button>`).join("");el.querySelectorAll("button").forEach(b=>b.onclick=()=>{cur=b.dataset.k;draw();onPick(cur)})}draw();onPick(cur)}
+
+filterBar($("#jFilter"),J,"cat",JC,c=>{$("#jList").innerHTML=J.filter(x=>c==="all"||x.cat===c).map(x=>`<article class="line"><div class="head"><h3>${x.t}</h3><span class="badge ${JC[x.cat][1]}">${JC[x.cat][0]}</span></div>
+<div class="cols"><div class="before"><span class="label">Torah</span><p>${x.law}</p><p class="refs">${x.lawRef}</p>${x.then?`<span class="label" style="margin-top:4px">In Jesus' day</span><p>${x.then}</p>`:""}</div><div class="arrow" aria-hidden="true">→</div><div><span class="label">Jesus</span><p>${x.now}</p><p class="refs">${x.nowRef}</p></div></div>
+<div class="foot">${x.note?`<p>${x.note}</p>`:""}<p class="refs">Studied in ${x.u}</p></div></article>`).join("")});
+
+filterBar($("#hFilter"),H,"src",HC,c=>{$("#hList").innerHTML=H.filter(x=>c==="all"||x.src===c).map(x=>`<article class="line"><div class="head"><span class="label">${x.area}</span><span class="badge ${HC[x.src][1]}">${HC[x.src][0]}</span></div>
+<div class="cols"><div class="before"><span class="label">Law</span><h3>${x.law}</h3></div><div class="arrow" aria-hidden="true">→</div><div><span class="label">Promised blessing</span><p>${x.bless}</p></div></div>
+<div class="foot"><p class="refs">${x.ref}</p>${x.note?`<p>${x.note}</p>`:""}</div></article>`).join("")});
+
+/* Personal entries */
+let mine=store.get("ledgerMine",[]);
+const TYPE={jesus:"Jesus and the law",heaven:"Law and blessing",other:"Other"};
+function drawMine(){const el=$("#mList");if(!mine.length){el.innerHTML=`<div class="line empty">No entries yet. Your first one will appear here.</div>`;return}
+el.innerHTML=mine.map((m,i)=>`<article class="line"><div class="head"><span class="label">${esc(m.date)}</span><span class="badge b-kept">${TYPE[m.type]}</span></div><div class="cols"><div class="before"><span class="label">Law</span><p>${esc(m.law)}</p></div><div class="arrow" aria-hidden="true">→</div><div><span class="label">${m.type==="jesus"?"What it became":"Blessing or outcome"}</span><p>${esc(m.out)}</p></div></div><div class="foot">${m.ref?`<p class="refs">${esc(m.ref)}</p>`:""}${m.note?`<p>${esc(m.note)}</p>`:""}<p class="refs"><span id="del-${i}"><button class="link" data-del="${i}">Remove</button></span></p></div></article>`).join("");
+el.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const i=+b.dataset.del,span=$("#del-"+i);span.innerHTML=`Remove this entry? <button class="link" data-yes="${i}">Yes, remove</button> · <button class="link" style="color:var(--muted)" data-no>Keep</button>`;span.querySelector("[data-yes]").onclick=()=>{mine.splice(i,1);store.set("ledgerMine",mine);drawMine()};span.querySelector("[data-no]").onclick=drawMine})}
+$("#mineForm").addEventListener("submit",e=>{e.preventDefault();const law=$("#mLaw").value.trim(),out=$("#mOut").value.trim(),err=$("#mErr");if(!law||!out){err.textContent=!law?"Enter the law or commandment.":"Enter what it became or the blessing promised.";err.hidden=false;return}
+mine.unshift({type:$("#mType").value,law,out,ref:$("#mRef").value.trim(),note:$("#mNote").value.trim(),date:new Date().toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})});store.set("ledgerMine",mine);["#mLaw","#mOut","#mRef","#mNote"].forEach(s=>$(s).value="");err.hidden=true;drawMine()});
+["#mLaw","#mOut"].forEach(s=>$(s).addEventListener("input",()=>$("#mErr").hidden=true));
+drawMine();
+
+/* Routing */
+const V=["jesus","heaven","mine"];function show(){let h=(location.hash||"#jesus").slice(1);if(!V.includes(h))h="jesus";V.forEach(v=>$("#"+v).hidden=v!==h);document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===h));window.scrollTo(0,0)}
+window.addEventListener("hashchange",show);show();
+</script>
+
+<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^='http']");if(a){a.target="_blank";a.rel="noopener"}},true);try{parent.postMessage({sl:"page",p:location.pathname.split("/").pop().replace(/\.html$/,"")},"*")}catch(e){}</script></body></html>

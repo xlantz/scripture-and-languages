@@ -1,0 +1,781 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Genesis to Today: Unit 1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; views switched by hash; each lesson is a stack of labeled study blocks. Palette built on tekhelet, the biblical blue thread (Num 15:38). Tracks: story = tekhelet, mind = wine, language = olive, living Judaism = green. */
+:root{
+  --bg:#F2F4F8; --surface:#FFFFFF; --ink:#16213A; --muted:#566079; --line:#D6DCE7;
+  --tek:#2645A6; --tek-soft:#E2E8F8; --olive:#5E5C12; --olive-soft:#EFEED6; --wine:#8E2A37; --wine-soft:#F6E5E7; --ok:#1F6B43; --ok-soft:#E1F1E7;
+  --display:"Frank Ruhl Libre", "Times New Roman", serif;
+  --body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0E1322;--surface:#161D31;--ink:#E5E9F2;--muted:#9AA3BA;--line:#2A3350;--tek:#91A9F2;--tek-soft:#1D2950;--olive:#D2CF83;--olive-soft:#2A2A16;--wine:#EE9AA5;--wine-soft:#3A1C22;--ok:#86D3A6;--ok-soft:#163323;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1322;--surface:#161D31;--ink:#E5E9F2;--muted:#9AA3BA;--line:#2A3350;--tek:#91A9F2;--tek-soft:#1D2950;--olive:#D2CF83;--olive-soft:#2A2A16;--wine:#EE9AA5;--wine-soft:#3A1C22;--ok:#86D3A6;--ok-soft:#163323;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:720px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,7vw,44px)} h2{font-size:clamp(25px,5.5vw,32px)} h3{font-size:20px}
+p{margin:0}
+a{color:var(--tek);text-underline-offset:3px}
+.he{font-family:var(--display);direction:rtl;unicode-bidi:isolate}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.02em}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px;margin-bottom:24px}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-family:var(--display);font-size:18px;font-weight:500;text-decoration:none;color:var(--ink)}
+.prog{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.bar{width:90px;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--tek);width:0;transition:width .3s}
+nav.chips{display:flex;gap:6px;overflow-x:auto;padding-top:10px;scrollbar-width:none}
+nav.chips a{flex:none;font-family:var(--mono);font-size:12px;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--surface)}
+nav.chips a.on{color:var(--surface);background:var(--tek);border-color:var(--tek)}
+nav.chips a.done:not(.on){color:var(--ok);border-color:var(--ok)}
+section.view{display:flex;flex-direction:column;gap:22px}
+.lede{font-size:19px;color:var(--muted)}
+.block{display:flex;flex-direction:column;gap:12px}
+.label{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--tek)}
+.label::before{content:"";width:18px;height:2px;background:currentColor}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.trk{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px;width:max-content}
+.trk.core{background:var(--tek-soft);color:var(--tek)} .trk.mind{background:var(--wine-soft);color:var(--wine)} .trk.lang{background:var(--olive-soft);color:var(--olive)} .trk.life{background:var(--ok-soft);color:var(--ok)}
+.word{border-color:var(--tek)}
+.word .big{font-size:52px;line-height:1;color:var(--tek)}
+.row{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.who{display:flex;gap:14px;align-items:center}
+.avatar{flex:none;width:48px;height:48px;border-radius:50%;background:var(--tek-soft);color:var(--tek);display:grid;place-items:center;font-family:var(--display);font-size:20px}
+.traits{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.traits div{background:var(--bg);border-radius:8px;padding:10px 12px;font-size:15px}
+.traits b,.tagline{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.christ{background:var(--tek-soft);border:none}
+.life{background:var(--ok-soft);border:none}
+.life .label{color:var(--ok)}
+.world{border-style:dashed}
+.world ul,.life ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.hard .sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.side{border-radius:8px;padding:12px 14px;font-size:15px;display:flex;flex-direction:column;gap:6px}
+.side.f{background:var(--tek-soft)} .side.c{background:var(--olive-soft)}
+.side b{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.side.f b{color:var(--tek)} .side.c b{color:var(--olive)}
+.syms{display:flex;flex-direction:column;gap:0}
+.sym{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sym:last-child{border-bottom:none}
+.sym .nm{font-family:var(--display);font-size:18px;line-height:1.25}
+.sym .nm .he{display:block;font-size:16px;color:var(--muted)}
+.sym .refs{font-family:var(--mono);font-size:12px;color:var(--muted)}
+ul.reads{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+ul.reads li{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+ul.reads li:last-child{border-bottom:none}
+ul.reads .mono{flex:none;width:64px;color:var(--muted)}
+.scroll{overflow-x:auto}
+.quiz{display:flex;flex-direction:column;gap:16px}
+.q p.qt{font-weight:500}
+.opts{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.opts button,.pick button{text-align:left;font:inherit;font-size:15px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer}
+.opts button:hover,.pick button:hover{border-color:var(--tek)}
+.right{background:var(--ok-soft)!important;border-color:var(--ok)!important;color:var(--ok)!important}
+.wrong{background:var(--wine-soft)!important;border-color:var(--wine)!important;color:var(--wine)!important}
+.why{font-size:14px;color:var(--muted)}
+button.btn{font:inherit;font-size:15px;font-weight:500;cursor:pointer;border-radius:8px;padding:10px 16px;border:1px solid var(--tek);background:var(--tek);color:var(--surface)}
+button.ghost{background:transparent;color:var(--tek)}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--tek);outline-offset:2px}
+textarea,input[type=search]{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+textarea{min-height:90px;resize:vertical}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px}
+.pager a{text-decoration:none;font-weight:500}
+.lessons{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.lessons a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.lessons .n{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.lessons .t{font-family:var(--display);font-size:19px}
+.lessons .s{font-size:14px;color:var(--muted)}
+.lessons .st{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.lessons .st.ok{color:var(--ok)}
+.lessons .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.dot.core{background:var(--tek)} .dot.mind{background:var(--wine)} .dot.lang{background:var(--olive)} .dot.life{background:var(--ok)}
+.shape{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.shape div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;background:var(--surface)}
+.shape b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--tek);font-weight:500}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+.tabs button.on{background:var(--tek);color:var(--surface);border-color:var(--tek)}
+.shelf{display:flex;flex-direction:column;gap:6px}
+.shelf div{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:6px;border:1px solid var(--line);font-size:15px;transition:opacity .2s;background:var(--surface)}
+.shelf div.in{background:var(--tek-soft);border-color:var(--tek)}
+.shelf div:not(.in){opacity:.45}
+.shelf .mono{color:var(--muted);text-align:right}
+.note{font-size:14px;color:var(--muted)}
+.tl{position:relative;display:flex;flex-direction:column;padding-left:22px}
+.tl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl div{position:relative;padding:6px 0 10px}
+.tl div::before{content:"";position:absolute;left:-21px;top:12px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--tek)}
+.tl div.t2::before{border-color:var(--olive)} .tl div.t3::before{background:var(--tek)}
+.tl .mono{color:var(--muted);display:block}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:2px solid var(--tek)}
+.legend .l2::before{border-color:var(--olive)} .legend .l3::before{background:var(--tek)}
+.abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px;direction:rtl}
+.abc button{direction:ltr;aspect-ratio:1/1;max-width:100%;font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px}
+.abc button .he{font-size:32px;line-height:1}
+.abc button small{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.abc button.flip{background:var(--tek-soft);border-color:var(--tek)}
+.wl{display:flex;flex-direction:column}
+.wl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px;align-items:baseline}
+.wl div:last-child{border-bottom:none}
+.wl .he{font-size:22px;text-align:right}
+.chi{display:flex;flex-direction:column;gap:4px;font-size:14px}
+.chi div{border-left:3px solid var(--tek);padding:4px 10px;background:var(--surface);border-radius:0}
+.chi div.mid{border-left-color:var(--wine);background:var(--wine-soft)}
+.chi .mono{color:var(--muted);margin-right:6px}
+table.cmp{width:100%;border-collapse:collapse;font-size:15px;min-width:500px}
+table.cmp th{text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;padding:8px;border-bottom:1px solid var(--line)}
+table.cmp td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.flow{display:flex;flex-direction:column;gap:6px}
+.flow .node{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:15px}
+.flow .node b{font-family:var(--display);font-weight:500;font-size:17px}
+.flow .node.main{border-color:var(--tek)}
+.flow .arr{text-align:center;color:var(--muted);font-size:13px;line-height:1}
+.flow .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px}
+.sort{display:flex;flex-direction:column;gap:10px}
+.sort .it{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
+.pick{display:flex;gap:6px;flex-wrap:wrap}
+.pick button{padding:6px 12px;font-size:14px}
+.builder{display:flex;flex-direction:column;gap:10px}
+.out{display:flex;align-items:center;gap:18px;flex-wrap:wrap;min-height:76px}
+.out .he{font-size:56px;line-height:1;color:var(--tek)}
+.inter{display:flex;flex-direction:row-reverse;flex-wrap:wrap;gap:6px;justify-content:flex-start}
+.inter button{font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 10px;cursor:pointer;min-width:64px}
+.inter button .he{font-size:26px;line-height:1.2}
+.inter button small{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.inter button.on{border-color:var(--tek);background:var(--tek-soft)}
+.cal{display:flex;flex-direction:column}
+.cal .ev{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cal .ev:last-child{border-bottom:none}
+.cal .d{font-family:var(--mono);font-size:13px;line-height:1.4}
+.cal .d b{display:block;font-family:var(--display);font-size:22px;font-weight:500}
+.cal .soon{font-family:var(--mono);font-size:11px;color:var(--ok)}
+.cal .nm{font-family:var(--display);font-size:19px}
+.ff{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ff>div{background:var(--bg);border-radius:8px;padding:8px 10px;font-size:15px}
+.ff>div b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--tek);font-weight:500}
+.ff .ffh{background:none;padding:0 2px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ff .ff7{grid-column:1/-1;background:var(--tek-soft)}
+.sides2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.zion{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+.tol{display:flex;flex-direction:column}
+.tol div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:2px 12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.tol div:last-child{border-bottom:none}
+.tol .mono{grid-row:span 2;color:var(--muted);font-size:12px}
+.tol b{font-family:var(--display);font-weight:500;font-size:17px}
+.langtree>div{display:flex;flex-direction:column;gap:4px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.langtree>div b{font-family:var(--display);font-weight:500;font-size:17px}
+.langtree>div span{padding-left:14px;border-left:2px solid var(--line)}
+.ftree{display:flex;flex-direction:column;gap:8px}
+.ftree .gen{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;position:relative}
+.ftree .gen+.gen::before{content:"";position:absolute;top:-8px;left:50%;width:1px;height:8px;background:var(--line)}
+.pp{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-family:var(--display);font-size:16px;background:var(--surface);min-width:0;max-width:220px}
+.pp small{font-family:var(--body);font-size:12px;color:var(--muted)}
+.pp.key{border-color:var(--tek);background:var(--tek-soft)}
+.pp.w{border-color:var(--wine)}
+.tagn,.tagt{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:2px 8px;margin-right:4px}
+.tagn{background:var(--ok-soft);color:var(--ok)} .tagt{background:var(--olive-soft);color:var(--olive)}
+.jt{display:flex;flex-direction:column;gap:10px}
+.jk{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.jk button{font:inherit;font-size:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+.jk button.on{background:var(--tek-soft)}
+.mapcard{background:var(--bg)}
+.tree,.tree ul{list-style:none;margin:0;padding-left:18px}
+.tree{padding-left:0}
+.tree li{position:relative;padding:4px 0 4px 14px;font-size:15px}
+.tree ul li::before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1px solid var(--line)}
+.tree ul li::after{content:"";position:absolute;left:0;top:15px;width:10px;border-top:1px solid var(--line)}
+.tree ul li:last-child::before{bottom:auto;height:15px}
+.tree b{font-family:var(--display);font-weight:500;font-size:17px}
+.tree span{color:var(--muted)}
+.tree li.key>b{color:var(--tek)}
+.tree i.w{font-style:normal;color:var(--wine);font-weight:500}
+
+svg text{font-family:var(--body)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="toprow">
+    <a class="brand" href="#home">Genesis to Today</a>
+    <div class="prog"><span id="progtxt">0 of 15</span><div class="bar"><i id="progbar"></i></div></div>
+  </div>
+  <nav class="chips" id="chips" aria-label="Lessons"></nav>
+</header>
+<main id="views"></main>
+</div>
+
+<script>
+const SYM0={
+ scroll:{n:"Scroll",he:"מְגִלָּה",cat:"Objects",m:"God's word, given to be taken in. Eating a scroll means making God's word part of you. A sealed scroll means knowledge hidden until the right time.",r:"Ezek 3:1–3 · Isa 29:11 · Rev 5 · 2 Ne 27",l:1},
+ seal:{n:"Seal",he:"חוֹתָם",cat:"Objects",m:"Ownership, authority, and protection. Something sealed stays closed until the rightful person opens it.",r:"Dan 12:4 · Rev 7:3 · D&C 77:8",l:2},
+ tekhelet:{n:"Blue (tekhelet)",he:"תְּכֵלֶת",cat:"Colors",m:"Heaven and God's law. Israelites wore a blue thread in their tassels to remember the commandments. The high priest's robe was all blue.",r:"Num 15:38–40 · Ex 28:31",l:11},
+ word:{n:"Word",he:"דָּבָר",cat:"Actions",m:"God's creative power. When God speaks, things come into being. John calls Jesus the Word.",r:"Gen 1:3 · Ps 33:6 · John 1:1–14",l:3},
+ tav:{n:"Mark (tav)",he:"תָּו",cat:"Objects",m:"God marks those who belong to him, for protection. The last letter, tav, was once shaped like an X.",r:"Ezek 9:4 · Rev 7:3 · Ex 12:13",l:4},
+ honey:{n:"Honey",he:"דְּבַשׁ",cat:"Objects",m:"The sweetness of God's word and the abundance of the promised land.",r:"Ps 19:10 · Ps 119:103 · Ex 3:8",l:4},
+ eighteen:{n:"18 (chai)",he:"חַי",cat:"Numbers",m:"Life. The letters of chai (living) add up to 18, so Jews give gifts in multiples of 18.",r:"Gematria tradition",l:4},
+ name:{n:"Name",he:"שֵׁם",cat:"Actions",m:"A name is identity and character. A new name marks a new nature or covenant.",r:"Gen 17:5 · Gen 32:28 · Mosiah 5:8–12 · Rev 2:17",l:5},
+ oil:{n:"Oil",he:"שֶׁמֶן",cat:"Objects",m:"Setting apart for God, the Spirit, and healing. Kings, priests, and the sick were anointed.",r:"1 Sam 16:13 · Ex 30:22–30 · James 5:14 · D&C 42:44",l:6},
+ olive:{n:"Olive tree",he:"זַיִת",cat:"Objects",m:"Israel as God's cultivated tree, pruned, grafted, and gathered.",r:"Jer 11:16 · Rom 11:17–24 · Jacob 5",l:6},
+ breath:{n:"Breath, wind, spirit",he:"רוּחַ",cat:"Body",m:"One Hebrew word for all three. Life comes when God breathes into dust.",r:"Gen 1:2 · Gen 2:7 · Ezek 37:9–10 · John 20:22",l:7},
+ dust:{n:"Dust",he:"עָפָר",cat:"Body",m:"Human origin and mortality. Sitting in dust and ashes shows humility and mourning.",r:"Gen 2:7 · Gen 3:19 · Gen 18:27 · Job 42:6",l:7},
+ kidneys:{n:"Kidneys (reins)",he:"כְּלָיוֹת",cat:"Body",m:"Your innermost thoughts and motives. The KJV word reins means kidneys.",r:"Ps 7:9 · Jer 17:10",l:7},
+ bread:{n:"Bread",he:"לֶחֶם",cat:"Objects",m:"God's daily provision: manna in the wilderness, a double portion for the Sabbath, and Jesus as the bread of life.",r:"Ex 16:4, 22 · John 6:35 · Matt 6:11",l:8},
+ house:{n:"House",he:"בַּיִת",cat:"Places",m:"A building, a family, a dynasty, or the temple. God promised David a house, meaning a royal line.",r:"Gen 28:17 · 2 Sam 7:11–13 · D&C 88:119",l:8},
+ rock:{n:"Rock",he:"צוּר",cat:"Places",m:"God's reliability. A concrete Hebrew picture for an abstract idea: faithfulness you can stand on.",r:"Ps 18:2 · Matt 7:24 · Hel 5:12",l:9},
+ wrestle:{n:"Wrestling",he:"וַיֵּאָבֵק",cat:"Actions",m:"Earnest, personal struggle with God that leaves you changed and blessed.",r:"Gen 32:24–30 · Enos 1:2",l:10},
+ seven:{n:"Seven",he:"שֶׁבַע",cat:"Numbers",m:"Completeness, covenant, and creation. The Hebrew word for swearing an oath comes from the same root.",r:"Gen 2:2–3 · Gen 21:31 · Lev 25:8",l:11},
+ salt:{n:"Salt",he:"מֶלַח",cat:"Objects",m:"A covenant that lasts, since salt preserves. Offerings were salted; Jews dip Sabbath bread in salt.",r:"Lev 2:13 · Num 18:19 · Matt 5:13 · D&C 101:39–40",l:11},
+ moon:{n:"New moon",he:"רֹאשׁ חֹדֶשׁ",cat:"Places",m:"Renewal. Each Hebrew month begins with the new moon, a small new beginning every month.",r:"Num 10:10 · Ps 81:3 · Isa 66:23",l:11},
+ fence:{n:"Fence",he:"סְיָג",cat:"Places",m:"Extra boundaries around a commandment, so you don't come near breaking it.",r:"Pirkei Avot 1:1",l:12},
+ light:{n:"Light",he:"אוֹר",cat:"Objects",m:"God's first creation, his presence, and truth. Jesus calls himself the light of the world.",r:"Gen 1:3 · John 1:4–9 · John 8:12 · D&C 88:6–13",l:13},
+ witness:{n:"Two witnesses",he:"עֵדִים",cat:"Actions",m:"Truth is established by more than one witness. Scripture often gives two or more accounts of the same event, each adding something.",r:"Deut 19:15 · 2 Cor 13:1 · 2 Ne 27:12–14 · D&C 6:28",l:14},
+ head:{n:"Head, beginning",he:"רֹאשׁ",cat:"Body",m:"Rosh means head, first, and chief. Bereshit, the first word of the Bible, grows from it.",r:"Gen 1:1 · Ex 12:2 · Eph 1:22",l:13}
+};
+/* ======================= DATA ======================= */
+const CR="https://www.churchofjesuschrist.org/study/scriptures/";
+const HUB="course-home.html",ATLAS="atlas.html",PLAN="reading-plan.html",REVIEW="review.html",LEDGER="law-ledger.html",U0="unit0.html";
+const TRACK={core:"Core story",mind:"Mind",lang:"Language",life:"Living Judaism"};
+
+const SYM1={
+ deep:{n:"The deep, the waters",he:"תְּהוֹם",cat:"Places",m:"Chaos and the unknown, which God orders and calms. Creation begins over \"the deep\" (tehom); the flood returns it; Jesus stills the sea.",r:"Gen 1:2 · Gen 7:11 · Ps 29:3 · Mark 4:39",l:1},
+ image:{n:"Image of God",he:"צֶלֶם",cat:"Body",m:"Humans as God's representatives on earth, like a king's statue standing for the king. Restoration scripture reads it literally too: God has a body in whose image we are made.",r:"Gen 1:26–27 · Moses 2:26–27 · Ether 3:15 · D&C 130:22",l:1},
+ stars:{n:"Stars",he:"כּוֹכָבִים",cat:"Objects",m:"Countless descendants, heavenly beings, and order. Abraham is told his seed will be as the stars and is shown them in vision.",r:"Gen 15:5 · Job 38:7 · Abr 3:1–14 · Rev 12:1",l:2},
+ mountain:{n:"Mountain",he:"הַר",cat:"Places",m:"The meeting place of heaven and earth: Moses 1, Moriah, Sinai, Zion, the Mount of Olives. Temples are \"the mountain of the Lord's house.\"",r:"Moses 1:1 · Gen 22:14 · Isa 2:2 · Matt 5:1",l:2},
+ garden:{n:"Garden",he:"גַּן",cat:"Places",m:"God's presence and life: Eden, Gethsemane, and the garden tomb. The Persian word for a walled garden gives us \"paradise.\"",r:"Gen 2:8 · John 18:1 · John 19:41 · Rev 22:1–2",l:3},
+ treeoflife:{n:"Tree of life",he:"עֵץ הַחַיִּים",cat:"Objects",m:"Eternal life and the love of God. Guarded after the Fall, seen again in Lehi's dream and at the end of Revelation. The menorah is shaped like a tree.",r:"Gen 2:9; 3:24 · 1 Ne 11:21–22 · Prov 3:18 · Rev 22:2",l:3},
+ cherubim:{n:"Cherubim",he:"כְּרֻבִים",cat:"Objects",m:"Guardians of God's holy presence: at Eden's gate, on the ark's mercy seat, woven into the Temple veil.",r:"Gen 3:24 · Ex 25:18–22 · Ex 26:31 · Alma 42:2–3",l:3},
+ east:{n:"East",he:"קֶדֶם",cat:"Places",m:"The direction of God's coming and of entering his presence. Eden's gate and the Temple's entrance faced east; Adam and Cain went eastward, away.",r:"Gen 3:24 · Gen 4:16 · Ezek 43:2 · Matt 24:27",l:3},
+ river:{n:"River from the sanctuary",he:"נָהָר",cat:"Places",m:"Life flowing out from God's presence: Eden's river, Ezekiel's temple river, and the river of life in the New Jerusalem.",r:"Gen 2:10 · Ezek 47:1–12 · Ps 46:4 · Rev 22:1",l:3},
+ serpent:{n:"Serpent",he:"נָחָשׁ",cat:"Objects",m:"A double symbol: the tempter in Eden, and the bronze serpent lifted up to heal, which Jesus applies to himself.",r:"Gen 3:1 · Num 21:8–9 · John 3:14 · Hel 8:14–15",l:4},
+ figleaves:{n:"Fig leaves",he:"עֲלֵה תְאֵנָה",cat:"Objects",m:"Human attempts to cover shame. Jesus later curses a fig tree with leaves but no fruit.",r:"Gen 3:7 · Mark 11:13–14",l:4},
+ garments:{n:"Coats of skins, garments",he:"כָּתְנוֹת עוֹר",cat:"Objects",m:"God clothing people: Adam and Eve, the priests' holy garments, Joseph's robe, the robe given to the returning son. A covering given by God, not made by us.",r:"Gen 3:21 · Ex 28:2 · Luke 15:22 · Isa 61:10",l:4},
+ watchman:{n:"Keeper, watchman",he:"שֹׁמֵר",cat:"Actions",m:"One who guards what God entrusts: the garden, a brother, a city, Israel. \"He that keepeth Israel shall neither slumber nor sleep.\"",r:"Gen 2:15 · Gen 4:9 · Ezek 3:17 · Ps 121:4",l:5},
+ blood:{n:"Blood",he:"דָּם",cat:"Body",m:"Life itself. Abel's blood cries from the ground; sacrificial blood atones; Christ's blood speaks better things than Abel's.",r:"Gen 4:10 · Lev 17:11 · Heb 12:24 · Mosiah 3:7",l:6},
+ firstling:{n:"Firstling, firstborn",he:"בְּכוֹר",cat:"Objects",m:"The first and best, given to God: Abel's firstling, Israel's firstborn redeemed at Passover, Christ the Firstborn.",r:"Gen 4:4 · Ex 13:2 · Col 1:15 · D&C 93:21",l:6},
+ remembrance:{n:"Book of remembrance",he:"סֵפֶר זִכָּרוֹן",cat:"Objects",m:"A record kept by God's people of covenants and family. Adam's children kept one; Malachi says God keeps one too.",r:"Moses 6:5–8 · Mal 3:16 · D&C 128:7–8",l:6},
+ zion:{n:"Zion",he:"צִיּוֹן",cat:"Places",m:"The pure in heart; a people of one heart and one mind with no poor among them; Jerusalem's holy hill; the future city of God.",r:"Moses 7:18 · D&C 97:21 · Ps 48:2 · Isa 2:3",l:7},
+ clay:{n:"Clay on the eyes",he:"טִיט",cat:"Actions",m:"Opening spiritual sight. God puts clay on Enoch's eyes so he sees visions; Jesus puts clay on a blind man's eyes and he sees.",r:"Moses 6:35–36 · John 9:6–7",l:7},
+ rainbow:{n:"Rainbow",he:"קֶשֶׁת",cat:"Objects",m:"God's covenant never to flood the earth again. The Hebrew word also means a war bow, hung up in the clouds: God puts down his weapon.",r:"Gen 9:13–16 · Ezek 1:28 · Rev 4:3 · JST Gen 9:21–25",l:8},
+ dove:{n:"Dove",he:"יוֹנָה",cat:"Objects",m:"Peace, new beginnings, and the Holy Ghost. Noah's dove returns with an olive leaf; the Spirit descends like a dove at Jesus' baptism. Jonah's name means dove.",r:"Gen 8:8–12 · Matt 3:16 · 1 Ne 11:27",l:8},
+ forty:{n:"Forty",he:"אַרְבָּעִים",cat:"Numbers",m:"A time of testing or preparation: 40 days of rain, Moses 40 days on Sinai, Israel 40 years, Elijah 40 days, Jesus 40 days fasting.",r:"Gen 7:12 · Ex 24:18 · Num 14:33 · Matt 4:2",l:8},
+ tower:{n:"Tower",he:"מִגְדָּל",cat:"Places",m:"Human pride trying to reach heaven on its own terms. Contrast Jacob's ladder, where heaven reaches down.",r:"Gen 11:4 · Ether 1:33 · 1 Ne 8:26 · Gen 28:12",l:9},
+ seventy:{n:"Seventy",he:"שִׁבְעִים",cat:"Numbers",m:"All the nations. Genesis 10 lists 70; Jacob's family that went to Egypt numbered 70; Moses chose 70 elders; Jesus sent out 70.",r:"Gen 10 · Ex 1:5 · Num 11:16 · Luke 10:1",l:9},
+ altar:{n:"Altar",he:"מִזְבֵּחַ",cat:"Places",m:"A place of sacrifice, covenant, and prayer. Abraham builds altars wherever he goes; in Abraham 1 he is nearly sacrificed on one.",r:"Gen 12:7–8 · Gen 22:9 · Abr 1:12 · 1 Ne 2:7",l:10},
+ circumcision:{n:"Circumcision",he:"מִילָה",cat:"Body",m:"The covenant sign in the flesh. The prophets and Paul call for circumcision of the heart.",r:"Gen 17:10–14 · Deut 10:16 · Rom 2:29 · Moro 8:8",l:10},
+ well:{n:"Well, spring",he:"בְּאֵר",cat:"Places",m:"Where God meets the outcast and where matches are made: Hagar, Rebekah, Rachel, Zipporah, and the Samaritan woman.",r:"Gen 16:7, 14 · Gen 24:11 · Gen 29:2 · John 4:6",l:11},
+ wilderness:{n:"Wilderness",he:"מִדְבָּר",cat:"Places",m:"A place of testing that becomes a place of meeting God: Hagar, Israel, Elijah, John the Baptist, Jesus, Lehi.",r:"Gen 21:14–20 · Deut 8:2 · 1 Kgs 19:4 · 1 Ne 2:2",l:11},
+ lamb:{n:"Lamb",he:"שֶׂה",cat:"Objects",m:"The innocent substitute God provides. \"God will provide himself a lamb\"; the Passover lamb; \"Behold the Lamb of God.\"",r:"Gen 22:8 · Ex 12:3–5 · John 1:29 · 1 Ne 11:21",l:12},
+ thorns:{n:"Thorns",he:"קוֹץ",cat:"Objects",m:"The curse of a fallen world. Thorns grow after the Fall, a ram is caught in a thicket, and Jesus wears a crown of thorns.",r:"Gen 3:18 · Gen 22:13 · Matt 27:29",l:12},
+ shofar:{n:"Shofar",he:"שׁוֹפָר",cat:"Objects",m:"The ram's horn trumpet. It recalls the ram in Isaac's place, sounded at Sinai, Jericho, and Rosh Hashanah.",r:"Gen 22:13 · Ex 19:16 · Josh 6:20 · Lev 23:24",l:12},
+ ladder:{n:"Ladder",he:"סֻלָּם",cat:"Objects",m:"Connection between heaven and earth. Jacob's ladder at Bethel; Jesus says he is that connection.",r:"Gen 28:12 · John 1:51",l:13},
+ heel:{n:"Heel",he:"עָקֵב",cat:"Body",m:"Struggle and supplanting. The serpent bruises the heel of the woman's seed; Jacob is born grabbing Esau's heel.",r:"Gen 3:15 · Gen 25:26 · Hosea 12:3",l:13},
+ pillar:{n:"Pillar stone",he:"מַצֵּבָה",cat:"Objects",m:"A standing stone marking where God appeared or a covenant was made. Jacob sets one up at Bethel and anoints it with oil.",r:"Gen 28:18–22 · Gen 31:45 · Josh 24:26–27",l:13},
+ dreams:{n:"Dreams",he:"חֲלוֹם",cat:"Actions",m:"A way God reveals the future: Jacob, Joseph, Pharaoh, Nebuchadnezzar, Joseph the husband of Mary, Lehi.",r:"Gen 28:12 · Gen 37:5–10 · Gen 41 · Matt 1:20 · 1 Ne 8",l:14},
+ silver:{n:"Silver for a person",he:"כֶּסֶף",cat:"Objects",m:"The price of betrayal: Joseph sold for 20 pieces of silver, Jesus for 30.",r:"Gen 37:28 · Zech 11:12–13 · Matt 26:15",l:14},
+ pit:{n:"Pit",he:"בּוֹר",cat:"Places",m:"Descent toward death and Sheol, and the place God lifts people up from. Joseph's pit, Jeremiah's cistern.",r:"Gen 37:24 · Jer 38:6 · Ps 40:2 · Zech 9:11",l:14},
+ whirlwind:{n:"Whirlwind",he:"סְעָרָה",cat:"Objects",m:"God's overwhelming presence. He answers Job from a whirlwind and takes Elijah up in one.",r:"Job 38:1 · 2 Kgs 2:11 · Ezek 1:4",l:15},
+ ashes:{n:"Sackcloth and ashes",he:"שַׂק וָאֵפֶר",cat:"Actions",m:"Mourning and repentance made visible. Job sits in ashes; Nineveh repents in sackcloth.",r:"Job 2:8; 42:6 · Jonah 3:6 · Matt 11:21 · Mosiah 11:25",l:15},
+ goel:{n:"Redeemer (go'el)",he:"גֹּאֵל",cat:"Actions",m:"The next of kin who buys back family land, frees a relative from slavery, or avenges blood. Boaz is Ruth's go'el; Job's \"redeemer\" lives.",r:"Job 19:25 · Lev 25:25 · Ruth 4:4–6 · Isa 41:14",l:15}
+};
+
+const L=[
+/* ---------- 1.1 ---------- */
+{id:1,num:"1.1",tr:"core",min:18,title:"In the beginning",sub:"Creation in Genesis, Moses, and Abraham",
+lede:"Genesis opens not with a science lesson but with a claim: one God made everything, on purpose, in order, and called it good.",
+story:[`Genesis 1 is built like a house. On days 1–3 God <b>forms</b> spaces: light and dark, sky and sea, dry land. On days 4–6 he <b>fills</b> them: sun, moon, and stars; birds and fish; animals and people. On day 7 he rests. The pattern is the message: creation is ordered, and God is its builder.`,
+`Read against its world, Genesis 1 is bold. In Babylon's creation story, <i>Enuma Elish</i>, the god Marduk splits a sea monster's body to make the sky, and humans are made to do the gods' chores. In Genesis, the sea is just water, the sun and moon are \"lights\" (Genesis doesn't even use their names, which were also names of gods), and humans are made in God's own image to care for the world.`,
+`Restoration scripture adds two accounts. In Moses 2, God speaks in the first person: \"I, God.\" In Abraham 4–5, \"the Gods\" organize the earth from existing material and call the days \"times.\" They \"watched those things which they had ordered until they obeyed\" (Abraham 4:18).`],
+visual:`<p class="label">See it: forming and filling</p><div class="card"><div class="ff"><div class="ffh">Forming · fixes \"without form\"</div><div class="ffh">Filling · fixes \"void\"</div>
+<div><b>Day 1</b>Light and darkness</div><div><b>Day 4</b>Sun, moon, and stars</div><div><b>Day 2</b>Sky and waters</div><div><b>Day 5</b>Birds and fish</div><div><b>Day 3</b>Dry land and plants</div><div><b>Day 6</b>Animals and humans</div><div class="ff7"><b>Day 7</b>God rests and blesses the day</div></div><p class="note">Each filling day matches the forming day above it: lights fill the light, creatures fill the sky and sea, animals and people live on the land.</p></div>
+<p class="label" style="margin-top:8px">See it: three creation accounts</p><div class="card"><div class="scroll"><table class="cmp"><thead><tr><th></th><th>Genesis 1</th><th>Moses 2</th><th>Abraham 4</th></tr></thead><tbody>
+<tr><td>Who speaks</td><td>A narrator: \"God said\"</td><td>God to Moses: \"I, God\"</td><td>A narrator: \"the Gods\"</td></tr>
+<tr><td>Through whom</td><td>Not stated</td><td>\"By mine Only Begotten\" (2:1)</td><td>The Gods in council</td></tr>
+<tr><td>Time</td><td>Days</td><td>Days</td><td>\"Times\" (4:8)</td></tr>
+<tr><td>Material</td><td>Not stated</td><td>Not stated</td><td>\"Organized and formed\" (4:1)</td></tr>
+<tr><td>Spiritual creation first</td><td>Not stated</td><td>Yes (Moses 3:5)</td><td>Planned first (5:3–5)</td></tr></tbody></table></div></div>`,
+reads:[["Gen 1",CR+"ot/gen/1?lang=eng","Genesis 1:1–2:3 — The seven days."],["Moses 2",CR+"pgp/moses/2?lang=eng","Moses 2 — God tells Moses the creation in the first person."],["Abr 4",CR+"pgp/abr/4?lang=eng","Abraham 4 — The Gods organize the earth."],["Ps 104",CR+"ot/ps/104?lang=eng","Psalm 104 — A creation hymn. Compare its order with Genesis 1."],["John 1",CR+"nt/john/1?lang=eng","John 1:1–5 — \"All things were made by him.\""]],
+word:{he:"תֹהוּ וָבֹהוּ",n:"Tohu va-vohu",say:"TOH-hoo vah-VOH-hoo",t:`\"Without form, and void\" (Genesis 1:2). A rhyming pair: <i>tohu</i> means empty wasteland, <i>bohu</i> means emptiness. Days 1–3 answer <i>tohu</i> by giving shape; days 4–6 answer <i>bohu</i> by filling it. The grammar of the chapter solves its opening problem.`},
+person:{i:"A",n:"Augustine of Hippo",m:"354–430 · bishop, theologian",t:`The most influential Christian thinker in the West. He wrote five commentaries on Genesis, including <i>The Literal Meaning of Genesis</i>, and changed his mind about it more than once.`,
+traits:[["Personality","Restless, brilliant, painfully honest about himself. His <i>Confessions</i> is the first great autobiography in the West."],["Famous warning","He wrote that Christians who talk nonsense about nature while claiming to explain Genesis make scripture look foolish to unbelievers (Literal Meaning of Genesis 1.19.39)."],["Flaw or controversy","His teaching on original sin shaped Western Christianity for 1,500 years. Latter-day Saints and Jews reject it (Lesson 1.4)."],["Why he matters","He shows that careful, humble reading of Genesis is an ancient Christian practice, not a modern compromise."]]},
+christ:`\"All things were made by him; and without him was not any thing made\" (John 1:3). Moses 1:33 says the same: \"by the Son I created them, which is mine Only Begotten.\" When Jesus stood in a boat and told a raging sea \"Peace, be still\" (Mark 4:39), his disciples asked, \"What manner of man is this?\" In Genesis, only God commands the deep.`,
+world:[`<b>Babylon:</b> <i>Enuma Elish</i>, Babylon's creation epic, was recited at the New Year festival. It was composed by about 1100 BC or earlier; the oldest surviving copies date to about 900 BC.`,`<b>Egypt:</b> one tradition, preserved on the Shabaka Stone, has the god Ptah create by thinking and speaking.`,`<b>The Americas:</b> the Maya <i>Popol Vuh</i>, written down in the 1550s from older tradition, has the gods make humans from maize after earlier attempts fail.`],
+hard:{q:"Can Genesis and science both be true?",f:["Believing view","The Church takes no official position on the age of the earth or how life developed. Its 1909 First Presidency statement \"The Origin of Man\" affirms that God created Adam, and BYU teaches evolution in its biology courses. Many members read Genesis as answering who and why, and science as answering how. Abraham's \"times\" allow long periods."],c:["Critical view","A plain reading gives six days and a young earth. The evidence shows an earth about 4.5 billion years old and life developing over hundreds of millions of years. Genesis 1 also describes a solid dome (<i>raqia</i>, \"firmament\") holding back waters above the sky, which reflects ancient cosmology, not modern astronomy."],note:"Ask what Genesis 1 is trying to teach its first readers. Then ask what science is trying to measure. They may not be competing. For the full case for and against a Creator, see <a href=\"common-ground.html#atheism\">Common Ground</a>."},
+symbols:["deep","image","light","seven"],
+life:`<p>Every Friday night, the Kiddush blessing over wine begins with Genesis 2:1–3: \"And the heavens and the earth were finished.\" It calls the Sabbath <i>zikaron l'ma'aseh vereshit</i>, \"a remembrance of the work of creation.\" Jews retell creation every week, at the dinner table.</p>`,
+maps:[],quiz:"l1",prompt:"Which day of creation means the most to you, and why?"},
+
+/* ---------- 1.2 ---------- */
+{id:2,num:"1.2",tr:"core",min:18,title:"Before the world was",sub:"Moses 1, Abraham 3, and the council in heaven",
+lede:"Before Genesis, the Pearl of Great Price opens with two visions. Moses learns God's purpose, and Abraham sees the spirits who lived before the world was made.",
+story:[`<b>Moses 1.</b> Moses talks with God face to face and sees the world and its people. He learns God's purpose: \"This is my work and my glory—to bring to pass the immortality and eternal life of man\" (1:39). When God withdraws, Moses is left weak and says, \"man is nothing, which thing I never had supposed\" (1:10). Then Satan comes demanding worship. Moses answers, \"I am a son of God\" (1:13), and casts him out in the name of the Only Begotten.`,
+`<b>Abraham 3.</b> Abraham sees the stars, then \"the intelligences that were organized before the world was,\" among them \"many of the noble and great ones.\" God tells him, \"thou wast chosen before thou wast born\" (3:22–23). A council plans to make an earth and \"prove them herewith, to see if they will do all things whatsoever the Lord their God shall command them\" (3:25).`,
+`<b>Two proposals.</b> In Moses 4:1–4, Satan offers to redeem everyone so \"one soul shall not be lost\" and demands God's honor. The Son says, \"Father, thy will be done, and the glory be thine forever.\" Satan's plan would have destroyed agency, so he was cast out. The Bible gives glimpses of this too: \"when the morning stars sang together\" (Job 38:7) and \"before I formed thee in the belly I knew thee\" (Jeremiah 1:5).`],
+visual:`<p class="label">See it: the plan, start to finish</p><div class="flow"><div class="node main"><b>Premortal life</b><br><span class="note">Spirits with God; the council; agency; the Son chosen (Abraham 3; Moses 4)</span></div><div class="arr">↓ birth</div><div class="node main"><b>Mortal life</b><br><span class="note">A body, a veil of forgetting, the Fall, testing and growth (2 Nephi 2)</span></div><div class="arr">↓ death</div><div class="node main"><b>Spirit world</b><br><span class="note">Paradise and spirit prison; the gospel preached (1 Peter 3:19; D&C 138)</span></div><div class="arr">↓ resurrection</div><div class="node main"><b>Judgment and glory</b><br><span class="note">Kingdoms of glory (1 Corinthians 15:40–42; D&C 76)</span></div></div>
+<p class="label" style="margin-top:8px">See it: two proposals in the council</p><div class="sides2"><div class="card"><span class="tagline">The Son</span><p>\"Father, thy will be done, and the glory be thine forever\" (Moses 4:2).</p><p>\"Here am I, send me\" (Abraham 3:27).</p><p class="note">Agency kept. The cost: he suffers for all.</p></div><div class="card"><span class="tagline">Lucifer</span><p>\"I will redeem all mankind, that one soul shall not be lost… wherefore give me thine honor\" (Moses 4:1).</p><p class="note">Agency destroyed. The goal: his own glory.</p></div></div>`,
+reads:[["Moses 1",CR+"pgp/moses/1?lang=eng","Moses 1 — Moses sees God, the world, and Satan."],["Abr 3",CR+"pgp/abr/3?lang=eng","Abraham 3 — Stars, intelligences, and the council."],["Moses 4",CR+"pgp/moses/4?lang=eng","Moses 4:1–4 — The two proposals."],["Job 38",CR+"ot/job/38?lang=eng","Job 38:1–7 — \"When the morning stars sang together.\""],["Jer 1",CR+"ot/jer/1?lang=eng","Jeremiah 1:5 — Known before birth."]],
+word:{he:"כָּבוֹד",n:"Kavod",say:"kah-VOHD",t:`\"Glory.\" The root <span class="he">כ-ב-ד</span> means <b>heavy</b>. Glory is weight, substance, importance. \"Honour thy father\" uses the same root: give your parents weight. When God says \"my work and my glory,\" he means what carries the most weight to him: us.`},
+person:{i:"M",n:"Moses on the mountain",m:"Moses 1 · revealed to Joseph Smith in June 1830",t:`Before the Exodus story you'll study in Unit 2, Moses 1 shows Moses as a seer. It was the first major revelation in Joseph Smith's inspired revision of the Bible.`,
+traits:[["Personality","Bold enough to command Satan to leave, humble enough to be stunned by his own nothingness (1:10)."],["Flaw","Exodus shows him insecure about speaking (Exodus 4:10) and quick to anger (Exodus 2:12; Numbers 20:11)."],["Key moment","He tells Satan, \"I can judge between him and thee\" (1:18): he has seen God's glory, so he can tell the counterfeit."],["Role in God's plan","Lawgiver and deliverer, and in Restoration scripture the one who writes down creation."]]},
+christ:`Jesus was chosen in the council before the world was made: the Lamb \"foreordained before the foundation of the world\" (1 Peter 1:19–20). In Abraham 3:27 he answers, \"Here am I, send me,\" the same words Isaiah uses when he volunteers (Isaiah 6:8). His whole earthly life follows that answer: \"not my will, but thine, be done\" (Luke 22:42).`,
+world:[`<b>Greece:</b> Plato taught that souls existed before birth and that learning is really remembering (<i>Meno</i>, c. 380 BC). But for Plato, souls were trapped in a cycle, not sent with a purpose.`,`<b>India:</b> Hindu and Buddhist teaching describes souls passing through many lives by karma.`,`<b>Persia:</b> Zoroastrian faith pictures a cosmic struggle between a good god and an evil spirit. Its dating is debated.`],
+hard:{q:"Did we live before we were born?",f:["Believing view","Jeremiah 1:5, Job 38:7, Abraham 3, and D&C 93:29 (\"Man was also in the beginning with God\") teach a real premortal life. Some Jewish sources picture souls stored in heaven before birth (Talmud, Yevamot 62a), and the early Christian scholar Origen taught pre-existence."],c:["Other Christian view","Jeremiah 1:5 can mean God foreknew Jeremiah, not that he lived before. Origen's idea was condemned in the 500s, and most Christians teach that God creates each soul at conception."],note:"This is one of the clearest differences between Restoration and traditional Christian belief."},
+symbols:["stars","mountain"],
+life:`<p>Every morning, observant Jews pray <i>Elohai neshamah</i>: \"My God, the soul you placed in me is pure. You created it, you formed it, you breathed it into me\" (Talmud, Berakhot 60b). The day begins by thanking God for a soul that came from him.</p>`,
+maps:[],quiz:"l2",prompt:"What does \"thou wast chosen before thou wast born\" mean for how you see your own life?"},
+
+/* ---------- 1.3 ---------- */
+{id:3,num:"1.3",tr:"core",min:17,title:"The garden",sub:"Adam, Eve, and Eden as the first temple",
+lede:"Genesis 2 zooms in from the cosmos to a garden, from \"God\" to \"the LORD God,\" and from all humanity to one man and one woman.",
+story:[`God forms Adam from the dust of the ground. It's a pun: <i>adam</i> (human) from <i>adamah</i> (ground). He plants a garden in Eden, which means \"delight,\" and puts Adam there \"to dress it and to keep it\" (2:15).`,
+`\"It is not good that the man should be alone.\" God makes an <i>ezer kenegdo</i>, \"an help meet for him.\" <i>Ezer</i> is used most often for God himself helping Israel: \"My help cometh from the LORD\" (Psalm 121:2). <i>Kenegdo</i> means \"corresponding to him\" or \"facing him.\" Not an assistant: a partner who meets him eye to eye.`,
+`Many Jewish, Christian, and Latter-day Saint scholars read Eden as the first temple, the place where God walks with people. The verbs for Adam's job, \"dress and keep\" (<i>avad</i> and <i>shamar</i>), are the same verbs used for priests serving in the Tabernacle (Numbers 3:7–8). See the Temples thread on Course home.`],
+visual:`<p class="label">See it: Eden and the Tabernacle</p><div class="card"><div class="scroll"><table class="cmp"><thead><tr><th>Feature</th><th>Eden</th><th>Tabernacle and Temple</th></tr></thead><tbody>
+<tr><td>God walks there</td><td>\"Walking in the garden\" (Gen 3:8)</td><td>\"I will walk among you\" (Lev 26:12; 2 Sam 7:6)</td></tr>
+<tr><td>Entrance on the east</td><td>Gen 3:24</td><td>Ex 27:13–16</td></tr>
+<tr><td>Cherubim guard</td><td>Gen 3:24</td><td>On the ark and the veil (Ex 25:18; 26:31)</td></tr>
+<tr><td>Tree of life</td><td>Gen 2:9</td><td>The menorah, shaped like an almond tree (Ex 25:31–36)</td></tr>
+<tr><td>Gold and onyx</td><td>Gen 2:11–12</td><td>Ex 25:11; 28:9</td></tr>
+<tr><td>A river flows out</td><td>Gen 2:10</td><td>Ezek 47:1–12; Rev 22:1</td></tr>
+<tr><td>\"Dress and keep\"</td><td>Adam's work (Gen 2:15)</td><td>Priests' work (Num 3:7–8)</td></tr>
+<tr><td>Clothed by God</td><td>Gen 3:21</td><td>Priests clothed in holy garments (Ex 28:41)</td></tr></tbody></table></div></div>`,
+reads:[["Gen 2",CR+"ot/gen/2?lang=eng","Genesis 2:4–25 — The garden and the first couple."],["Moses 3",CR+"pgp/moses/3?lang=eng","Moses 3 — Spiritual and physical creation."],["Abr 5",CR+"pgp/abr/5?lang=eng","Abraham 5 — The Gods plan, then form."],["Ps 121",CR+"ot/ps/121?lang=eng","Psalm 121 — The God who is our ezer."],["Rev 22",CR+"nt/rev/22?lang=eng","Revelation 22:1–5 — Eden restored."]],
+word:{he:"אָדָם · אֲדָמָה",n:"Adam · adamah",say:"ah-DAHM · ah-dah-MAH",t:`<i>Adam</i> means \"human\" (and is also a name); <i>adamah</i> means \"ground, soil.\" An English pun would be \"earthling from the earth\" or \"human from humus.\" Genesis 3:19 closes the circle: \"for dust thou art, and unto dust shalt thou return.\"`},
+person:{i:"A",n:"Adam",m:"The first man · Michael, the Ancient of Days",t:`In Restoration scripture, Adam is Michael the archangel (D&C 27:11; 107:54) and the \"Ancient of Days\" of Daniel 7 (D&C 116). He was baptized and received the priesthood (Moses 6:64–67).`,
+traits:[["Personality","Obedient and teachable. Asked why he offers sacrifice: \"I know not, save the Lord commanded me\" (Moses 5:6)."],["Flaw","In Genesis 3:12 he blames Eve, and even God: \"The woman whom thou gavest to be with me.\""],["Legacy","Gathered his posterity at Adam-ondi-Ahman to bless them before he died (D&C 107:53–56)."],["Role in God's plan","Opened mortality for all of us, and presides over his family under Christ."]]},
+christ:`Paul calls Christ \"the last Adam\" (1 Corinthians 15:45): \"as in Adam all die, even so in Christ shall all be made alive\" (15:22). The Passion story returns to a garden: Jesus prays in Gethsemane, is buried in a tomb in a garden (John 19:41), and Mary Magdalene first mistakes the risen Lord for \"the gardener\" (John 20:15). Eden is lost in a garden and restored in one.`,
+world:[`<b>Sumer:</b> a myth called <i>Enki and Ninhursag</i> describes Dilmun, a pure land with no sickness or death.`,`<b>Greece:</b> Hesiod (c. 700 BC) describes a lost Golden Age when people lived like gods.`,`<b>Persia:</b> our word paradise comes from Old Persian <i>pairidaeza</i>, a walled garden. The Greek Septuagint used <i>paradeisos</i> for Eden.`],
+hard:{q:"Were Adam and Eve real people?",f:["Believing view","Restoration scripture treats them as historical (Moses 6:22; D&C 107:53–56; 2 Nephi 2), and the Church teaches they were real. Jesus and Paul both refer to them (Matthew 19:4; Romans 5:14)."],c:["Critical view","Population genetics indicates the human population did not shrink to two people within at least the last several hundred thousand years. Many scholars read Adam, whose name simply means \"human,\" as a figure representing humanity. Some believers hold that Adam and Eve were real first covenant parents without being everyone's only biological ancestors."],note:"Notice which claims are scriptural and which are interpretations of how they fit with science."},
+symbols:["garden","treeoflife","cherubim","east","river"],
+life:`<p>At a Jewish wedding, the Seven Blessings (<i>Sheva Brachot</i>) include this one: \"Grant perfect joy to these loving companions, as you gladdened your creation in the Garden of Eden of old.\" Every marriage is pictured as a return to Eden.</p>`,
+maps:[["flood","Before the flood: two views"]],quiz:"l3",prompt:"How does reading Eden as a temple change how you think about temples today?"},
+
+/* ---------- 1.4 ---------- */
+{id:4,num:"1.4",tr:"mind",min:20,title:"The Fall: three views",sub:"Augustine, the rabbis, and the Restoration read Genesis 3",
+lede:"The same chapter, three very different readings. How you read Genesis 3 shapes how you see yourself.",
+story:[`The serpent questions God's word; Eve eats and gives to Adam; their eyes open; they sew fig leaves and hide. God calls, \"Where art thou?\" (3:9). Consequences follow: pain, toil, thorns, death. God clothes them in coats of skins, and cherubim guard the way to the tree of life.`,
+`<b>Western Christianity</b>, following Augustine around AD 400, read this as a fall from perfection that passed sin and guilt to every human. Babies are born guilty, so they need baptism. <b>Judaism</b> sees no inherited guilt. Each person has a good inclination (<i>yetzer tov</i>) and an evil one (<i>yetzer hara</i>) and must choose; God tells Cain, \"sin lieth at the door… thou shalt rule over him\" (4:7).`,
+`<b>The Restoration</b> reads the Fall as a necessary step: \"Adam fell that men might be; and men are, that they might have joy\" (2 Nephi 2:25). Eve rejoices: \"Were it not for our transgression we never should have had seed, and never should have known good and evil, and the joy of our redemption\" (Moses 5:11). And \"men will be punished for their own sins, and not for Adam's transgression\" (Article of Faith 2).`],
+visual:`<p class="label">See it: three readings side by side</p><div class="card"><div class="scroll"><table class="cmp"><thead><tr><th></th><th>Augustine and Western Christianity</th><th>Judaism</th><th>The Restoration</th></tr></thead><tbody>
+<tr><td>What happened?</td><td>A catastrophe: humanity fell from perfection</td><td>Humans gained knowledge and lost the garden</td><td>A transgression that was part of God's plan</td></tr>
+<tr><td>Do we inherit guilt?</td><td>Yes: original sin</td><td>No</td><td>No (Article of Faith 2; Moroni 8:8)</td></tr>
+<tr><td>Little children</td><td>Need baptism</td><td>Innocent</td><td>\"Alive in Christ\" (Moroni 8:12)</td></tr>
+<tr><td>Eve</td><td>Often blamed</td><td>Mixed: sometimes blamed, sometimes defended</td><td>Wise and courageous (Moses 5:11)</td></tr>
+<tr><td>Key verse</td><td>Romans 5:12</td><td>Genesis 4:7</td><td>2 Nephi 2:25</td></tr></tbody></table></div></div>
+<p class="label" style="margin-top:8px">Try it: which reading is this?</p><div class="sort" id="fallSort"></div><p class="mono" id="fallScore"></p>`,
+reads:[["Gen 3",CR+"ot/gen/3?lang=eng","Genesis 3 — The serpent, the fruit, and the expulsion."],["Moses 4",CR+"pgp/moses/4?lang=eng","Moses 4 — The Restoration's version of Genesis 3."],["Moses 5",CR+"pgp/moses/5?lang=eng","Moses 5:1–12 — Adam and Eve after Eden."],["2 Ne 2",CR+"bofm/2-ne/2?lang=eng","2 Nephi 2:15–27 — Lehi on the Fall and agency."],["Rom 5",CR+"nt/rom/5?lang=eng","Romans 5:12–19 — The passage behind original sin."]],
+word:{he:"יֵצֶר",n:"Yetzer",say:"YEH-tser",t:`\"Inclination, impulse.\" The root means to form, like a potter: in Genesis 2:7, God \"formed\" (<i>vayyitser</i>) man. The rabbis noticed that word is spelled with two yods and read it as God forming two inclinations, one good and one evil (Talmud, Berakhot 61a). The evil inclination isn't a curse; it's raw drive to be ruled.`},
+person:{i:"E",n:"Eve",m:"\"The mother of all living\" (Genesis 3:20)",t:`Her Hebrew name <i>Chavah</i> sounds like the word for life (<i>chai</i>). In Moses 5 she is the first to understand what the Fall made possible.`,
+traits:[["Personality","A seeker. She saw the fruit was \"to be desired to make one wise\" (Genesis 3:6)."],["Controversy","For centuries Eve was blamed for sin and used to justify silencing women (compare 1 Timothy 2:13–14). Latter-day Saint leaders instead praise her wisdom and courage."],["Key words","\"Were it not for our transgression we never should have had seed\" (Moses 5:11)."],["Role in God's plan","Mother of all living, who chose mortality so the human family could exist."]]},
+christ:`Genesis 3:15 promises that the woman's seed will crush the serpent's head while the serpent bruises his heel. Christians from Irenaeus on have called it the first announcement of the gospel. Before leaving Eden, God himself makes coats of skins to cover Adam and Eve: an animal dies so their shame is covered. Moses 5:7 says sacrifice was \"a similitude of the sacrifice of the Only Begotten.\"`,
+world:[`<b>Mesopotamia:</b> in the Epic of Gilgamesh, the hero finds a plant of eternal youth, and a serpent steals it while he bathes (Tablet XI).`,`<b>Greece:</b> Hesiod's Pandora (c. 700 BC) opens a jar that releases evils on the world: another story blaming the first woman.`,`<b>India:</b> Buddhist teaching (c. 500 BC) locates suffering in desire, not in an ancestor's sin.`],
+hard:{q:"Was the Fall a tragedy or a step forward?",f:["Restoration view","It was part of the plan. Without it, Adam and Eve \"would have had no children\" and \"would have remained in a state of innocence, having no joy\" (2 Nephi 2:22–23). It was a transgression of a command, not a sin of rebellion, and Christ redeems all from it unconditionally."],c:["Traditional Christian and critical view","Romans 5:12 says death and sin entered through one man; the Fall is a real catastrophe only Christ undoes. Critics also ask why God would forbid what he needed them to do. Restoration readers point to Moses 3:17: \"thou mayest choose for thyself.\""],note:"This may be the single biggest difference between Latter-day Saint and traditional Christian theology."},
+symbols:["serpent","figleaves","garments"],
+life:`<p>Jewish tradition says Adam and Eve were created on Rosh Hashanah, sinned that same day, were judged, and were forgiven, so God told Adam this day would become a day of judgment and pardon for his children (Leviticus Rabbah 29:1). The New Year is a yearly return to the Fall, and to mercy.</p>`,
+maps:[],quiz:"l4",prompt:"Which reading of the Fall did you grow up with? Has it changed how you see yourself?"},
+
+/* ---------- 1.5 ---------- */
+{id:5,num:"1.5",tr:"lang",min:20,title:"The Hebrew verb",sub:"Past, ongoing, and \"and he said\"",
+lede:"Hebrew stories run on one verb form: \"and he said,\" \"and he went,\" \"and it was.\" Learn it, and Genesis starts to read itself.",
+story:[`Hebrew verbs are built from a 3-letter root plus a pattern. Two basic forms matter most. The <b>qatal</b> (perfect) adds endings and usually describes a completed action: <span class="he">שָׁמַר</span> <i>shamar</i>, \"he kept.\" The <b>yiqtol</b> (imperfect) adds prefixes and usually describes ongoing or future action: <span class="he">יִשְׁמֹר</span> <i>yishmor</i>, \"he will keep.\"`,
+`Stories use a special chain: <i>and</i> plus the yiqtol form, called <b>wayyiqtol</b>. It means \"and he did\" in a past narrative. Genesis 1 is full of them: <span class="he">וַיֹּאמֶר</span> <i>vayomer</i>, \"and he said\"; <span class="he">וַיַּרְא</span> <i>vayar</i>, \"and he saw\"; <span class="he">וַיְהִי</span> <i>vayehi</i>, \"and it was.\" That's why so many King James verses begin with \"And.\"`,
+`Hebrew cares more about whether an action is complete or ongoing than exactly when it happens. If that sounds familiar, it should: Polish and other Slavic languages do something similar with perfective and imperfective verbs, like <i>napisać</i> and <i>pisać</i>.`],
+visual:`<p class="label">See it: one root, many forms · tap a form</p><div class="card"><div class="tabs" id="verbForms"></div><div class="out" id="verbOut"></div></div>
+<p class="label" style="margin-top:8px">Practice: Genesis 1:3, tap each word (read right to left)</p><div class="inter" id="gen13"></div><div class="card" id="gen13Info"><p class="note">Start on the right. Find the two wayyiqtol verbs.</p></div>`,
+reads:[["Gen 1",CR+"ot/gen/1?lang=eng","Genesis 1:3–5 — Count the \"and\"s."],["Gen 2",CR+"ot/gen/2?lang=eng","Genesis 2:15 — Adam put there to \"keep\" it."],["Gen 4",CR+"ot/gen/4?lang=eng","Genesis 4:9 — \"Am I my brother's keeper?\""],["Num 6",CR+"ot/num/6?lang=eng","Numbers 6:24 — \"The LORD bless thee, and keep thee.\""]],
+word:{he:"שָׁמַר",n:"Shamar",say:"shah-MAHR",t:`\"To keep, guard, watch.\" Adam keeps the garden (2:15). Cherubim keep the way to the tree of life (3:24). Cain asks, \"Am I my brother's keeper (<i>shomer</i>)?\" (4:9). The priestly blessing says \"the LORD… keep thee\" (Numbers 6:24). Psalm 121 calls God <i>shomer Yisrael</i>, the keeper of Israel. Genesis answers Cain's question: yes.`},
+person:{i:"S",n:"Joshua Seixas",m:"1802–1874 · Hebrew teacher in Kirtland",t:`Born into a prominent New York Jewish family, Seixas became a Christian and taught Hebrew at colleges in Ohio. In early 1836, Joseph Smith hired him to teach Hebrew in Kirtland for about seven weeks.`,
+traits:[["Personality","Demanding and fast-paced. He wrote his own grammar so students could start reading the Bible quickly."],["Joseph's response","\"My soul delights in reading the word of the Lord in the original\" (Joseph Smith journal, February 1836)."],["Controversy","He never joined the Church and left little record of what he thought of his students."],["Why he matters","His lessons shaped Joseph Smith's later readings of Hebrew, like Genesis 1:1 in the King Follett sermon (Lesson 0.13)."]]},
+christ:`At the burning bush, God's name is <span class="he">אֶהְיֶה אֲשֶׁר אֶהְיֶה</span>, \"I AM THAT I AM\" (Exodus 3:14). It's a yiqtol form of \"to be\": ongoing, unfinished, \"I will be what I will be.\" Jesus claimed it: \"Before Abraham was, I am\" (John 8:58). And he used Cain's verb in reverse: \"If ye love me, keep my commandments\" (John 14:15).`,
+world:[`<b>Arabic</b> builds verbs the same way: from k-t-b, \"write,\" come <i>kataba</i> (he wrote) and <i>yaktubu</i> (he writes).`,`<b>Akkadian</b>, the language of Babylon, is a Semitic cousin with its own prefix and suffix verb forms.`,`<b>Slavic languages</b> like Polish build aspect into the verb, much as biblical Hebrew does.`],
+hard:null,
+symbols:["watchman"],
+life:`<p>An observant Jew is called <i>shomer Shabbat</i>, a \"Sabbath keeper.\" On the back of a mezuzah scroll is the word <i>Shaddai</i>, read as an acronym for <i>Shomer Daltot Yisrael</i>, \"Guardian of the doors of Israel.\"</p>`,
+maps:[],quiz:"l5",prompt:"Find three verses in Genesis 1 that start with \"And.\" Which Hebrew verb is behind each?"},
+
+/* ---------- 1.6 ---------- */
+{id:6,num:"1.6",tr:"core",min:18,title:"Cain, Abel, and Adam's family",sub:"The first murder, the first secret combination, and the long-lived patriarchs",
+lede:"The first family: two brothers, two offerings, and the first murder. Then a line of patriarchs who live for centuries.",
+story:[`Cain farms; Abel keeps sheep. Both bring offerings, and God accepts Abel's. Genesis doesn't say why. Hebrews 11:4 says Abel offered \"by faith.\" Moses 5:18–21 says Cain offered because Satan told him to, and \"loved Satan more than God.\"`,
+`God warns Cain: \"sin lieth at the door. And unto thee shall be his desire, and thou shalt rule over him\" (4:7). Cain kills Abel anyway. Moses 5:29–31 adds a secret oath with Satan, and Cain says, \"I am Master Mahan… that I may murder and get gain.\" The Book of Mormon traces later secret combinations, like the Gadianton robbers, back to this (Helaman 6:26–27).`,
+`Seth is born, and \"then began men to call upon the name of the LORD\" (4:26). Genesis 5 lists ten generations to Noah, with enormous ages. Moses 6 adds that Adam's children kept a \"book of remembrance\" (6:5).`],
+visual:`<p class="label">See it: overlapping lives from Adam to Abraham</p><div class="card"><div class="scroll"><svg id="lifelines" width="100%" viewBox="0 0 640 520" style="min-width:560px" role="img" aria-label="Lifelines of the patriarchs from Adam to Abraham"></svg></div><p class="note">Years after creation, using the ages in the Hebrew text of Genesis 5 and 11. By these numbers Methuselah dies the year of the flood, and Shem outlives Abraham. The Greek Septuagint's numbers add over a thousand years.</p></div>`,
+reads:[["Gen 4",CR+"ot/gen/4?lang=eng","Genesis 4 — Cain and Abel."],["Moses 5",CR+"pgp/moses/5?lang=eng","Moses 5:13–59 — The restored account, including Master Mahan."],["Gen 5",CR+"ot/gen/5?lang=eng","Genesis 5 — Ten generations."],["Moses 6",CR+"pgp/moses/6?lang=eng","Moses 6:1–25 — The book of remembrance."],["Hel 6",CR+"bofm/hel/6?lang=eng","Helaman 6:26–30 — Secret combinations trace back to Cain."]],
+word:{he:"הֶבֶל",n:"Hevel",say:"HEH-vel",t:`Abel's name means \"breath, vapor.\" It's the same word as Ecclesiastes' famous refrain, <i>havel havalim</i>, \"vanity of vanities\": breath of breaths. Abel's life was a breath, gone in a moment.`},
+person:{i:"C",n:"Cain",m:"Firstborn of Adam and Eve",t:`Eve named him with joy: \"I have gotten a man from the LORD\" (4:1). He became the first murderer, and the first person God protected after his crime.`,
+traits:[["Personality","Jealous and defensive. When God asks where Abel is: \"I know not: Am I my brother's keeper?\" (4:9)."],["Flaw","Moses 5:31 makes his sin calculated: murder for gain."],["Mercy","God gives him a mark so no one will kill him (4:15). Even here, God protects life."],["Legacy","Builds the first city (4:17). His descendants invent music and metalwork (4:20–22)."]]},
+christ:`Abel's blood \"crieth unto me from the ground\" (4:10), asking for justice. Hebrews 12:24 says Jesus' blood \"speaketh better things than that of Abel.\" Abel's blood cries for vengeance; Christ's blood pleads for mercy. Abel's firstling offering is on the Patterns of Christ list on Course home.`,
+world:[`<b>The Fertile Crescent:</b> farming began here around 10,000 BC. Göbekli Tepe in Turkey, a stone temple complex, dates to about 9500 BC.`,`<b>Jericho</b> was a walled town by about 8000 BC, among the oldest on earth.`,`<b>Sumer:</b> the Sumerian King List gives kings before the flood reigns of tens of thousands of years, far longer than Genesis' ages.`],
+hard:{q:"What was the mark of Cain?",f:["The Church's view today","Genesis says the mark protected Cain (4:15); it doesn't describe it. In the 1800s and 1900s many Christians, including Latter-day Saint leaders, used Cain's curse to explain slavery or the priesthood restriction for Black members. In its 2013 essay \"Race and the Priesthood,\" the Church disavowed those theories and condemned all racism."],c:["Critical view","Moses 7:22 says \"the seed of Cain were black,\" so the idea had a basis in a Restoration text, not only in folk belief. Critics ask how to read that verse now and say the Church should say more about why the restriction existed."],note:"You'll study the 1978 revelation in Unit 11. Hold this question until then."},
+symbols:["blood","firstling","remembrance"],
+life:`<p>In Genesis 4:10, \"the voice of thy brother's blood\" is literally \"bloods\" (plural). The Mishnah reads it as Abel's blood and all his unborn descendants, and draws a famous lesson: \"Whoever destroys a single life, scripture counts it as if he destroyed a whole world; and whoever saves a single life, as if he saved a whole world\" (Mishnah Sanhedrin 4:5).</p>`,
+maps:[],quiz:"l6",prompt:"Cain asked, \"Am I my brother's keeper?\" Who has God asked you to keep?"},
+
+/* ---------- 1.7 ---------- */
+{id:7,num:"1.7",tr:"core",min:18,title:"Enoch and the weeping God",sub:"Zion, and a God who feels",
+lede:"Genesis gives Enoch four verses. Moses 6–7 gives him a city taken into heaven, and a vision of God weeping.",
+story:[`Enoch is called as a young man who feels unqualified: \"I am but a lad… and am slow of speech\" (Moses 6:31). God tells him to put clay on his eyes and wash them; then he sees \"things which were not visible to the natural eye\" (6:35–36). His preaching makes nations tremble and mountains flee (7:13).`,
+`He builds Zion: \"the Lord called his people Zion, because they were of one heart and one mind, and dwelt in righteousness; and there was no poor among them\" (7:18). In time the city is taken up to heaven (7:21, 69).`,
+`Then Enoch sees God weep. He asks how the God of heaven can weep (7:28–31). God answers that people are \"the workmanship of mine own hands,\" given agency and commanded to love one another, \"but behold, they are without affection, and they hate their own blood\" (7:32–33). Then Enoch weeps too (7:41).`],
+visual:`<p class="label">See it: can God weep?</p><div class="card"><div class="scroll"><table class="cmp"><thead><tr><th>Source</th><th>What it says</th></tr></thead><tbody>
+<tr><td>Greek philosophy</td><td>God is perfect, so he cannot change or suffer (Aristotle's \"unmoved mover\")</td></tr>
+<tr><td>Later creeds</td><td>God is \"without body, parts, or passions\" (Westminster Confession, 1646)</td></tr>
+<tr><td>Hebrew Bible</td><td>\"It grieved him at his heart\" (Gen 6:6); \"mine heart is turned within me\" (Hosea 11:8); \"in all their affliction he was afflicted\" (Isa 63:9)</td></tr>
+<tr><td>Moses 7</td><td>\"The God of heaven looked upon the residue of the people, and he wept\" (7:28)</td></tr>
+<tr><td>Jesus</td><td>\"Jesus wept\" (John 11:35); he wept over Jerusalem (Luke 19:41)</td></tr></tbody></table></div></div>
+<p class="label" style="margin-top:8px">See it: Zion across scripture</p><div class="zion"><div class="card"><span class="tagline">One heart</span><p>\"The multitude of them that believed were of one heart and of one soul\" (Acts 4:32).</p></div><div class="card"><span class="tagline">One mind</span><p>\"Be one; and if ye are not one ye are not mine\" (D&C 38:27).</p></div><div class="card"><span class="tagline">No poor</span><p>\"There were no contentions… and they had all things common\" (4 Nephi 1:2–3).</p></div></div>`,
+reads:[["Gen 5",CR+"ot/gen/5?lang=eng","Genesis 5:18–24 — \"And he was not; for God took him.\""],["Moses 6",CR+"pgp/moses/6?lang=eng","Moses 6:26–47 — Enoch's call."],["Moses 7",CR+"pgp/moses/7?lang=eng","Moses 7:12–21, 28–41, 62–69 — Zion and the weeping God."],["Heb 11",CR+"nt/heb/11?lang=eng","Hebrews 11:5 — Enoch \"translated.\""],["Jude",CR+"nt/jude/1?lang=eng","Jude 1:14–15 — Quoting the Book of Enoch."]],
+word:{he:"צִיּוֹן",n:"Tsiyon",say:"tsee-YOHN",t:`\"Zion.\" First the fortress hill in Jerusalem that David captured (2 Samuel 5:7), then all Jerusalem, then God's people, then the ideal community. The meaning of the word itself is uncertain; it may mean \"fortress\" or \"dry place.\"`},
+person:{i:"E",n:"Enoch",m:"Seventh from Adam (Jude 1:14)",t:`One of only two people in the Old Testament who don't die. He \"walked with God: and he was not; for God took him\" (Genesis 5:24). Elijah is the other.`,
+traits:[["Personality","Humble and unsure at first: a \"lad,\" \"slow of speech,\" disliked by the people (Moses 6:31)."],["Growth","Becomes so powerful a speaker that \"all men were offended\" yet none dared touch him (6:37–39)."],["Legacy","Ancient Jewish books carry his name (1 Enoch, 2 Enoch), and his city is the model for Zion in the Restoration."],["Role in God's plan","Proves that a whole community can become pure, and that Zion will return (Moses 7:62–64)."]]},
+christ:`Enoch sees \"the day of the coming of the Son of Man\" and the Lamb \"slain from the foundation of the world\" (Moses 7:47). God weeping over his children becomes visible in Jesus weeping over Jerusalem (Luke 19:41). The God who weeps in Moses 7 is the God who takes on a body that can weep.`,
+world:[`<b>Sumer:</b> the King List's seventh king before the flood, Enmeduranki, is said to have been taken into the gods' presence and taught their secrets. Enoch is seventh from Adam.`,`<b>Greece:</b> Plato's <i>Republic</i> (c. 375 BC) imagined an ideal city ruled by philosophers. Zion is ruled by righteousness and love.`],
+hard:{q:"Does Moses 7 echo an ancient Enoch text?",f:["Believing view","Moses 6:40 names a man, Mahijah, who comes to question Enoch. The Dead Sea Scrolls' Book of Giants, found at Qumran from the late 1940s on and published in 1976, has a figure named Mahaway who travels to Enoch to ask questions. Hugh Nibley argued that Joseph Smith could not have known this in 1830."],c:["Critical view","The names are similar but not the same. Genesis 4:18 already has a Mehujael, so Joseph could have adapted a biblical name. One name match among many differences is thin evidence."],note:"Notice how both sides agree on the facts and differ on what they prove."},
+symbols:["zion","clay"],
+life:`<p>The Hebrew word for charity, <i>tzedakah</i>, comes from <i>tzedek</i>, justice. Giving to the poor isn't optional generosity; it's what justice requires. Maimonides ranked eight levels of giving. The highest is helping someone become self-sufficient, through a loan, a partnership, or a job, so they never need charity again (Mishneh Torah, Gifts to the Poor 10:7).</p>`,
+maps:[["flood","Before the flood: two views"]],quiz:"l7",prompt:"Zion had \"no poor among them.\" What would it take for your community to look like that?"},
+
+/* ---------- 1.8 ---------- */
+{id:8,num:"1.8",tr:"core",min:18,title:"Noah and the flood",sub:"The ark, the covenant, and the older flood stories",
+lede:"Many ancient Near Eastern cultures remembered a great flood. Genesis tells it as a story about God's grief, a righteous man, and a covenant with all life.",
+story:[`The earth is \"filled with violence\" (6:11). God \"repented… that he had made man… and it grieved him at his heart\" (6:6). Noah \"found grace\" and \"walked with God\" (6:8–9). Moses 8 adds that Noah preached repentance and was rejected.`,
+`The ark is built, rain falls 40 days, and the waters prevail 150 days. Noah sends a raven, then a dove three times. The dove returns with an olive leaf, then doesn't return. Noah builds an altar, and God makes a covenant with Noah and \"every living creature\": never again a flood to destroy the earth. The sign is the rainbow (9:8–17).`,
+`Then Noah plants a vineyard and gets drunk; his son Ham sees him uncovered, and Noah curses Ham's son Canaan (9:20–27). Even the man who saved the world has flaws.`],
+visual:`<p class="label">See it: the ark to scale</p><div class="card"><div class="scroll"><svg id="arkSvg" width="100%" viewBox="0 0 640 250" style="min-width:520px" role="img" aria-label="Ark size compared with a football field, a Boeing 747, the Titanic, and Utnapishtim's boat"></svg></div><p class="note">300 by 50 by 30 cubits (Genesis 6:15), about 450 by 75 by 45 feet, using an 18-inch cubit.</p></div>
+<p class="label" style="margin-top:8px">See it: Genesis and the Epic of Gilgamesh</p><div class="card"><div class="scroll"><table class="cmp"><thead><tr><th></th><th>Genesis 6–9</th><th>Gilgamesh, Tablet XI</th></tr></thead><tbody>
+<tr><td>Hero</td><td>Noah</td><td>Utnapishtim</td></tr>
+<tr><td>Why the flood</td><td>Violence and corruption (6:11–12)</td><td>The gods' decision (in the older Atrahasis epic, humans were too noisy)</td></tr>
+<tr><td>Warning</td><td>God tells Noah directly</td><td>The god Ea whispers it through a reed wall</td></tr>
+<tr><td>Boat</td><td>A long box, 300 × 50 × 30 cubits</td><td>A cube, about 120 cubits each way</td></tr>
+<tr><td>Birds sent</td><td>Raven, then dove three times</td><td>Dove, swallow, then raven</td></tr>
+<tr><td>Landing</td><td>Mountains of Ararat</td><td>Mount Nimush</td></tr>
+<tr><td>After</td><td>Sacrifice; God makes a covenant with all life</td><td>Sacrifice; the gods \"gathered like flies\"; Utnapishtim made immortal</td></tr></tbody></table></div></div>`,
+reads:[["Gen 6–9",CR+"ot/gen/6?lang=eng","Genesis 6–9 — The flood and the covenant."],["Moses 8",CR+"pgp/moses/8?lang=eng","Moses 8 — Noah preaches."],["1 Pet 3",CR+"nt/1-pet/3?lang=eng","1 Peter 3:18–21 — The ark and baptism."],["Matt 24",CR+"nt/matt/24?lang=eng","Matthew 24:37–39 — \"As the days of Noe were.\""],["Ether 13",CR+"bofm/ether/13?lang=eng","Ether 13:2 — The land after the waters receded."]],
+word:{he:"תֵּבָה",n:"Tevah",say:"tay-VAH",t:`\"Ark.\" The word appears in only two stories in the Bible: Noah's ark and the basket that carries baby Moses on the Nile (Exodus 2:3). Both are sealed with pitch, both float on deadly water, and both carry the person who will save God's people. The word may come from Egyptian for \"box.\"`},
+person:{i:"N",n:"Noah",m:"Tenth from Adam",t:`\"A just man and perfect in his generations, and Noah walked with God\" (6:9). Joseph Smith taught that Noah is the angel Gabriel, who later announced John's and Jesus' births (Luke 1:19, 26).`,
+traits:[["Personality","Patient and obedient: \"according to all that God commanded him, so did he\" (6:22)."],["Flaw","Gets drunk and lies uncovered after the flood (9:21)."],["Legacy","Every human descends from his family. His covenant covers all life."],["Role in God's plan","Preserved the human family and the priesthood line through the flood."]]},
+christ:`Peter compares the ark to baptism: eight souls \"saved by water,\" a \"like figure\" of baptism (1 Peter 3:20–21). Jesus compared the days before his coming to the days of Noah (Matthew 24:37). Many Christians see the ark's single door as a picture of Jesus' words, \"I am the door: by me if any man enter in, he shall be saved\" (John 10:9).`,
+world:[`<b>Nineveh, 1853:</b> the Epic of Gilgamesh was found in Ashurbanipal's library. When George Smith read the flood tablet in 1872, the discovery made headlines in London.`,`<b>Older still:</b> the Sumerian hero Ziusudra and the Akkadian Atrahasis also survive a flood.`,`<b>Around the world:</b> India tells of Manu and the fish, China of Yu taming a great flood, and the Maya <i>Popol Vuh</i> of an earlier people destroyed by flood.`],
+hard:{q:"A global flood or a regional one?",f:["Global view","Latter-day Saint leaders have usually taught a global flood, sometimes called the earth's baptism, and many Christians read Genesis this way. \"All the high hills, that were under the whole heaven, were covered\" (7:19)."],c:["Regional and critical views","Geologists find no worldwide flood layer, and an ark carrying every species raises practical problems. Some faithful scholars read <i>erets</i> as \"land\" and propose a regional flood covering the known world. Critics add that Genesis resembles older Mesopotamian stories, suggesting a shared or borrowed tradition."],note:"The flood stories' similarities can be read as borrowing, or as many peoples remembering one event."},
+symbols:["rainbow","dove","forty","olive"],
+life:`<p>Judaism teaches that non-Jews don't need to become Jewish to be righteous. They need to keep the seven laws given to Noah's descendants: no idolatry, no blasphemy, no murder, no sexual immorality, no theft, no eating flesh from a living animal, and set up courts of justice (Talmud, Sanhedrin 56a). \"The righteous of all nations have a share in the world to come\" (Tosefta Sanhedrin 13:2).</p>`,
+maps:[["flood","Before the flood: two views"]],quiz:"l8",prompt:"What is one \"ark\" God has given you to get through a hard season?"},
+
+/* ---------- 1.9 ---------- */
+{id:9,num:"1.9",tr:"mind",min:18,title:"Generations, nations, and Babel",sub:"Family trees, the scattering, and the Jaredites",
+lede:"Genesis is organized by family trees. To a Hebrew reader, who your fathers were tells you who you are.",
+story:[`Genesis is built on ten headings: \"These are the generations (<i>toledot</i>) of…\" Each opens a new section. Genealogies aren't filler; they are history, theology, and identity at once. They answer: who are we, and where do we belong?`,
+`Genesis 10 lists 70 nations descended from Noah's three sons. Then Babel: a people with \"one language\" build a city and a tower \"whose top may reach unto heaven\" to \"make us a name\" (11:4). God confounds their language and scatters them (11:7–9). One chapter later, God promises to make Abram's name great (12:2). You can't make your own name; God gives it.`,
+`The book of Ether begins at the tower. Jared asks his brother to pray that their language not be confounded. The Lord spares their families and leads them to a promised land (Ether 1:33–43).`],
+visual:`<p class="label">See it: the ten \"generations\" of Genesis</p><div class="card"><div class="tol" id="toledot"></div></div>
+<p class="label" style="margin-top:8px">See it: how languages branch, according to linguists</p><div class="card langtree"><div><b>Indo-European</b><span>Germanic: English, German</span><span>Slavic: Polish, Russian</span><span>Italic: Latin → Spanish, French</span><span>Hellenic: Greek</span><span>Indo-Iranian: Sanskrit, Persian</span></div><div><b>Afroasiatic</b><span>Semitic: Akkadian, Hebrew, Aramaic, Arabic, Ge'ez</span><span>Egyptian → Coptic</span><span>Berber, Chadic, Cushitic</span></div><div><b>Others</b><span>Sumerian (no known relatives)</span><span>Sino-Tibetan: Chinese</span><span>Mayan, Quechua, and hundreds more</span></div><p class="note">Families split slowly from older parent languages over thousands of years. Sir William Jones noticed in 1786 that Sanskrit, Greek, and Latin share a common source.</p></div>`,
+reads:[["Gen 10",CR+"ot/gen/10?lang=eng","Genesis 10:1, 32 — The Table of Nations."],["Gen 11",CR+"ot/gen/11?lang=eng","Genesis 11:1–9 — Babel."],["Ether 1",CR+"bofm/ether/1?lang=eng","Ether 1:33–43 — The Jaredites spared."],["Ether 2–3",CR+"bofm/ether/3?lang=eng","Ether 3 — The brother of Jared sees the Lord."],["Acts 2",CR+"nt/acts/2?lang=eng","Acts 2:1–11 — Pentecost reverses Babel."]],
+word:{he:"בָּבֶל",n:"Bavel",say:"bah-VEL",t:`Babylon's own name was <i>Bab-ili</i>, \"gate of god.\" Genesis answers with a pun: \"Therefore is the name of it called Babel; because the LORD did there confound (<i>balal</i>) the language\" (11:9). The proud \"gate of god\" becomes \"confusion.\"`},
+person:{i:"M",n:"The brother of Jared",m:"Called Mahonri Moriancumer in later tradition",t:`Ether never names him. Joseph Smith later gave his name as Mahonri Moriancumer, according to an account published in 1892.`,
+traits:[["Personality","\"A large and mighty man, and a man highly favored of the Lord\" (Ether 1:34)."],["Flaw","For four years he stopped calling on the Lord, and the Lord chastened him for three hours (Ether 2:14)."],["Faith","Asked the Lord to touch 16 stones to give light, saw the Lord's finger, and then saw the premortal Christ (Ether 3)."],["Role in God's plan","Led a people to the Americas thousands of years before Lehi."]]},
+christ:`The brother of Jared sees the premortal Jesus Christ: \"Behold, this body, which ye now behold, is the body of my spirit… and even as I appear unto thee to be in the spirit will I appear unto my people in the flesh\" (Ether 3:16). At Pentecost, the Spirit lets one message be understood in many languages (Acts 2:6–8), the reverse of Babel.`,
+world:[`<b>Babylon:</b> the great ziggurat Etemenanki, \"house of the foundation of heaven and earth,\" stood about 90 meters tall.`,`<b>Sumer:</b> the epic <i>Enmerkar and the Lord of Aratta</i> (c. 2000 BC) describes a time when all people spoke one language before it was changed.`],
+hard:{q:"Do the world's languages come from Babel?",f:["Believing view","Genesis 11 and Ether 1 describe a real confusion of tongues. God can act suddenly in history, and the Jaredite account depends on it."],c:["Linguistic view","Languages change gradually; families like Indo-European split over thousands of years from reconstructable parent languages, and many languages existed long before any date for Babel. Some believers read Babel as the scattering of one people in Mesopotamia, not the origin of every language."],note:"As a linguist, you can weigh this one with your own training."},
+symbols:["tower","seventy","name"],
+life:`<p>Hebrew was a language of prayer and study for nearly 2,000 years, but almost no one spoke it at home. Eliezer Ben-Yehuda (1858–1922) set out to change that, raising his son as the first native Hebrew speaker in centuries and coining words for modern life. Today millions speak Hebrew as their first language, the only time a language has been revived like this.</p>`,
+maps:[["nations","The Table of Nations and Babel"]],quiz:"l9",prompt:"Who are three people in your family tree whose stories shape who you are?"},
+
+/* ---------- 1.10 ---------- */
+{id:10,num:"1.10",tr:"core",min:20,title:"Abraham: the call and the covenant",sub:"Ur, \"Get thee out,\" Melchizedek, and the cut covenant",
+lede:"\"Get thee out.\" With these words, God begins a family through which \"all families of the earth\" will be blessed.",
+story:[`<b>Abraham 1.</b> In Ur, Abraham's father turns to idols, and priests try to sacrifice Abraham on an altar. The Lord rescues him (1:5–16). He seeks \"the blessings of the fathers\" and the priesthood (1:2).`,
+`<b>Genesis 12.</b> God calls: <i>lech lecha</i>, \"Get thee out.\" At 75, Abram goes to Canaan. God promises land, a great nation, a great name, and blessing for all families of the earth (12:1–3). Yet Abram twice says Sarai is his sister to protect himself (12:13; 20:2).`,
+`<b>Melchizedek and the covenant.</b> Melchizedek, king of Salem and \"priest of the most high God,\" brings bread and wine and blesses Abram, who pays him tithes (14:18–20). Abram believes God, and \"he counted it to him for righteousness\" (15:6). Then comes a strange ceremony: animals are cut in half, and a smoking furnace and burning lamp pass between the pieces (15:17). In ancient covenants, the parties walked between halves, saying in effect \"may this happen to me if I break my word.\" Here only God passes through. In Genesis 17, Abram becomes Abraham, \"father of a multitude,\" Sarai becomes Sarah, and circumcision becomes the covenant sign.`],
+visual:`<p class="label">Read it in Hebrew: Genesis 12:1 · tap each word</p><div class="inter" id="gen121"></div><div class="card" id="gen121Info"><p class="note">Start on the right. Watch for the ending <span class="he">ךָ</span> <i>-cha</i>, \"your.\"</p></div>
+<p class="label" style="margin-top:8px">See it: \"cutting\" a covenant (Genesis 15)</p><div class="card"><svg viewBox="0 0 560 170" width="100%" role="img" aria-label="Diagram of the covenant ceremony: animal halves on each side of a path, with fire passing between">
+<rect x="0" y="0" width="560" height="170" fill="none"/>
+<g fill="var(--wine-soft)" stroke="var(--wine)"><rect x="60" y="20" width="110" height="34" rx="8"/><rect x="200" y="20" width="110" height="34" rx="8"/><rect x="340" y="20" width="110" height="34" rx="8"/><rect x="60" y="116" width="110" height="34" rx="8"/><rect x="200" y="116" width="110" height="34" rx="8"/><rect x="340" y="116" width="110" height="34" rx="8"/></g>
+<g font-size="12" fill="var(--wine)" text-anchor="middle"><text x="115" y="42">heifer</text><text x="255" y="42">she-goat</text><text x="395" y="42">ram</text><text x="115" y="138">heifer</text><text x="255" y="138">she-goat</text><text x="395" y="138">ram</text></g>
+<line x1="20" y1="85" x2="520" y2="85" stroke="var(--muted)" stroke-dasharray="5 5"/>
+<circle cx="300" cy="85" r="14" fill="var(--olive-soft)" stroke="var(--olive)"/><text x="300" y="89" font-size="11" text-anchor="middle" fill="var(--olive)">fire</text>
+<path d="M330 85 L380 85" stroke="var(--olive)" stroke-width="2" marker-end="url(#arrO)"/>
+<defs><marker id="arrO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--olive)"/></marker></defs>
+<text x="530" y="89" font-size="11" fill="var(--muted)" text-anchor="end">path</text></svg><p class="note">The Hebrew idiom is <i>karat berit</i>, \"to cut a covenant\" (15:18). Abram is asleep; only God's fire passes between the pieces. God binds himself alone. Jeremiah 34:18–20 shows the same ritual.</p></div>`,
+reads:[["Abr 1",CR+"pgp/abr/1?lang=eng","Abraham 1:1–19 — Rescued from the altar in Ur."],["Gen 12",CR+"ot/gen/12?lang=eng","Genesis 12 — The call, and the lie in Egypt."],["Gen 14",CR+"ot/gen/14?lang=eng","Genesis 14:17–24 — Melchizedek. Read JST Genesis 14:25–40 too."],["Gen 15",CR+"ot/gen/15?lang=eng","Genesis 15 — Faith counted as righteousness; the covenant cut."],["Abr 2",CR+"pgp/abr/2?lang=eng","Abraham 2:6–11 — The blessings of the covenant."]],
+word:{he:"בְּרִית",n:"Berit",say:"beh-REET",t:`\"Covenant.\" Not a contract between equals but a binding relationship, usually sealed with a ritual and a sign. Hebrew says you <b>cut</b> a covenant, <i>karat berit</i>. The covenant chain on Course home follows every one from Adam to the Restoration.`},
+person:{i:"A",n:"Abraham",m:"c. 2000–1700 BC · \"the Friend of God\" (James 2:23)",t:`Honored by Jews, Christians, and Muslims as the father of faith. Paul calls him \"the father of all them that believe\" (Romans 4:11).`,
+traits:[["Personality","Generous and hospitable: he runs to serve three strangers (Genesis 18:2–8). Bold enough to bargain with God for Sodom (18:23–33)."],["Flaw","Twice, out of fear, he says his wife is his sister and lets her be taken (12:13; 20:2)."],["Faith","Leaves everything at 75 and waits 25 years for the promised son."],["Role in God's plan","The covenant made with him reaches every family on earth (Abraham 2:11)."]]},
+christ:`\"In thee shall all nations be blessed\": Paul calls this \"the gospel\" preached beforehand to Abraham (Galatians 3:8), and says the promised seed is Christ (3:16). Jesus said, \"Your father Abraham rejoiced to see my day\" (John 8:56). Melchizedek, a priest-king who offers bread and wine, is a type of Christ (Hebrews 7; Alma 13).`,
+world:[`<b>Ur:</b> its great ziggurat to the moon god Nanna was built by King Ur-Nammu around 2100 BC. Abraham 1 describes idol worship in Ur.`,`<b>Babylon:</b> Hammurabi's law code, about 1750 BC.`,`<b>India:</b> the great Indus Valley cities, like Mohenjo-daro, decline around 1900 BC.`,`<b>Britain:</b> Stonehenge's last building phases date to roughly 2500–1500 BC.`],
+hard:{q:"Was Abraham a real historical person?",f:["Believing view","Genesis fits the early 2nd millennium BC: names like Abram, Nahor, and Terah appear as personal names or places in Mesopotamian records, and customs like a childless wife giving her servant to bear children appear in ancient law. The Book of Abraham adds details of idol worship and human sacrifice."],c:["Critical view","No inscription mentions Abraham. Some details look later: domesticated camels, Philistines (21:32), and \"Ur of the Chaldees\" (Chaldeans weren't in that region until about 1000 BC). Egyptologists say the Joseph Smith Papyri don't contain the Book of Abraham text."],note:"The Book of Abraham question gets full treatment in Unit 10."},
+symbols:["altar","circumcision","stars"],
+life:`<p>A Jewish baby boy is circumcised on the eighth day at a <i>brit milah</i> (covenant of circumcision), as Genesis 17:12 commands. A chair is set aside for the prophet Elijah, and the baby receives his Hebrew name. Girls are welcomed and named in a ceremony of their own. Each child enters Abraham's covenant.</p>`,
+maps:[["patriarchs","Abraham, Isaac, Jacob, and Joseph"],["near-east","The world of the Bible"]],quiz:"l10",prompt:"What is God asking you to \"get out\" of, or leave behind, right now?"},
+
+/* ---------- 1.11 ---------- */
+{id:11,num:"1.11",tr:"core",min:18,title:"Sarah, Hagar, and two sons",sub:"The women of the covenant family, and Abraham in Islam",
+lede:"The covenant family is messy: barrenness, a servant wife, jealousy, and two sons who become two peoples.",
+story:[`Sarai can't have children, so she gives her Egyptian servant Hagar to Abram (16:1–3), a practice found in ancient law codes. Hagar conceives and looks down on Sarai; Sarai treats her harshly; Hagar runs away. An angel finds her by a spring and promises her a son, Ishmael, \"God hears.\" Hagar gives God a name: <i>El Roi</i>, \"the God who sees me\" (16:13). She is the only person in the Bible to name God.`,
+`Three visitors promise Sarah a son. She laughs (18:12). \"Is any thing too hard for the LORD?\" (18:14). Isaac, whose name means \"he laughs,\" is born when Abraham is 100 (21:5). Sarah demands that Hagar and Ishmael leave. God tells Abraham to listen to her and promises to make Ishmael a nation too (21:12–13). In the wilderness, God opens Hagar's eyes to a well (21:19).`,
+`Islam honors Abraham (Ibrahim) and Ishmael (Ismail) as prophets. The Quran describes them raising the foundations of the Kaaba in Mecca (2:127). Muslims remember Abraham's willingness to sacrifice his son at Eid al-Adha; the Quran doesn't name the son (37:99–113), but most Muslim interpreters say it was Ishmael.`],
+visual:`<p class="label">See it: Abraham's family</p><div class="card"><ul class="tree"><li><b>Terah</b><ul>
+<li><b>Haran</b><span> → Lot → Moab and Ammon</span></li>
+<li><b>Nahor</b><span> → Bethuel → Rebekah and Laban → Laban's daughters Leah and Rachel</span></li>
+<li class="key"><b>Abraham</b><ul>
+<li><i class="w">+ Sarah</i><ul><li class="key"><b>Isaac</b><span> + Rebekah</span><ul><li class="key"><b>Jacob (Israel)</b><span> → the 12 tribes</span></li><li><b>Esau (Edom)</b><span> → Edomites</span></li></ul></li></ul></li>
+<li><i class="w">+ Hagar</i><ul><li><b>Ishmael</b><span> → 12 princes; Arab tribes by tradition</span></li></ul></li>
+<li><i class="w">+ Keturah</i><ul><li><b>Midian and others</b><span> → Moses' father-in-law Jethro is a Midianite</span></li></ul></li>
+</ul></li></ul></li></ul></div>
+<p class="label" style="margin-top:8px">See it: Abraham in three traditions</p><div class="card"><div class="scroll"><table class="cmp"><thead><tr><th></th><th>Bible</th><th>Quran</th><th>Restoration</th></tr></thead><tbody>
+<tr><td>Early life</td><td>Leaves Ur with Terah (Gen 11:31)</td><td>Smashes his father's idols; thrown into fire and saved (21:51–70)</td><td>Rescued from sacrifice on an altar in Ur (Abr 1)</td></tr>
+<tr><td>Son offered</td><td>Isaac (Gen 22)</td><td>Unnamed; most say Ishmael (37:99–113)</td><td>Isaac (Jacob 4:5; D&C 132:36)</td></tr>
+<tr><td>Holy place</td><td>Moriah, later the Temple (2 Chr 3:1)</td><td>The Kaaba in Mecca (2:127)</td><td>Temples; Abraham taught astronomy in Egypt (Abr 3)</td></tr>
+<tr><td>Covenant heir</td><td>Isaac and Jacob</td><td>Both sons are prophets</td><td>Isaac and Jacob; all who accept the gospel become Abraham's seed (Abr 2:10)</td></tr></tbody></table></div></div>`,
+reads:[["Gen 16",CR+"ot/gen/16?lang=eng","Genesis 16 — Hagar and El Roi."],["Gen 18",CR+"ot/gen/18?lang=eng","Genesis 18:1–15 — Sarah laughs."],["Gen 21",CR+"ot/gen/21?lang=eng","Genesis 21:1–21 — Isaac born; Hagar in the wilderness."],["Gal 4",CR+"nt/gal/4?lang=eng","Galatians 4:22–31 — Paul's allegory of Sarah and Hagar."],["Quran","https://quran.com/2/124-129","Quran 2:124–129 — Abraham and Ishmael build the Kaaba."]],
+word:{he:"רָאָה",n:"Ra'ah",say:"rah-AH",t:`\"To see.\" Hagar names God <i>El Roi</i>, \"the God who sees me,\" and the well <i>Beer-lahai-roi</i>, \"well of the living one who sees me\" (16:13–14). In the next lesson, Abraham names Moriah \"Jehovah-jireh,\" \"the LORD will see\" (22:14). Same root, the same God who sees what we need.`},
+person:{i:"S",n:"Sarah",m:"\"Princess\" · mother of nations (Genesis 17:16)",t:`Abraham's wife and half-sister (20:12), famous for her beauty and her laughter. Isaiah tells Israel, \"look… unto Sarah that bare you\" (Isaiah 51:2).`,
+traits:[["Personality","Strong-willed and protective of her son's future."],["Flaw","Harsh toward Hagar, twice (16:6; 21:10)."],["Faith","Hebrews 11:11: \"through faith also Sara herself received strength to conceive.\""],["Role in God's plan","Mother of the covenant line, through a birth only God could make possible."]]},
+person2:{i:"H",n:"Hagar",m:"Egyptian servant · mother of Ishmael",t:`A slave with no say over her own body, who becomes the first person in Genesis an angel visits and the only person in the Bible to name God.`,
+traits:[["Personality","Resilient. She runs away, returns, and survives the desert with her son."],["Controversy","Genesis 16:4 says she \"despised\" Sarah once she conceived."],["In Islam","Hajar runs between the hills of Safa and Marwah looking for water; pilgrims retrace her steps in the Hajj."],["Role in God's plan","Shows that God sees and blesses people outside the covenant line too (21:17–20)."]]},
+christ:`At a well in Samaria, Jesus meets a woman most of his people would ignore. Like Hagar, she meets God at a spring, and he sees her whole life: \"Come, see a man, which told me all things that ever I did\" (John 4:29). And the angel's words to Mary, \"with God nothing shall be impossible\" (Luke 1:37), echo God's question to Sarah: \"Is any thing too hard for the LORD?\"`,
+world:[`<b>Babylon:</b> Hammurabi's law code (§146) covers almost exactly this case: a servant given to a husband bears children and then claims equality with her mistress.`,`<b>Egypt:</b> the Middle Kingdom, a time when many Semitic people lived and worked in Egypt.`],
+hard:{q:"Who is Abraham's true heir?",f:["Jewish, Christian, and Restoration view","The covenant passes through Isaac (Genesis 17:19–21; 21:12). Restoration scripture adds that all who receive the gospel are counted as Abraham's seed (Abraham 2:10; Galatians 3:29)."],c:["Islamic view","Ishmael is a prophet and the ancestor of Muhammad. Abraham and Ishmael built the Kaaba together, and the son Abraham nearly sacrificed was most likely Ishmael."],note:"Genesis itself blesses both sons: \"And as for Ishmael, I have heard thee: Behold, I have blessed him\" (17:20)."},
+symbols:["well","wilderness"],
+life:`<p>On the first day of Rosh Hashanah, synagogues read Genesis 21: Isaac's birth and Hagar and Ishmael in the wilderness. The prophetic reading is 1 Samuel 1, Hannah's prayer for a son. Next year's Rosh Hashanah begins at sundown on October 1, 2027.</p>`,
+maps:[["patriarchs","Abraham, Isaac, Jacob, and Joseph"]],quiz:"l11",prompt:"When have you felt like Hagar, unseen, and then seen by God?"},
+
+/* ---------- 1.12 ---------- */
+{id:12,num:"1.12",tr:"core",min:18,title:"The binding of Isaac",sub:"Genesis 22, the Akedah",
+lede:"The hardest chapter in Genesis. Jews call it the Akedah, \"the binding.\" Jews, Christians, Muslims, and Latter-day Saints all read it as a window into God's heart.",
+story:[`\"God did tempt (test) Abraham\": \"Take now thy son, thine only son Isaac, whom thou lovest… and offer him there for a burnt offering\" (22:1–2). They travel three days. Isaac carries the wood. He asks, \"where is the lamb?\" Abraham answers, \"God will provide himself a lamb\" (22:7–8). Abraham binds Isaac and raises the knife; an angel stops him. A ram is caught in a thicket by its horns. Abraham names the place \"Jehovah-jireh\": \"In the mount of the LORD it shall be seen\" (22:14).`,
+`This is shocking against the rest of scripture. Abraham himself was nearly sacrificed by idolaters (Abraham 1:12–15), and the Bible condemns child sacrifice as something God \"commanded not, neither came it into my heart\" (Jeremiah 7:31).`,
+`Readers find different meanings. Jacob 4:5 says it was \"a similitude of God and his Only Begotten Son.\" Rabbinic tradition makes Isaac 37 years old, a grown man who let himself be bound. Hebrews 11:19 says Abraham trusted that God could raise Isaac from the dead.`],
+visual:`<p class="label">See it: Isaac and Jesus</p><div class="card"><div class="scroll"><table class="cmp"><thead><tr><th>Isaac</th><th>Jesus</th><th>Link</th></tr></thead><tbody>
+<tr><td>\"Thine only son… whom thou lovest\" (22:2)</td><td>\"This is my beloved Son\" (Mark 1:11); \"his only begotten Son\" (John 3:16)</td><td><span class="tagn">Named in scripture</span> Hebrews 11:17 calls Isaac Abraham's \"only begotten\"</td></tr>
+<tr><td>Three days' journey (22:4)</td><td>Raised on the third day</td><td><span class="tagn">Named in scripture</span> Hebrews 11:19: received back \"in a figure\"</td></tr>
+<tr><td>Carries the wood up the hill (22:6)</td><td>\"Bearing his cross\" (John 19:17)</td><td><span class="tagt">Traditional reading</span></td></tr>
+<tr><td>Mount Moriah (22:2)</td><td>Jerusalem, where Solomon's Temple stood (2 Chr 3:1)</td><td><span class="tagt">Traditional reading</span></td></tr>
+<tr><td>\"God will provide himself a lamb\" (22:8)</td><td>\"Behold the Lamb of God\" (John 1:29)</td><td><span class="tagt">Traditional reading</span></td></tr>
+<tr><td>A ram caught in thorns (22:13)</td><td>A crown of thorns (Matt 27:29)</td><td><span class="tagt">Traditional reading</span></td></tr>
+<tr><td>The father offers his son</td><td>\"God so loved the world, that he gave\" (John 3:16)</td><td><span class="tagn">Named in scripture</span> Jacob 4:5</td></tr></tbody></table></div><p class="note">The big difference: Isaac is spared. Jesus is not.</p></div>`,
+reads:[["Gen 22",CR+"ot/gen/22?lang=eng","Genesis 22 — The binding."],["Heb 11",CR+"nt/heb/11?lang=eng","Hebrews 11:17–19 — Abraham's faith in resurrection."],["Jacob 4",CR+"bofm/jacob/4?lang=eng","Jacob 4:5 — \"A similitude of God and his Only Begotten Son.\""],["Abr 1",CR+"pgp/abr/1?lang=eng","Abraham 1:7–16 — Abraham on the altar."],["D&C 132",CR+"dc-testament/dc/132?lang=eng","D&C 132:36 — The commandment \"accounted unto him for righteousness.\""]],
+word:{he:"עֲקֵדָה",n:"Akedah",say:"ah-kay-DAH",t:`\"Binding,\" from <span class="he">וַיַּעֲקֹד</span> <i>vaya'akod</i>, \"and he bound\" Isaac (22:9). The word appears only here in the Bible. Jews name the whole story after Isaac being bound, not after Abraham's test.`},
+person:{i:"I",n:"Isaac",m:"\"He laughs\" · the quiet patriarch",t:`The patriarch with the fewest stories. His life is framed by being bound by his father and deceived by his son.`,
+traits:[["Personality","Peaceful. When enemies seize his wells, he moves on and digs new ones (26:17–22). He loved Rebekah, \"and was comforted after his mother's death\" (24:67)."],["Flaw","Favors Esau \"because he did eat of his venison\" (25:28), and repeats his father's lie about his wife (26:7)."],["Legacy","Rabbis credit him with starting the afternoon prayer (Berakhot 26b), based on Genesis 24:63."],["Role in God's plan","The bridge of the covenant, from Abraham to Jacob."]]},
+person2:{i:"R",n:"Rebekah",m:"Isaac's wife · mother of Esau and Jacob",t:`Chosen at a well for her kindness. Drawing water for ten thirsty camels (24:19) means hauling hundreds of gallons.`,
+traits:[["Personality","Generous and decisive. Asked if she'll go with a stranger to marry a man she's never met: \"I will go\" (24:58)."],["Faith","She herself \"went to enquire of the LORD\" and received revelation about her sons (25:22–23)."],["Controversy","She plans the deception that wins Jacob his father's blessing (Genesis 27)."],["Role in God's plan","Makes sure the blessing goes where God told her it should."]]},
+christ:`See the table. The key line is Abraham's answer: \"God will provide himself a lamb.\" The Hebrew can also be read \"God will see to the lamb himself.\" Christians read the fulfillment in John the Baptist's words, \"Behold the Lamb of God, which taketh away the sin of the world\" (John 1:29).`,
+world:[`<b>Carthage:</b> Phoenician colonists there are widely believed to have sacrificed infants; urns of children's remains were found at a site called the tophet. Some scholars dispute how often it happened.`,`<b>Greece:</b> in the myth of Agamemnon, he sacrifices his daughter Iphigenia for a fair wind. In some versions, the goddess swaps in a deer at the last moment.`],
+hard:{q:"How could a good God ask this?",f:["Believing view","God never intended Isaac to die and stopped it. The test revealed and strengthened Abraham's trust, taught by similitude what God would do (Jacob 4:5), and Abraham believed God could raise Isaac (Hebrews 11:19)."],c:["Critical and philosophical view","Søren Kierkegaard's <i>Fear and Trembling</i> (1843) asks whether we would praise anyone today who heard a voice telling them to kill their child. Some Jewish readers note that God never speaks to Abraham again after this chapter, and Sarah's death follows immediately, and read tragedy into the story."],note:"Take your time with this one. Faithful people have wrestled with Genesis 22 for 3,000 years."},
+symbols:["lamb","thorns","shofar"],
+life:`<p>The shofar blown on Rosh Hashanah is a ram's horn, recalling the ram that took Isaac's place. The Talmud has God say, \"Sound before me a ram's horn, so that I may remember for you the binding of Isaac\" (Rosh Hashanah 16a). Genesis 22 is read on the second day of Rosh Hashanah, and many Jews recite it every morning.</p>`,
+maps:[["patriarchs","Abraham, Isaac, Jacob, and Joseph"],["jerusalem","Jerusalem in Jesus' last week"]],quiz:"l12",prompt:"What \"Isaac\" have you been asked to lay on the altar? What did God provide?"},
+
+/* ---------- 1.13 ---------- */
+{id:13,num:"1.13",tr:"core",min:20,title:"Jacob the striver",sub:"Birthright, Bethel, Rachel and Leah, and Peniel",
+lede:"Jacob grabs his brother's heel at birth and grabs for blessings all his life. God chooses him anyway, and wrestles him into a new man.",
+story:[`Jacob buys Esau's birthright for a bowl of stew (25:29–34), then disguises himself to steal his father's blessing (Genesis 27). Fleeing Esau's anger, he sleeps with his head on a stone and dreams of a ladder reaching heaven with angels going up and down. \"This is none other but the house of God, and this is the gate of heaven\" (28:17). He names the place Bethel.`,
+`In Haran, Jacob works seven years for Rachel, \"and they seemed unto him but a few days, for the love he had to her\" (29:20). On the wedding night, Laban gives him Leah instead. The deceiver is deceived, and even with the same trick: the older child swapped for the younger. Jacob works seven more years for Rachel. Through Leah, Rachel, and their servants Bilhah and Zilpah, he has twelve sons and a daughter.`,
+`Twenty years later, going home to face Esau, Jacob wrestles all night with a man who is somehow God. He won't let go without a blessing. He's renamed Israel, \"for as a prince hast thou power with God and with men\" (32:28), and limps away at dawn. The next day, Esau runs to meet him, embraces him, and weeps (33:4).`],
+visual:`<p class="label">See it: Jacob's children · tap a name</p><div class="card"><div class="jt" id="jacobTree"></div><div id="jacobInfo" class="note">Each mother named her sons for what she was feeling (Genesis 29–30).</div></div>`,
+reads:[["Gen 25",CR+"ot/gen/25?lang=eng","Genesis 25:19–34 — Twins, and the birthright."],["Gen 27–28",CR+"ot/gen/28?lang=eng","Genesis 27–28 — The stolen blessing and the ladder."],["Gen 29–30",CR+"ot/gen/29?lang=eng","Genesis 29:15–30:24 — Rachel, Leah, and twelve children."],["Gen 32",CR+"ot/gen/32?lang=eng","Genesis 32:22–32 — Wrestling at Peniel."],["Gen 33",CR+"ot/gen/33?lang=eng","Genesis 33:1–11 — Esau's embrace."]],
+word:{he:"יַעֲקֹב",n:"Ya'akov",say:"yah-ah-KOHV",t:`Jacob's name comes from <i>akev</i>, \"heel\": he was born holding Esau's heel (25:26). It also sounds like \"he supplants.\" Esau says, \"Is not he rightly named Jacob? for he hath supplanted me these two times\" (27:36). His new name, Israel (Lesson 0.10), replaces the heel-grabber with the God-wrestler.`},
+person:{i:"J",n:"Jacob",m:"Israel · father of the twelve tribes",t:`The most human of the patriarchs. Genesis gives more chapters to him than to anyone else.`,
+traits:[["Personality","Ambitious, shrewd, and persistent, and deeply loving: fourteen years of work for Rachel."],["Flaw","Deceives his father and brother, and later favors Joseph so openly that his other sons hate him (37:3–4)."],["Change","At Peniel he admits his name, Jacob, which is a confession: \"I am the heel-grabber.\" Only then is he renamed."],["Role in God's plan","His twelve sons become the twelve tribes of Israel."]]},
+person2:{i:"R",n:"Rachel and Leah",m:"Sisters · \"which two did build the house of Israel\" (Ruth 4:11)",t:`Two sisters married to one man who loved only one of them. Their rivalry shapes the whole family.`,
+traits:[["Leah","Unloved, she names her sons hoping for Jacob's love: \"now therefore my husband will love me\" (29:32). With her fourth son, Judah, she says simply, \"Now will I praise the LORD\" (29:35). Jesus descends from Judah."],["Rachel","Beloved but childless: \"Give me children, or else I die\" (30:1). She steals her father's household gods (31:19) and dies giving birth to Benjamin (35:18)."],["Legacy","Jeremiah pictures Rachel \"weeping for her children\" in exile (Jeremiah 31:15); Matthew applies it to Bethlehem (Matthew 2:18)."],["Role in God's plan","Mothers of the tribes, including Judah (kings, and Jesus) and Joseph (Ephraim and Manasseh)."]]},
+christ:`Jesus told Nathanael, \"Hereafter ye shall see heaven open, and the angels of God ascending and descending upon the Son of man\" (John 1:51). That's Jacob's ladder. Jesus is saying he is the ladder: the connection between heaven and earth, the true Bethel, \"the house of God, and… the gate of heaven.\"`,
+world:[`<b>Mesopotamia:</b> family archives from cities like Nuzi and Mari describe inheritance customs, adoption, and household gods. Scholars debate how closely they match Genesis.`,`<b>Crete:</b> the Minoan palace at Knossos flourishes.`,`<b>China:</b> the Erlitou culture (c. 1900–1500 BC), which some link with the legendary Xia dynasty.`],
+hard:{q:"Why does God choose a deceiver?",f:["Believing view","God's choice is grace, not reward (Romans 9:10–13). Jacob reaps what he sows, deceived by Laban and later by his own sons, and is changed by suffering and wrestling. The Bible's honesty about flawed heroes shows it isn't propaganda."],c:["Critical view","Genesis tells Israel's origin story, with the younger nation (Israel) over the older (Edom, Esau's people). Some scholars think it reflects later rivalry between Israel and Edom, and readers note the deception is never directly condemned."],note:"Hebrew stories often judge by consequences instead of commentary. Watch what happens to Jacob after each deception."},
+symbols:["ladder","heel","pillar"],
+life:`<p>On Friday nights, many Jewish parents bless their children. Sons hear, \"May God make you like Ephraim and Manasseh\" (Genesis 48:20). Daughters hear, \"May God make you like Sarah, Rebekah, Rachel, and Leah.\" Then comes the priestly blessing (Numbers 6:24–26). The rabbis also credit Jacob with the evening prayer, since he \"lighted upon a certain place\" at night (Genesis 28:11; Berakhot 26b).</p>`,
+maps:[["patriarchs","Abraham, Isaac, Jacob, and Joseph"]],quiz:"l13",prompt:"When have you wrestled with God until you received a blessing?"},
+
+/* ---------- 1.14 ---------- */
+{id:14,num:"1.14",tr:"core",min:20,title:"Joseph",sub:"From the pit to the palace, and the brothers forgiven",
+lede:"The longest story in Genesis: a favored son betrayed, enslaved, imprisoned, raised to power, and reconciled with the brothers who sold him.",
+story:[`Jacob gives Joseph a special robe, and Joseph tells his dreams of his family bowing to him. His brothers throw him into a pit and sell him for 20 pieces of silver (37:28). In Egypt, he rises in Potiphar's house, refuses Potiphar's wife, \"how then can I do this great wickedness, and sin against God?\" (39:9), and is jailed on her false charge.`,
+`In prison he interprets dreams, and eventually Pharaoh's: seven years of plenty, then seven of famine. Joseph proposes a plan: collect a fifth of the harvest during the good years and store it (41:34–36). It works, and Pharaoh makes him second in Egypt. During the famine, though, Joseph's policy ends with Egyptians selling their land and themselves to Pharaoh (47:20–21).`,
+`His brothers come for grain and don't recognize him. He tests them, until Judah, who once sold Joseph, offers himself as a slave in place of Benjamin (44:33). Joseph breaks down and reveals himself. Later he tells them, \"ye thought evil against me; but God meant it unto good\" (50:20). And in the Book of Mormon, Joseph of Egypt prophesies of a future seer named Joseph (2 Nephi 3:6–15).`],
+visual:`<p class="label">See it: Joseph's rises and falls</p><div class="card"><div class="scroll"><svg id="josephChart" width="100%" viewBox="0 0 640 300" style="min-width:560px" role="img" aria-label="Line chart of Joseph's changing fortunes across his story"></svg></div><p class="note">Every fall puts him in position for the next rise.</p></div>`,
+reads:[["Gen 37",CR+"ot/gen/37?lang=eng","Genesis 37 — The robe, the dreams, the pit."],["Gen 39–41",CR+"ot/gen/39?lang=eng","Genesis 39–41 — Potiphar, prison, and Pharaoh."],["Gen 44–45",CR+"ot/gen/44?lang=eng","Genesis 44:18–45:15 — Judah's offer; Joseph revealed."],["Gen 50",CR+"ot/gen/50?lang=eng","Genesis 50:15–21 — \"God meant it unto good.\""],["2 Ne 3",CR+"bofm/2-ne/3?lang=eng","2 Nephi 3:4–15 — Joseph of Egypt foresees a latter-day Joseph."]],
+word:{he:"כְּתֹנֶת פַּסִּים",n:"Ketonet passim",say:"keh-TOH-net pah-SEEM",t:`\"Coat of many colours\" (37:3). The Hebrew probably means a robe reaching to the palms and soles: a long-sleeved, full-length robe, the clothing of someone who doesn't do manual work. The same phrase describes the royal robe of King David's daughter Tamar (2 Samuel 13:18).`},
+person:{i:"J",n:"Joseph",m:"Son of Rachel · second ruler of Egypt",t:`Jewish tradition calls him <i>Yosef HaTzaddik</i>, \"Joseph the Righteous,\" for resisting Potiphar's wife.`,
+traits:[["Personality","A dreamer, a gifted administrator, and tender: he weeps again and again in the reunion chapters."],["Flaw","As a teen he brings bad reports about his brothers (37:2) and flaunts his dreams. As ruler he tests his brothers harshly, and his famine policy makes Egyptians serfs."],["Legacy","His sons Ephraim and Manasseh become tribes. Lehi descended from Manasseh (Alma 10:3)."],["Role in God's plan","Saves his family, and the covenant line, from famine."]]},
+person2:{i:"T",n:"Tamar",m:"Judah's daughter-in-law (Genesis 38)",t:`Widowed twice and denied the son she was owed by custom, she disguises herself and conceives by Judah himself.`,
+traits:[["Personality","Bold and resourceful. She keeps Judah's seal, cord, and staff as proof (38:18, 25)."],["Turning point","Judah admits, \"She hath been more righteous than I\" (38:26). It's the first sign of the change that leads to his offer in Genesis 44."],["Legacy","Her son Perez is an ancestor of David and Jesus. She's one of four women named in Jesus' genealogy (Matthew 1:3)."],["Role in God's plan","Preserves Judah's line, from which kings and the Messiah come."]]},
+christ:`Joseph is one of the clearest patterns of Christ: a beloved son, rejected by his brothers, sold for silver, \"dead\" in a pit, raised to the king's right hand, saving the world with bread, and forgiving those who betrayed him. Judah offers himself in his brother's place, and Jesus comes from Judah's line. Stephen retells Joseph's story right before he is killed (Acts 7:9–14).`,
+world:[`<b>Egypt:</b> the Famine Stela, carved around the 2nd century BC, tells of a seven-year famine in the reign of King Djoser, long before.`,`<b>Egypt:</b> the Hyksos, Semitic rulers, governed northern Egypt around 1650–1550 BC. Some connect Joseph's rise with this period.`,`<b>Egyptian literature:</b> the <i>Tale of Two Brothers</i> (c. 1200 BC) has a married woman falsely accuse a young man who refused her, like Potiphar's wife.`],
+hard:{q:"Is there evidence for Joseph in Egypt?",f:["Believing view","The details fit Egypt: Egyptian names (Zaphnath-paaneah, Asenath, Potiphera), the gold chain and signet ring at his appointment, 40 days of embalming (50:3), and an age of 110, the Egyptian ideal lifespan (50:26). Semitic officials really did rise high in Egypt, such as the vizier Aper-El under Amenhotep III."],c:["Critical view","No Egyptian record mentions Joseph, his famine, or a Semitic vizier who saved Egypt. Some of the Egyptian names fit later periods, about 1000–600 BC, suggesting the story took its final form later."],note:"Lack of evidence isn't evidence against, but it isn't proof either. Weigh both."},
+symbols:["dreams","silver","pit","garments"],
+life:`<p>Synagogues read the Joseph chapters in December. The portion <i>Miketz</i>, Pharaoh's dreams and Joseph's rise, almost always falls on the Sabbath of Hanukkah, which this year begins at sundown on Friday, December 4.</p>`,
+maps:[["patriarchs","Abraham, Isaac, Jacob, and Joseph"]],quiz:"l14",prompt:"Where have you seen \"ye thought evil against me; but God meant it unto good\" in your own life?"},
+
+/* ---------- 1.15 ---------- */
+{id:15,num:"1.15",tr:"mind",min:20,title:"Job: why do the righteous suffer?",sub:"The Bible's deepest look at suffering",
+lede:"A good man loses everything and demands an answer from God. Job refuses easy answers, and so should we.",
+story:[`<b>The prologue.</b> Job is \"perfect and upright\" (1:1). In God's court, \"the satan,\" the accuser, claims Job is faithful only because he's blessed. Job loses his children, his wealth, and his health. \"The LORD gave, and the LORD hath taken away; blessed be the name of the LORD\" (1:21).`,
+`<b>The debate.</b> Three friends come and sit with him in silence for seven days (2:13), the best thing they do. Then for 30 chapters they argue that suffering means sin, so Job must repent. Job insists he's innocent and demands his day in court with God (31:35). In the middle of it he says, \"I know that my redeemer liveth\" (19:25).`,
+`<b>The answer.</b> God speaks from a whirlwind: \"Where wast thou when I laid the foundations of the earth?\" (38:4). He never explains the wager in heaven. He shows Job the wildness of creation. Job answers, \"I have heard of thee by the hearing of the ear: but now mine eye seeth thee\" (42:5). Then God says the friends were wrong and Job spoke rightly (42:7), and restores Job double.`],
+visual:`<p class="label">See it: how the book is built</p><div class="flow"><div class="node"><b>Prologue (1–2)</b> · prose<br><span class="note">The heavenly court, the test, the losses</span></div><div class="arr">↓</div><div class="node main"><b>The debate (3–31)</b> · poetry<br><span class="note">Three rounds of speeches: Job and his three friends</span></div><div class="arr">↓</div><div class="node"><b>Elihu (32–37)</b><br><span class="note">A young man's angry answer</span></div><div class="arr">↓</div><div class="node main"><b>God speaks (38–41)</b><br><span class="note">From the whirlwind: creation, not explanation</span></div><div class="arr">↓</div><div class="node"><b>Epilogue (42)</b> · prose<br><span class="note">Job prays for his friends and is restored</span></div></div>
+<p class="label" style="margin-top:8px">See it: Job and Liberty Jail</p><div class="card"><div class="scroll"><table class="cmp"><thead><tr><th>Job</th><th>D&C 121–122 (Joseph Smith in Liberty Jail, 1839)</th></tr></thead><tbody>
+<tr><td>\"Oh that I knew where I might find him!\" (23:3)</td><td>\"O God, where art thou?\" (121:1)</td></tr>
+<tr><td>His friends accuse him</td><td>\"Thy friends do stand by thee… Thou art not yet as Job\" (121:9–10)</td></tr>
+<tr><td>\"Where wast thou when I laid the foundations of the earth?\" (38:4)</td><td>\"The Son of Man hath descended below them all. Art thou greater than he?\" (122:8)</td></tr>
+<tr><td>Restored double (42:10)</td><td>\"All these things shall give thee experience, and shall be for thy good\" (122:7)</td></tr></tbody></table></div></div>`,
+reads:[["Job 1–2",CR+"ot/job/1?lang=eng","Job 1–2 — The test."],["Job 19",CR+"ot/job/19?lang=eng","Job 19:23–27 — \"I know that my redeemer liveth.\""],["Job 38",CR+"ot/job/38?lang=eng","Job 38:1–18 — God answers from the whirlwind."],["Job 42",CR+"ot/job/42?lang=eng","Job 42:1–10 — \"Now mine eye seeth thee.\""],["D&C 121",CR+"dc-testament/dc/121?lang=eng","D&C 121:1–10 and 122:5–9 — Liberty Jail."]],
+word:{he:"הַשָּׂטָן",n:"Ha-satan",say:"hah-sah-TAHN",t:`\"The accuser\" or \"the adversary.\" In Job it has the article \"the\": it's a title, like a prosecutor in God's court, not yet a personal name. Over time the title became the name Satan. Revelation calls him \"the accuser of our brethren\" (Revelation 12:10).`},
+person:{i:"J",n:"Job",m:"A man of Uz · \"the greatest of all the men of the east\" (1:3)",t:`Ezekiel names Job with Noah and Daniel as the most righteous of men (Ezekiel 14:14). James praises \"the patience of Job\" (James 5:11), though the book shows more honest protest than patience.`,
+traits:[["Personality","Generous and devout. He offered sacrifices in case his children had sinned (1:5)."],["Flaw","In anguish he accuses God of injustice (9:22–24), and God rebukes him for \"words without knowledge\" (38:2)."],["Vindication","Yet God says Job spoke rightly and his friends did not (42:7). Honest protest is better than false comfort."],["Role in God's plan","Shows that faith can survive suffering without an explanation."]]},
+christ:`\"I know that my redeemer liveth, and that he shall stand at the latter day upon the earth\" (19:25). Job's word is <i>go'el</i>, the kinsman who buys back what's lost. Christians hear Christ, as in Handel's <i>Messiah</i>. And Jesus, perfectly innocent, also cried out \"why\" (Matthew 27:46). D&C 122:8 says he descended below all things.`,
+world:[`<b>Babylon:</b> the poem <i>Ludlul bēl nēmeqi</i>, \"I will praise the lord of wisdom\" (c. 1300–1000 BC), is called \"the Babylonian Job\": a righteous sufferer is finally restored by the god Marduk.`,`<b>India:</b> the Buddha (c. 500 BC) taught that life is marked by suffering (<i>dukkha</i>) and sought freedom from it.`,`<b>Greece:</b> Aeschylus' <i>Prometheus Bound</i> (5th century BC) shows a hero suffering under a powerful god.`],
+hard:{q:"Why does God allow suffering?",f:["Believing view","Job doesn't explain suffering but shows God is present and far greater than we see. Restoration scripture adds that opposition is necessary (2 Nephi 2:11), experience is for our good (D&C 122:7), and the Savior took on all suffering so he could help us (Alma 7:11–12)."],c:["Critical view","Job's friends' theology, that suffering is deserved, appears elsewhere in scripture (Deuteronomy 28). Many philosophers consider the problem of evil the strongest argument against a good, all-powerful God, and some readers feel God's whirlwind speech changes the subject."],note:"This connects to Lesson 0.10, Wrestling with God."},
+symbols:["whirlwind","ashes","goel"],
+life:`<p>When Jews visit a mourner during shiva, the custom is to sit quietly and not speak until the mourner speaks first (Talmud, Moed Katan 28b). It comes from Job's friends, who \"sat down with him upon the ground seven days and seven nights, and none spake a word unto him: for they saw that his grief was very great\" (2:13).</p>`,
+maps:[],quiz:"l15",prompt:"What helped you most during a time of suffering: answers, or presence?"}
+];
+
+const QZ={
+ l1:[["Days 1–3 of creation mainly…",["Fill spaces with life","Form spaces","Make humans","Rest"],1,"Days 1–3 form; days 4–6 fill."],["Abraham 4 calls the creation periods…",["Ages","Times","Eons","Weeks"],1,"\"This was the second time\" (Abraham 4:8)."],["Tohu va-vohu means…",["Light and darkness","Without form, and void","Heaven and earth","Good, very good"],1,"Formless and empty."]],
+ l2:[["Moses 1:39: \"This is my work and my glory—to bring to pass…\"",["the creation of worlds","the immortality and eternal life of man","the gathering of Israel","the fall of Adam"],1,"God's purpose statement."],["The Hebrew root of kavod (glory) means…",["Light","Heavy","High","Holy"],1,"Glory is weight and substance."],["Abraham 3:23 tells Abraham he was…",["the first man","chosen before he was born","a son of Noah","an angel"],1,"\"Thou wast chosen before thou wast born.\""]],
+ l3:[["Ezer, as in \"help meet,\" is most often used of…",["Servants","God helping Israel","Animals","Priests"],1,"Psalm 121:2: \"My help cometh from the LORD.\""],["Adam's work, \"dress and keep,\" uses the same verbs as…",["Kings ruling","Priests serving in the Tabernacle","Farmers harvesting","Soldiers guarding"],1,"Numbers 3:7–8."],["Who mistook the risen Jesus for the gardener?",["Peter","Mary Magdalene","Thomas","Martha"],1,"John 20:15."]],
+ l4:[["Which tradition teaches inherited guilt from Adam?",["Judaism","Augustine and Western Christianity","The Restoration","All three"],1,"Original sin, from Augustine."],["\"Adam fell that men might be; and men are, that they might have joy\" is in…",["Moses 5","2 Nephi 2:25","Genesis 3","Romans 5"],1,"Lehi's teaching."],["In Judaism, the yetzer hara is…",["Original sin","The evil inclination each person must rule","A demon","The serpent"],1,"Genesis 4:7: \"thou shalt rule over him.\""]],
+ l5:[["וַיֹּאמֶר (vayomer) means…",["He will say","And he said","Say!","Saying"],1,"A wayyiqtol: past narrative."],["Qatal forms usually describe…",["Commands","Completed action","Future action","Questions"],1,"Shamar: he kept."],["\"Am I my brother's keeper?\" uses which word?",["Shomer","Shalom","Shema","Shabbat"],0,"Shomer, the participle of shamar."]],
+ l6:[["Abel's name means…",["Shepherd","Breath, vapor","Faithful","Firstborn"],1,"Hevel, as in \"vanity of vanities.\""],["What did God do for Cain after the murder?",["Cursed his children","Gave him a mark so no one would kill him","Sent him to Egypt","Took his life"],1,"Genesis 4:15."],["By the ages in Genesis 5 and 11, who outlived Abraham?",["Noah","Shem","Methuselah","Enoch"],1,"Shem lived until year 2158; Abraham died in 2123."]],
+ l7:[["Moses 7:18 says Zion had…",["A great temple","No poor among them","Twelve gates","A king"],1,"One heart, one mind, no poor."],["What did God tell Enoch to put on his eyes?",["Oil","Clay","Water","Ashes"],1,"Moses 6:35. Jesus does the same in John 9:6."],["Moses 7:28 shows God…",["Laughing","Weeping","Sleeping","Angry"],1,"The God of heaven wept."]],
+ l8:[["Tevah, the word for Noah's ark, also describes…",["Solomon's Temple","Baby Moses' basket","Jonah's ship","The ark of the covenant"],1,"Exodus 2:3."],["Which epic has a flood hero named Utnapishtim?",["Enuma Elish","Gilgamesh","The Iliad","The Popol Vuh"],1,"Tablet XI."],["The seven Noahide laws describe…",["Rules for priests","How non-Jews can be righteous","The flood's timeline","Kosher laws"],1,"Talmud, Sanhedrin 56a."]],
+ l9:[["Genesis is organized by ten headings called…",["Toledot, \"generations\"","Mitzvot","Psalms","Parashot"],0,"\"These are the generations of…\""],["Babel puns on the Hebrew word for…",["Tower","Confuse","Gate","Brick"],1,"Balal, \"confound.\""],["Why was the brother of Jared chastened?",["He built a tower","He stopped calling on the Lord for four years","He doubted the stones","He fought his brother"],1,"Ether 2:14."]],
+ l10:[["Lech lecha means…",["Be fruitful","Get thee out","Fear not","Walk before me"],1,"Genesis 12:1."],["In Genesis 15, who passes between the animal pieces?",["Abram","Only God, as fire","Both","Melchizedek"],1,"God binds himself alone."],["Abraham paid tithes to…",["Pharaoh","Melchizedek","Lot","Laban"],1,"Genesis 14:20."]],
+ l11:[["Who is the only person in the Bible to give God a name?",["Sarah","Hagar","Eve","Rebekah"],1,"El Roi, \"the God who sees me.\""],["Isaac's name means…",["God hears","He laughs","Gift","Heir"],1,"Sarah laughed (18:12)."],["Which law code covers a servant wife who claims equality with her mistress?",["Hammurabi's","Moses'","Solon's","Ur-Nammu's"],0,"Hammurabi §146."]],
+ l12:[["Akedah means…",["Sacrifice","Binding","Test","Lamb"],1,"From \"and he bound.\""],["Which verse calls Abraham's offering \"a similitude of God and his Only Begotten Son\"?",["Jacob 4:5","Alma 13:2","Mosiah 13:31","Ether 12:7"],0,"Jacob 4:5."],["The shofar on Rosh Hashanah recalls…",["The walls of Jericho","The ram caught in the thicket","Sinai only","The flood"],1,"Rosh Hashanah 16a."]],
+ l13:[["Jacob's name comes from the word for…",["Ladder","Heel","Stone","Prince"],1,"Akev, heel."],["Jesus applies Jacob's ladder to himself in…",["John 1:51","Matthew 5:17","Luke 15","John 3:16"],0,"Angels ascending and descending on the Son of man."],["With which son does Leah say, \"Now will I praise the LORD\"?",["Reuben","Levi","Judah","Joseph"],2,"Judah, from yadah, praise."]],
+ l14:[["For how much was Joseph sold?",["30 pieces of silver","20 pieces of silver","A bowl of stew","His robe"],1,"Genesis 37:28."],["Who offered himself as a slave in Benjamin's place?",["Reuben","Judah","Levi","Simeon"],1,"Genesis 44:33."],["2 Nephi 3 records Joseph of Egypt prophesying of…",["Moses","A latter-day seer named Joseph","Lehi","Isaiah"],1,"2 Nephi 3:15."]],
+ l15:[["In Job, ha-satan is best translated…",["The serpent","The accuser","The fallen one","The tempter"],1,"A title in God's court."],["What did Job's friends do well at first?",["Gave advice","Sat silently with him for seven days","Brought money","Prayed for him"],1,"Job 2:13."],["\"Thou art not yet as Job\" is said to…",["Jeremiah","Joseph Smith in Liberty Jail","Alma","Paul"],1,"D&C 121:10."]],
+ unit:[["Which pairs of creation days match as forming and filling?",["1 and 2","1 and 4","3 and 7","2 and 6"],1,"Light, then lights."],["Which book records the council where the Son says \"Here am I, send me\"?",["Moses 1","Abraham 3","Genesis 1","Ether 3"],1,"Abraham 3:27."],["Eden as a temple: which feature is NOT shared with the Tabernacle?",["Cherubim","An east entrance","Gold and onyx","A tower"],3,"Towers belong to Babel."],["Article of Faith 2 teaches we are punished for…",["Adam's transgression","Our own sins","Cain's sin","Nothing"],1,"Not for Adam's transgression."],["What is the wayyiqtol form?",["A command","\"And\" plus yiqtol: past narrative","A noun ending","A question word"],1,"Vayomer, vayehi."],["Cain's \"Master Mahan\" oath is the root of what in the Book of Mormon?",["The Liahona","Secret combinations like the Gadianton robbers","The law of Moses","The brass plates"],1,"Helaman 6:26–27."],["Which Enoch name has a possible echo in the Dead Sea Scrolls' Book of Giants?",["Methuselah","Mahijah","Lamech","Cainan"],1,"Mahaway in the Book of Giants."],["The rainbow's Hebrew word also means…",["Promise","A war bow","Arch","Color"],1,"God hangs up his bow."],["\"Karat berit\" means…",["Keep the law","Cut a covenant","Bless the seed","Go forth"],1,"Genesis 15:18."],["Hagar meets God at a…",["Mountain","Well or spring","Temple","Tent"],1,"Beer-lahai-roi."],["Who wept for her children in Jeremiah 31:15?",["Leah","Rachel","Sarah","Rebekah"],1,"Applied to Bethlehem in Matthew 2:18."],["Job's \"redeemer\" translates the Hebrew…",["Mashiach","Go'el","Kohen","Navi"],1,"The kinsman-redeemer."]]
+};
+
+/* ======================= RENDER ======================= */
+Object.values(SYM0).forEach(s=>s.u=0);Object.values(SYM1).forEach(s=>s.u=1);
+const SYMBOLS=Object.assign({},SYM0,SYM1);
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const symLink=s=>s.u===0?`<a href="${U0}#lesson-${s.l}">Lesson 0.${s.l}</a>`:`<a href="#lesson-${s.l}">Lesson 1.${s.l}</a>`;
+function symHTML(keys){return `<div class="syms">${keys.map(k=>{const s=SYMBOLS[k];return `<div class="sym"><div class="nm">${s.n}<span class="he">${s.he}</span></div><div><p>${s.m}</p><p class="refs">${s.r}${s.u===0?" · from "+symLink(s):""}</p></div></div>`}).join("")}</div>`}
+function lessonHTML(x){
+ const next=L.find(y=>y.id===x.id+1),prev=L.find(y=>y.id===x.id-1);
+ let h=`<section class="view" id="lesson-${x.id}" hidden>
+ <div class="row" style="gap:10px;align-items:center"><span class="eyebrow">Lesson ${x.num} · ${x.min} min</span><span class="trk ${x.tr}">${TRACK[x.tr]}</span></div>
+ <h2>${x.title}</h2><p class="lede">${x.lede}</p>
+ <div class="block"><p class="label">The story</p>${x.story.map(p=>`<p>${p}</p>`).join("")}</div>
+ <div class="block">${x.visual}</div>`;
+ if(x.maps&&x.maps.length)h+=`<div class="card mapcard"><p class="label">Map</p><p>${x.maps.map(m=>`<a href="${ATLAS}#${m[0]}">${m[1]}</a>`).join(" · ")}</p></div>`;
+ h+=`<div class="block"><p class="label">Read it yourself</p><ul class="reads">${x.reads.map(r=>`<li><span class="mono">${r[0]}</span><span><a href="${r[1]}">${r[2].split(" — ")[0]}</a>${r[2].includes(" — ")?" — "+r[2].split(" — ").slice(1).join(" — "):""}</span></li>`).join("")}</ul></div>
+ <div class="card word"><p class="label">Hebrew word</p><div class="row"><span class="he big">${x.word.he}</span><span><b>${x.word.n}</b> · <span class="mono">${x.word.say}</span></span></div><p>${x.word.t}</p></div>`;
+ [x.person,x.person2].filter(Boolean).forEach(P=>{h+=`<div class="card"><p class="label">Person card</p><div class="who"><div class="avatar">${P.i}</div><div><h3>${P.n}</h3><p class="mono">${P.m}</p></div></div><p>${P.t}</p><div class="traits">${P.traits.map(t=>`<div><b>${t[0]}</b>${t[1]}</div>`).join("")}</div></div>`});
+ h+=`<div class="card christ"><p class="label">Christ in this lesson</p><p>${x.christ}</p></div>`;
+ h+=`<div class="card world"><p class="label">Meanwhile in the world</p><ul>${x.world.map(w=>`<li>${w}</li>`).join("")}</ul></div>`;
+ if(x.hard)h+=`<div class="card hard"><p class="label">Hard question</p><h3>${x.hard.q}</h3><div class="sides"><div class="side f"><b>${x.hard.f[0]}</b>${x.hard.f[1]}</div><div class="side c"><b>${x.hard.c[0]}</b>${x.hard.c[1]}</div></div><p class="note">${x.hard.note}</p></div>`;
+ h+=`<div class="card"><p class="label">Symbols</p>${symHTML(x.symbols)}<p class="note"><a href="#symbols">Open the symbol dictionary</a></p></div>`;
+ h+=`<div class="card life"><p class="label">Living Judaism</p>${x.life}</div>`;
+ h+=`<div class="block"><p class="label">Check yourself</p><div class="quiz" data-quiz="${x.quiz}"></div></div>
+ <div class="block"><p class="label">Your notes</p><textarea id="note-u1-${x.id}" placeholder="${x.prompt.replace(/"/g,"&quot;")}"></textarea></div>
+ <div><button class="btn" data-done="lesson-${x.id}">Mark lesson complete</button></div>
+ <div class="pager"><a href="${prev?"#lesson-"+prev.id:"#home"}">← ${prev?prev.title:"Overview"}</a><a href="${next?"#lesson-"+next.id:"#unit-quiz"}">Next: ${next?next.title:"Unit quiz"} →</a></div></section>`;
+ return h}
+
+const links=[[HUB,"⌂","Course home","Course map, covenants, temples, patterns of Christ, people, evidence, reading lists"],[PLAN,"☰","Reading plan","Unit 1 readings: Moses 1 through Genesis 50 and Job, with Ether 1–6"],[ATLAS,"◎","Atlas","Before the flood, the Table of Nations, and the patriarchs' journeys"],[REVIEW,"↻","Review deck","Flashcards for Units 0 and 1"],["common-ground.html","◈","Common Ground","Strongest arguments from atheists, other Christians, and critics, with honest replies"],[LEDGER,"⚖","Law Ledger","Laws Jesus fulfilled, and laws decreed in heaven with their blessings"],[U0,"←","Unit 0","How to read and think like a Jew"]];
+const home=`<section class="view" id="home"><p class="eyebrow"><a href="${HUB}" style="color:inherit">Genesis to Today</a> · Unit 1 of 12 · Creation to c. 1700 BC</p><h1>Creation to the patriarchs</h1>
+<p class="lede">From \"In the beginning\" to Joseph in Egypt, with the Restoration's visions of Moses, Enoch, and Abraham, the Jaredites at Babel, and Job. Here God makes the world, loses Eden, and begins again with one family.</p>
+<div class="row" style="gap:8px">${Object.keys(TRACK).map(k=>`<span class="trk ${k}">${TRACK[k]}</span>`).join("")}</div>
+<div class="lessons">${L.map(x=>`<a href="#lesson-${x.id}"><span class="n">${x.num}</span><span><span class="t"><span class="dot ${x.tr}"></span>${x.title}</span><br><span class="s">${x.sub}</span></span><span class="st" data-st="lesson-${x.id}">Start</span></a>`).join("")}
+<a href="#unit-quiz"><span class="n">✓</span><span><span class="t">Unit quiz</span><br><span class="s">12 questions across the unit</span></span><span class="st" data-st="unit-quiz">Start</span></a>
+<a href="#symbols"><span class="n">◇</span><span><span class="t">Symbol dictionary</span><br><span class="s">Every symbol from Units 0 and 1, searchable</span></span><span class="st"></span></a>
+${links.map(l=>`<a href="${l[0]}"><span class="n">${l[1]}</span><span><span class="t">${l[2]}</span><br><span class="s">${l[3]}</span></span><span class="st">Open</span></a>`).join("")}</div>
+<div class="card"><p class="label">How to pace this unit</p><p>Fifteen lessons, about 4½ hours in all. The reading plan's Unit 1 runs about two months at the default pace, so one lesson every three or four reading days keeps them in step.</p></div></section>`;
+
+const symView=`<section class="view" id="symbols" hidden><p class="eyebrow">Reference</p><h2>Symbol dictionary</h2><p class="lede">Every symbol from Units 0 and 1.</p>
+<input type="search" id="symSearch" placeholder="Search: oil, dove, ladder…" aria-label="Search symbols"><div class="tabs" id="symCats"></div><div class="card"><div class="syms" id="symList"></div></div></section>`;
+const quizView=`<section class="view" id="unit-quiz" hidden><p class="eyebrow">Unit 1 · Review</p><h2>Unit quiz</h2><p class="lede">Twelve questions across the unit. Get 10 or more right and you're ready for Unit 2: Moses, Exodus, and the Law.</p><div class="quiz" data-quiz="unit"></div><div class="card" id="unitScore" hidden></div><div><button class="btn ghost" id="unitReset">Start over</button></div><div class="pager"><a href="#lesson-15">← Job</a><a href="#home">Back to overview</a></div></section>`;
+
+$("#views").innerHTML=home+L.map(lessonHTML).join("")+quizView+symView;
+const CHIP=["Creation","Before the world","Garden","The Fall","Verbs","Cain and Abel","Enoch","Noah","Babel","Abraham","Sarah and Hagar","Akedah","Jacob","Joseph","Job"];
+$("#chips").innerHTML=`<a href="#home" data-v="home">Overview</a>`+L.map((x,i)=>`<a href="#lesson-${x.id}" data-v="lesson-${x.id}">${x.num} ${CHIP[i]}</a>`).join("")+`<a href="#unit-quiz" data-v="unit-quiz">Unit quiz</a><a href="#symbols" data-v="symbols">Symbols</a>`;
+
+const VIEWS=["home",...L.map(x=>"lesson-"+x.id),"unit-quiz","symbols"];
+function show(){let h=(location.hash||"#home").slice(1);if(!VIEWS.includes(h))h="home";VIEWS.forEach(v=>{const el=document.getElementById(v);if(el)el.hidden=v!==h});document.querySelectorAll("#chips a").forEach(a=>a.classList.toggle("on",a.dataset.v===h));const on=document.querySelector("#chips a.on");if(on)on.scrollIntoView({block:"nearest",inline:"center"});window.scrollTo(0,0)}
+window.addEventListener("hashchange",show);
+let done=store.get("u1done",{});
+const LESSON_KEYS=L.map(x=>"lesson-"+x.id);
+function renderProgress(){const n=LESSON_KEYS.filter(k=>done[k]).length;$("#progtxt").textContent=n+" of "+L.length;$("#progbar").style.width=(n/L.length*100)+"%";document.querySelectorAll("#chips a").forEach(a=>a.classList.toggle("done",!!done[a.dataset.v]));document.querySelectorAll("[data-st]").forEach(s=>{const k=s.dataset.st;s.textContent=done[k]?"Done":"Start";s.classList.toggle("ok",!!done[k])});document.querySelectorAll("[data-done]").forEach(b=>{const k=b.dataset.done;b.textContent=done[k]?"Completed · undo":"Mark lesson complete";b.classList.toggle("ghost",!!done[k])})}
+document.querySelectorAll("[data-done]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.done;done[k]=!done[k];store.set("u1done",done);renderProgress()}));
+document.querySelectorAll("textarea[id^=note-]").forEach(t=>{t.value=store.get(t.id,"");t.addEventListener("input",()=>store.set(t.id,t.value))});
+
+/* ======================= WIDGETS ======================= */
+function tapWords(boxSel,infoSel,G){const box=$(boxSel),info=$(infoSel);G.forEach((g,i)=>{const b=document.createElement("button");b.innerHTML=`<span class="he">${g[0]}</span><small>${i+1}</small>`;b.onclick=()=>{[...box.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");info.innerHTML=`<div class="row" style="align-items:center"><span class="he" style="font-size:38px;color:var(--tek)">${g[0]}</span><div><p style="font-family:var(--mono);font-size:16px">${g[1]}</p><p><b>${g[2]}</b></p></div></div><p>${g[3]}</p>`};box.appendChild(b)})}
+
+/* Fall sort */
+(function(){const S=[["\"Were it not for our transgression we never should have had seed, and never should have known good and evil, and the joy of our redemption.\"","r","Eve, in Moses 5:11."],["\"Infants are born carrying Adam's sin and need baptism to be cleansed of it.\"","a","A summary of Augustine's teaching, which shaped Western Christianity."],["\"The evil inclination is very good, for without it a man would not build a house, marry, or have children.\"","j","Genesis Rabbah 9:7, a classic rabbinic commentary."],["\"Little children are whole, for they are not capable of committing sin; wherefore the curse of Adam is taken from them in me.\"","r","Moroni 8:8."],["\"By one man sin entered into the world, and death by sin; and so death passed upon all men.\"","a","Romans 5:12, the verse Augustine built on (and which all three traditions read)."],["\"Sin lieth at the door. And unto thee shall be his desire, and thou shalt rule over him.\"","j","Genesis 4:7, the verse at the center of the Jewish idea of free choice."]];
+const N={a:"Augustine",j:"Judaism",r:"Restoration"};let sc=0,an=0;const box=$("#fallSort");S.forEach(it=>{const d=document.createElement("div");d.className="it";d.innerHTML=`<p>${it[0]}</p><div class="pick">${Object.keys(N).map(k=>`<button data-a="${k}">${N[k]}</button>`).join("")}</div><p class="why" hidden></p>`;d.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;an++;const ok=b.dataset.a===it[1];if(ok)sc++;b.classList.add(ok?"right":"wrong");if(!ok)d.querySelector(`[data-a="${it[1]}"]`).classList.add("right");const w=d.querySelector(".why");w.hidden=false;w.textContent=it[2];$("#fallScore").textContent=`${sc} of ${an} correct`});box.appendChild(d)})})();
+
+/* Verb forms */
+(function(){const F=[["Qatal · he","שָׁמַר","shamar","he kept","Completed action. \"His father observed (kept) the saying\" (Genesis 37:11)."],["Qatal · she","שָׁמְרָה","shamrah","she kept","Same root, feminine ending -ah."],["Qatal · you","שָׁמַרְתָּ","shamarta","you kept","Ending -ta for \"you\" (masculine)."],["Qatal · I","שָׁמַרְתִּי","shamarti","I kept","Ending -ti for \"I.\""],["Yiqtol · he","יִשְׁמֹר","yishmor","he will keep, he keeps","Prefix yi- for \"he.\" Ongoing or future action."],["Yiqtol · I","אֶשְׁמֹר","eshmor","I will keep","Prefix e- (alef) for \"I.\""],["Wayyiqtol · and he","וַיִּשְׁמֹר","vayyishmor","and he kept","Story form: \"and Abraham… kept my charge\" (Genesis 26:5)."],["Command","שְׁמֹר","shemor","keep!","Deuteronomy 5:12 uses a related form, shamor: \"Keep the sabbath day.\""],["Participle","שֹׁמֵר","shomer","keeping; a keeper","\"Am I my brother's keeper?\" (Genesis 4:9)."],["Bonus: say","וַיֹּאמֶר","vayomer","and he said","The wayyiqtol of amar, \"say.\" It appears hundreds of times in the Bible, starting with Genesis 1:3."]];
+const t=$("#verbForms"),o=$("#verbOut");function pick(i){[...t.children].forEach((b,j)=>b.classList.toggle("on",j===i));const f=F[i];o.innerHTML=`<span class="he">${f[1]}</span><div><p style="font-family:var(--mono);font-size:18px">${f[2]}</p><p><b>${f[3]}</b></p><p class="note">${f[4]}</p></div>`}
+F.forEach((f,i)=>{const b=document.createElement("button");b.textContent=f[0];b.onclick=()=>pick(i);t.appendChild(b)});pick(0)})();
+
+tapWords("#gen13","#gen13Info",[["וַיֹּאמֶר","vayomer","and he said","Wayyiqtol of amar. The vav with a patach and a doubled letter signals the story form."],["אֱלֹהִים","Elohim","God","The subject comes after the verb, as in Genesis 1:1."],["יְהִי","yehi","let there be","A command-like form of hayah, \"to be\" (called a jussive): \"may it be.\""],["אוֹר","or","light","Simple noun, no \"the.\""],["וַיְהִי","vayehi","and there was","Wayyiqtol of hayah. The same verb as yehi, now in story form: what God commands happens."],["אוֹר","or","light","The verse ends with the same word as its first half. Command and result mirror each other."]]);
+
+tapWords("#gen121","#gen121Info",[["וַיֹּאמֶר","vayomer","and he said","The story form you learned in Lesson 1.5."],["יְהוָה","YHWH","the LORD","The divine name, read as Adonai (Lesson 0.5)."],["אֶל־אַבְרָם","el avram","to Abram","El = to. Abram means \"exalted father.\""],["לֶךְ־לְךָ","lech lecha","go, for yourself","Lech is the command \"go.\" Lecha (\"to you\") adds force: go for your own sake. The Jewish name for this whole Torah portion is Lech Lecha."],["מֵאַרְצְךָ","me-artsecha","from your land","Me- (from) + erets (land) + -cha (your)."],["וּמִמּוֹלַדְתְּךָ","u-mi-moladtecha","and from your birthplace","U- (and) + mi- (from) + moledet (birthplace, kindred) + -cha (your). Israelis still call their homeland moledet."],["וּמִבֵּית אָבִיךָ","u-mi-beit avicha","and from your father's house","Beit (house of) + av (father) + -icha (your). A construct chain, Lesson 0.8."],["אֶל־הָאָרֶץ","el ha-arets","to the land","Ha- (the) + erets. Notice the steps: land, birthplace, father's house, each closer and harder to leave."],["אֲשֶׁר אַרְאֶךָּ","asher ar'eka","that I will show you","Asher = that, which. Ar'eka comes from ra'ah, \"see\" (Lesson 1.11): God will make him see it."]]);
+
+/* Lifelines */
+(function(){const D=[["Adam",0,930],["Seth",130,1042],["Enosh",235,1140],["Kenan",325,1235],["Mahalalel",395,1290],["Jared",460,1422],["Enoch",622,987,1],["Methuselah",687,1656],["Lamech",874,1651],["Noah",1056,2006],["Shem",1558,2158],["Arpachshad",1658,2096],["Shelah",1693,2126],["Eber",1723,2187],["Peleg",1757,1996],["Reu",1787,2026],["Serug",1819,2049],["Nahor",1849,1997],["Terah",1878,2083],["Abraham",1948,2123]];
+const svg=$("#lifelines"),X0=96,X1=620,maxY=2200,x=v=>X0+(v/maxY)*(X1-X0),rowH=22,top=34;let s="";
+for(let y=0;y<=2200;y+=500){s+=`<line x1="${x(y)}" y1="${top-8}" x2="${x(y)}" y2="${top+D.length*rowH}" stroke="var(--line)"/><text x="${x(y)}" y="${top-14}" font-size="11" text-anchor="middle" fill="var(--muted)">${y}</text>`}
+s+=`<line x1="${x(1656)}" y1="${top-8}" x2="${x(1656)}" y2="${top+D.length*rowH}" stroke="var(--wine)" stroke-dasharray="4 3"/><text x="${x(1656)+4}" y="${top-14}" font-size="11" fill="var(--wine)">Flood (1656)</text>`;
+D.forEach((d,i)=>{const y=top+i*rowH;s+=`<text x="${X0-8}" y="${y+12}" font-size="12" text-anchor="end" fill="var(--ink)">${d[0]}</text><rect x="${x(d[1])}" y="${y+3}" width="${Math.max(2,x(d[2])-x(d[1]))}" height="12" rx="3" fill="${d[0]==="Abraham"||d[0]==="Shem"?"var(--wine)":d[3]?"var(--olive)":"var(--tek)"}" opacity="${d[0]==="Abraham"||d[0]==="Shem"?1:.75}"/><text x="${x(d[2])+4}" y="${y+12}" font-size="10" fill="var(--muted)">${d[2]-d[1]}${d[3]?" · taken":""}</text>`});
+s+=`<text x="${X0}" y="${top+D.length*rowH+18}" font-size="11" fill="var(--muted)">Years after creation (Genesis 5 and 11, Hebrew text)</text>`;svg.innerHTML=s})();
+
+/* Ark scale */
+(function(){const svg=$("#arkSvg"),k=1.25,x0=20;const rows=[["Noah's ark",450,"var(--tek)"],["Football field (with end zones)",360,"var(--ok)"],["Boeing 747",231,"var(--olive)"],["Utnapishtim's boat (a cube)",200,"var(--wine)"],["Titanic",882,"var(--muted)"]];let s="";
+rows.forEach((r,i)=>{const y=18+i*44,w=Math.min(r[1]*0.66,600);s+=`<rect x="${x0}" y="${y+14}" width="${w}" height="16" rx="3" fill="${r[2]}" opacity="${i===0?1:.7}"/><text x="${x0}" y="${y+9}" font-size="12" fill="var(--ink)">${r[0]} · ${r[1]} ft${r[1]>900?"":""}</text>`});
+s+=`<text x="${x0}" y="242" font-size="11" fill="var(--muted)">Bars drawn to scale by length.</text>`;svg.innerHTML=s})();
+
+/* Toledot */
+(function(){const T=[["2:4","The heavens and the earth","The garden and the Fall"],["5:1","Adam","Ten generations to Noah"],["6:9","Noah","The flood"],["10:1","Shem, Ham, and Japheth","The nations and Babel"],["11:10","Shem","Ten generations to Abram"],["11:27","Terah","Abraham's story"],["25:12","Ishmael","Ishmael's twelve princes"],["25:19","Isaac","Jacob and Esau"],["36:1","Esau","Edom's chiefs and kings"],["37:2","Jacob","Joseph and his brothers"]];$("#toledot").innerHTML=T.map((t,i)=>`<div><span class="mono">${i+1} · Gen ${t[0]}</span><b>${t[1]}</b><span class="note">${t[2]}</span></div>`).join("")})();
+
+/* Jacob's children */
+(function(){const M=[["Leah","var(--tek)",[["Reuben","\"See, a son.\" \"Surely the LORD hath looked upon my affliction; now therefore my husband will love me\" (29:32).","Firstborn, but lost the birthright (49:3–4; 1 Chronicles 5:1)."],["Simeon","\"Heard.\" \"The LORD hath heard that I was hated\" (29:33).","Held hostage in Egypt (42:24)."],["Levi","\"Joined.\" \"Now this time will my husband be joined unto me\" (29:34).","The priestly tribe; Moses and Aaron."],["Judah","\"Praise.\" \"Now will I praise the LORD\" (29:35).","The royal tribe: David, and Jesus (Genesis 49:10)."],["Issachar","\"Hire, reward\" (30:18).","Known for understanding the times (1 Chronicles 12:32)."],["Zebulun","\"Dwelling, honor\" (30:20).","Settled toward the sea (49:13)."],["Dinah","\"Judgment.\" Jacob's only named daughter (30:21).","Her story, Genesis 34, is one of the darkest in Genesis."]]],
+["Bilhah, Rachel's servant","var(--olive)",[["Dan","\"Judged.\" \"God hath judged me\" (30:6).","Samson was a Danite (Judges 13:2)."],["Naphtali","\"My wrestling.\" \"With great wrestlings have I wrestled with my sister\" (30:8).","\"A hind let loose\" (49:21)."]]],
+["Zilpah, Leah's servant","var(--pink)",[["Gad","\"Good fortune\" or \"a troop\" (30:11).","Settled east of the Jordan."],["Asher","\"Happy.\" \"Happy am I\" (30:13).","Anna the prophetess was from Asher (Luke 2:36)."]]],
+["Rachel","var(--wine)",[["Joseph","\"May he add.\" \"The LORD shall add to me another son\" (30:24).","His sons Ephraim and Manasseh became tribes."],["Benjamin","\"Son of the right hand.\" Rachel, dying, named him Ben-oni, \"son of my sorrow\"; Jacob renamed him (35:18).","King Saul and the apostle Paul were Benjamites (Philippians 3:5)."]]]];
+const tree=$("#jacobTree"),info=$("#jacobInfo");tree.innerHTML=M.map((m,mi)=>`<div class="jm"><span class="tagline" style="color:${m[1]}">${m[0]}</span><div class="jk">${m[2].map((k,ki)=>`<button data-m="${mi}" data-k="${ki}" style="border-color:${m[1]}">${k[0]}</button>`).join("")}</div></div>`).join("");
+tree.querySelectorAll("button").forEach(b=>b.onclick=()=>{tree.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");const k=M[+b.dataset.m][2][+b.dataset.k];info.innerHTML=`<h3 style="color:var(--ink)">${k[0]}</h3><p style="color:var(--ink)">${k[1]}</p><p>${k[2]}</p>`})})();
+
+/* Joseph chart */
+(function(){const P=[["Favored son","37:3",7],["The pit","37:24",1],["Sold as a slave","37:28",2],["Over Potiphar's house","39:4",5],["Prison","39:20",1],["Prison trustee","39:22",3],["Forgotten two years","40:23",2],["Second to Pharaoh","41:40",9.5],["Brothers bow","42:6",9.5],["Family reunited","45:4",10]];
+const svg=$("#josephChart"),X0=40,X1=620,Y0=250,Y1=40,x=i=>X0+i*(X1-X0)/(P.length-1),y=v=>Y0-(v/10)*(Y0-Y1);let s="";
+[0,5,10].forEach(v=>s+=`<line x1="${X0}" y1="${y(v)}" x2="${X1}" y2="${y(v)}" stroke="var(--line)"/>`);
+s+=`<text x="${X0-6}" y="${y(10)+4}" font-size="10" text-anchor="end" fill="var(--muted)">high</text><text x="${X0-6}" y="${y(0)+4}" font-size="10" text-anchor="end" fill="var(--muted)">low</text>`;
+s+=`<path d="${P.map((p,i)=>(i?"L":"M")+x(i)+","+y(p[2])).join("")}" fill="none" stroke="var(--tek)" stroke-width="2.5"/>`;
+P.forEach((p,i)=>{const up=p[2]<5;s+=`<circle cx="${x(i)}" cy="${y(p[2])}" r="5" fill="var(--surface)" stroke="var(--tek)" stroke-width="2"/><text x="${x(i)}" y="${y(p[2])+(up?20:-12)}" font-size="11" text-anchor="middle" fill="var(--ink)">${p[0]}</text><text x="${x(i)}" y="${y(p[2])+(up?33:-25)}" font-size="10" text-anchor="middle" fill="var(--muted)">${p[1]}</text>`});
+svg.innerHTML=s})();
+
+/* Symbol dictionary */
+(function(){const cats=["All",...new Set(Object.values(SYMBOLS).map(s=>s.cat))];let cat="All";const t=$("#symCats"),list=$("#symList"),q=$("#symSearch");
+function draw(){const term=q.value.trim().toLowerCase();const items=Object.values(SYMBOLS).filter(s=>(cat==="All"||s.cat===cat)&&(!term||(s.n+s.m+s.r).toLowerCase().includes(term))).sort((a,b)=>a.n.localeCompare(b.n));
+list.innerHTML=items.length?items.map(s=>`<div class="sym"><div class="nm">${s.n}<span class="he">${s.he}</span></div><div><p>${s.m}</p><p class="refs">${s.r} · ${symLink(s)}</p></div></div>`).join(""):`<p class="note">No symbols match \"${q.value}\". Try a broader word.</p>`;[...t.children].forEach(b=>b.classList.toggle("on",b.textContent===cat))}
+cats.forEach(c=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>{cat=c;draw()};t.appendChild(b)});q.addEventListener("input",draw);draw()})();
+
+/* Quizzes */
+const QS={};function buildQuiz(el){const key=el.dataset.quiz;QS[key]={r:0,a:0};el.innerHTML="";QZ[key].forEach((q,qi)=>{const d=document.createElement("div");d.className="q";d.innerHTML=`<p class="qt">${qi+1}. ${q[0]}</p><div class="opts">${q[1].map((o,oi)=>`<button data-o="${oi}">${o}</button>`).join("")}</div><p class="why" hidden></p>`;d.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{if(d.dataset.done)return;d.dataset.done=1;const ok=+b.dataset.o===q[2];b.classList.add(ok?"right":"wrong");if(!ok)d.querySelector(`[data-o="${q[2]}"]`).classList.add("right");const w=d.querySelector(".why");w.hidden=false;w.textContent=(ok?"Correct. ":"Not quite. ")+q[3];QS[key].a++;if(ok)QS[key].r++;if(key==="unit")unitScore()}));el.appendChild(d)})}
+function unitScore(){const s=QS.unit,box=$("#unitScore");if(s.a<QZ.unit.length)return;box.hidden=false;const pass=s.r>=10;box.innerHTML=`<h3>${s.r} of ${QZ.unit.length}</h3><p>${pass?"You're ready for Unit 2: Moses, Exodus, and the Law.":"Review the lessons you missed, then try again."}</p>`;if(pass){done["unit-quiz"]=true;store.set("u1done",done);renderProgress()}}
+document.querySelectorAll("[data-quiz]").forEach(buildQuiz);
+$("#unitReset").onclick=()=>{$("#unitScore").hidden=true;buildQuiz(document.querySelector('[data-quiz="unit"]'))};
+renderProgress();show();
+
+</script>
+
+<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^='http']");if(a){a.target="_blank";a.rel="noopener"}},true);try{parent.postMessage({sl:"page",p:location.pathname.split("/").pop().replace(/\.html$/,"")},"*")}catch(e){}</script></body></html>

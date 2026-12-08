@@ -1,0 +1,248 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Common Ground</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: companion to Genesis to Today. Hash views per group. Each group: what they get right, common arguments (quick), strongest arguments (expandable: their case, a reply, their counter, where it stands, your answer), common ground, a conversation starter. */
+:root{
+  --bg:#F2F4F8; --surface:#FFFFFF; --ink:#16213A; --muted:#566079; --line:#D6DCE7;
+  --tek:#2645A6; --tek-soft:#E2E8F8; --olive:#5E5C12; --olive-soft:#EFEED6; --wine:#8E2A37; --wine-soft:#F6E5E7; --ok:#1F6B43; --ok-soft:#E1F1E7;
+  --display:"Frank Ruhl Libre", "Times New Roman", serif;
+  --body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0E1322;--surface:#161D31;--ink:#E5E9F2;--muted:#9AA3BA;--line:#2A3350;--tek:#91A9F2;--tek-soft:#1D2950;--olive:#D2CF83;--olive-soft:#2A2A16;--wine:#EE9AA5;--wine-soft:#3A1C22;--ok:#86D3A6;--ok-soft:#163323;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1322;--surface:#161D31;--ink:#E5E9F2;--muted:#9AA3BA;--line:#2A3350;--tek:#91A9F2;--tek-soft:#1D2950;--olive:#D2CF83;--olive-soft:#2A2A16;--wine:#EE9AA5;--wine-soft:#3A1C22;--ok:#86D3A6;--ok-soft:#163323;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:760px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,7vw,40px)} h2{font-size:clamp(22px,5vw,28px)} h3{font-size:19px}
+p{margin:0}
+a{color:var(--tek);text-underline-offset:3px}
+.eyebrow,.label{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px;margin-bottom:20px}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:18px;text-decoration:none;color:var(--ink)}
+nav.tabsnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:8px}
+nav.tabsnav a{flex:none;font-family:var(--mono);font-size:12px;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--surface)}
+nav.tabsnav a.on{background:var(--tek);color:var(--surface);border-color:var(--tek)}
+section{display:flex;flex-direction:column;gap:18px}
+.lede{font-size:18px;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.right{background:var(--ok-soft);border:none}
+.right .label{color:var(--ok)}
+ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.step b{font-family:var(--display);font-weight:500;font-size:18px}
+.step .refs{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.qa{display:flex;flex-direction:column}
+.qa div{padding:10px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.qa div:last-child{border-bottom:none}
+.qa b{font-weight:500}
+.qa p{font-size:15px;color:var(--muted)}
+details.arg{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+details.arg>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+details.arg>summary::-webkit-details-marker{display:none}
+details.arg>summary h3{font-size:18px}
+details.arg>summary .m{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}
+details.arg[open]>summary{border-bottom:1px solid var(--line)}
+.argbody{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.blk{border-radius:8px;padding:12px 14px;font-size:15px;display:flex;flex-direction:column;gap:6px}
+.blk b{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.b-case{background:var(--olive-soft)} .b-case b{color:var(--olive)}
+.b-reply{background:var(--tek-soft)} .b-reply b{color:var(--tek)}
+.b-counter{background:var(--wine-soft)} .b-counter b{color:var(--wine)}
+.b-stand{border:1px dashed var(--line)} .b-stand b{color:var(--muted)}
+textarea{width:100%;min-height:96px;font:inherit;font-size:15px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;resize:vertical}
+.saved{font-family:var(--mono);font-size:11px;color:var(--ok)}
+.ground{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.ground div{background:var(--ok-soft);border-radius:8px;padding:10px 12px;font-size:15px}
+.ground div b{display:block;font-family:var(--display);font-weight:500;font-size:16px;color:var(--ok)}
+.starter{background:var(--tek-soft);border:none}
+.starter .label{color:var(--tek)}
+.later{display:flex;flex-direction:column}
+.later div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.later div:last-child{border-bottom:none}
+.later .mono{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted)}
+.quote{font-family:var(--display);font-size:20px;line-height:1.45}
+.refs{font-family:var(--mono);font-size:12px;color:var(--muted)}
+button:focus-visible,a:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--tek);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="toprow"><a class="brand" href="#start">Common Ground</a><a class="eyebrow" id="homeLink" style="text-decoration:none">Genesis to Today · course home</a></div>
+  <nav class="tabsnav" id="nav"></nav>
+</header>
+<main id="views"></main>
+</div>
+
+<script>
+const HUB="course-home.html";document.getElementById("homeLink").href=HUB;
+const CR="https://www.churchofjesuschrist.org/study/scriptures/";
+
+const WAY=[
+ ["Start where they are","At Jacob's well, Jesus talks with a Samaritan woman about water before he talks about living water. He meets her in her world.","John 4:7–15"],
+ ["Honor what is true in them","In Athens, Paul quotes their own poets and builds on their altar \"to the unknown god.\"","Acts 17:22–28"],
+ ["Make the outsider the hero","Asked \"Who is my neighbour?\", Jesus makes a Samaritan, an outsider his audience distrusted, the model of love.","Luke 10:29–37"],
+ ["Answer, but with meekness","\"Be ready always to give an answer… with meekness and fear.\" Ready, not eager to win.","1 Peter 3:15"],
+ ["Refuse contention","\"He that hath the spirit of contention is not of me, but is of the devil.\"","3 Nephi 11:29"],
+ ["Let others worship as they choose","\"We claim the privilege of worshiping Almighty God… and allow all men the same privilege.\"","Article of Faith 11"],
+ ["Steel-man before you speak","Restate their view so well they'd thank you for it, name where you agree, name what you learned, and only then disagree.","Rapoport's rules, as Daniel Dennett put them · Matthew 7:12"]
+];
+
+const G=[
+{id:"atheism",name:"Atheism",title:"Atheism and naturalism",intro:"The view that there is no God and that nature, governed by natural laws, is all there is. Many atheists come to this view through careful thought about science, suffering, or unanswered prayer.",
+right:["A commitment to evidence and honest reasoning.","Love for science and the wonder of the natural world.","Moral seriousness about suffering. Many atheists reject God out of compassion, not rebellion.","Refusal to accept easy answers. Job's friends gave easy answers, and God rebuked them (Job 42:7)."],
+common:[
+ ["\"Science has disproved God.\"","Science studies how nature works; whether a God exists is not a laboratory question. About half of American scientists believe in God or a higher power (Pew Research, 2009), and the Church encourages scientific learning (D&C 88:78–79)."],
+ ["\"Religion causes most wars.\"","The Encyclopedia of Wars classes about 7% of recorded wars as mainly religious, and the 20th century's deadliest regimes were officially atheist. But be honest: religion has fueled real violence, including the Crusades and, in Latter-day Saint history, Mountain Meadows."],
+ ["\"Who created God?\"","Traditional Christianity says God is uncaused. Restoration theology says God works within eternal law and organized eternal matter (Abraham 3:24; D&C 93:33). The real question then becomes why there are laws at all, and that question is the atheist's to answer too."],
+ ["\"You don't believe in Zeus. I just go one god further.\"","Rejecting particular gods doesn't decide whether any God exists. The question of a Creator behind the universe is a different question from whether Zeus lives on Olympus."],
+ ["\"Faith means believing without evidence.\"","In scripture, faith (Hebrew emunah, Greek pistis) is trust grounded in experience. Alma 32 describes faith as an experiment, and Hebrews 11:1 calls faith \"the evidence of things not seen.\""],
+ ["\"Evolution disproves God.\"","The Church takes no position against evolution, and many believers see natural selection as a process God built into creation. Evolution describes how living things change, not whether anyone designed the system."],
+ ["\"The Bible has contradictions, so God isn't real.\"","Differences between accounts show human authors (Article of Faith 8). They bear on how scripture was written, not on whether God exists."]
+],
+strong:[
+ {t:"Evil and suffering",heat:"Strongest",case:"If God is all-good and all-powerful, why so much pointless suffering? William Rowe's example is a fawn burned in a forest fire, suffering for days with no one to learn from it. Evolution deepens the problem: hundreds of millions of years of predation, disease, and extinction before any human existed.",
+  reply:"Agency requires real consequences, and souls grow through opposition (2 Nephi 2:11; D&C 122:7). This earth is fallen and telestial, and will be renewed (Article of Faith 10). The Restoration adds what few traditions can: animals have spirits and will be redeemed (D&C 29:24–25; 77:2–3), so their suffering isn't the end of their story. Mortality is \"but a small moment\" in eternity (D&C 121:7–8). On pre-Adamites and death before the Fall, a 1931 First Presidency memo to Church leaders said neither side of that debate was doctrine and told members to leave geology and biology \"to scientific research.\"",
+  counter:"The fossil record shows animal death long before humans, while 2 Nephi 2:22 suggests no death before the Fall. And if God works within natural law, why choose a world where predation drives life forward?",
+  stands:"The strongest atheist argument. No answer removes the pain, but the Restoration's eternal framework (premortal choice, redemption of all creatures, a renewed earth) answers more of it than most traditions can.",
+  mine:"We don't know what happened before or outside the garden. Eden may have been a protected place, like temples today, while the rest of the earth was changing. The fossil record may also reflect how the world changed after Adam and Eve were cast out. We don't know how long the creation periods were. Saying \"I don't know yet\" isn't a cop-out: God may give us the scientific explanation later. \"Remained in the same state\" doesn't have to mean frozen forever."},
+ {t:"Divine hiddenness",heat:"Very strong",case:"J.L. Schellenberg argues that a perfectly loving God would make himself known to anyone sincerely open to him. Yet many people seek honestly for years and receive nothing.",
+  reply:"Mortality is a test that requires faith rather than certainty (Alma 32:17–18). And no one is left out in the end: the gospel is preached to the dead, and all \"who would have received it\" will be heirs (D&C 137:7–8; 138:32–34). A lifetime of silence isn't God's final word.",
+  counter:"Why not give everyone at least a small, clear witness now? A loving parent doesn't hide from children who are looking for him.",
+  stands:"The Restoration's teaching of salvation for the dead is one of the strongest replies available to any tradition.",
+  mine:"Everyone will have a chance to choose fully, with a fulness of knowledge of God. A life is short in the context of eternity."},
+ {t:"Nature keeps explaining itself",heat:"Strong",case:"People once credited God with lightning, disease, and planetary orbits; natural explanations have filled gap after gap. Laplace reportedly told Napoleon he \"had no need of that hypothesis.\" The simplest explanation needs no God.",
+  reply:"Science explains how laws work, not why there are laws or why anything exists. Restoration theology sees God as working within eternal law, not filling gaps in it (D&C 88:42–43). Einstein wrote that \"the eternal mystery of the world is its comprehensibility\" (Physics and Reality, 1936).",
+  counter:"If God works entirely through natural law, what does believing in him explain that the laws don't?",
+  stands:"Depends on whether \"why is there order at all?\" needs an answer. Both sides agree science can't settle that by itself.",
+  mine:"God doesn't create the laws; he works with them in perfect harmony, and that is part of what makes him God. He fashioned the universe using them, the way an engineer uses gravity to make a roller coaster work. The law of gravity can't build a roller coaster. Laws aren't creators."},
+ {t:"Answers to fine-tuning",heat:"Strong",case:"(1) A multiverse: with countless universes, some will permit life by chance. (2) A selection effect: we could only observe a universe that permits us. (3) We don't know whether the constants could have been different, so the odds can't be calculated. (4) Most of the universe is lethal to life.",
+  reply:"Other universes are unobservable, and physicists such as George Ellis warn the idea may be mathematics without reality. A multiverse would need its own finely tuned mechanism, and God could create many worlds anyway (Moses 1:33). The selection effect explains why we observe fine-tuning, not why it exists. Physicists do calculate other constants: Fred Adams (2008) found stars can form across a range of some values, while Luke Barnes argues the tuning is still severe. On a hostile universe, Restoration scripture speaks of worlds without number inhabited by God's children (D&C 76:24).",
+  counter:"If God didn't create the laws (the Restoration view), then the constants weren't chosen by him, so fine-tuning isn't evidence that he designed them.",
+  stands:"An active scientific debate, and the theist's strongest ground.",
+  mine:"The fish being in the water doesn't mean the water created the fish. Physicists finding a range of workable constants doesn't undermine a Creator. God fashioned this universe by using the laws, the way a skilled worker builds within the laws of his trade."},
+ {t:"The mind depends on the brain",heat:"Moderate",case:"Brain injuries, drugs, and disease change personality, memory, and moral judgment. Phineas Gage survived an iron rod through his frontal lobe in 1848, and his personality changed. If the mind is what the brain does, there is nothing left for a spirit to be.",
+  reply:"Dependence isn't identity: a broken instrument limits what a musician can play without changing the musician. In mortality the brain is the spirit's instrument; spirit is a refined kind of matter (D&C 131:7–8), and the resurrection restores the instrument \"to its perfect frame\" (Alma 11:43).",
+  counter:"We have no observation of a mind working without a brain. Near-death experience reports are disputed.",
+  stands:"Open. Neither neuroscience nor philosophy has solved how consciousness arises.",
+  mine:"The brain is the instrument the spirit plays in mortality; a damaged instrument changes what comes out, not who is playing."},
+ {t:"So many religions",heat:"Moderate",case:"Thousands of religions contradict each other, and belief mostly follows birthplace. Researchers who study the psychology of religion argue humans evolved to see agents everywhere, and belief in gods is a side effect.",
+  reply:"Explaining why people believe something doesn't make it false. Alma 29:8 says God gives every nation teachers of their own. The Restoration teaches that God revealed the gospel to Adam, and that truth spread and fragmented through history, which fits the many shared themes: creation, flood, sacrifice, a divine council, a coming savior.",
+  counter:"Shared human psychology and stories spreading between neighboring cultures explain the similarities just as well. The Mesopotamian flood stories clearly influenced each other.",
+  stands:"Similarities fit both explanations; the differences between traditions are where they part ways.",
+  mine:"It was all one religion when God taught Adam and Eve. Creation and flood stories, an apocalypse, a savior, a council of gods, and the law of sacrifice show up across many traditions."}
+],
+ground:[["Love of truth","\"Truth is knowledge of things as they are\" (D&C 93:24)."],["Wonder at the universe","Awe at the cosmos, from Psalm 8 to Carl Sagan."],["Compassion for suffering","Care for the poor, the sick, and animals."],["Science and learning","\"Seek learning, even by study and also by faith\" (D&C 88:118)."],["Shared ethics","Honesty, fairness, the Golden Rule."]],
+starter:"Ask what convinced them, then listen all the way through before you answer. Share what fills you with wonder rather than what proves them wrong. A good opening: \"What would it take for you to believe there's something more?\" Then take their answer seriously."},
+
+{id:"christians",name:"Other Christians",title:"Other Christian traditions",intro:"Catholics, Orthodox, and Protestants, including evangelicals, share faith in Jesus Christ but often see Latter-day Saint teaching as outside historic Christianity. Their arguments come mostly from the Bible and the early creeds.",
+right:["Deep devotion to Jesus Christ and his atonement.","Preserving and translating the Bible for 2,000 years, often at the cost of their lives (Tyndale, Unit 0).","Martyrs, hymns, scholarship, and vast charitable work.","Many evangelical and Latter-day Saint scholars have held formal, friendly dialogue since 2000, led by Richard Mouw and Robert Millet."],
+common:[
+ ["\"Mormons aren't Christians.\"","Latter-day Saints worship Jesus Christ as the divine Son of God and only Savior (Articles of Faith 1, 3; \"The Living Christ,\" 2000). The real disagreement is over the creeds' definitions of God, not over whether Christ is central."],
+ ["\"Revelation 22:18 forbids adding to the Bible.\"","It refers to \"this book,\" the book of Revelation, written before the Bible was gathered into one volume. Deuteronomy 4:2 says the same thing, and many books of scripture came after it."],
+ ["\"Mormons believe in a different Jesus.\"","The same Jesus of the New Testament, born of Mary, crucified, and risen. Differences concern his premortal life and his relationship to the Father, which is a real but narrower disagreement."],
+ ["\"Mormons think they earn salvation.\"","\"It is by grace that we are saved, after all we can do\" (2 Nephi 25:23) has often been read that way. But the Book of Mormon repeatedly says salvation comes only through Christ's merits (2 Nephi 2:8; Moroni 10:32–33)."],
+ ["\"The Bible alone is enough.\"","The Bible never lists its own books (Lesson 0.1), and Catholics and Orthodox reject \"Bible alone\" too. The question is who has authority to interpret scripture, which every tradition must answer."]
+],
+strong:[
+ {t:"The church never fell",heat:"Strongest",case:"Catholics and Orthodox point to an unbroken line of bishops from the apostles, and to Jesus' promise that \"the gates of hell shall not prevail\" against his church (Matthew 16:18). The writings of early leaders like Ignatius (c. 110) and Irenaeus (c. 180) show continuity with the apostles, not a falling away.",
+  reply:"The New Testament itself foresees a falling away (2 Thessalonians 2:3; Acts 20:29–30; Amos 8:11–12). The Restoration teaches the loss of priesthood authority and of key truths, not the loss of all truth or goodness. Matthew 16:18 is read as revelation being the rock on which the church stands.",
+  counter:"History shows no moment when authority vanished; the early church fathers look recognizably Christian. A total apostasy is hard to show from the records.",
+  stands:"A genuine disagreement about history and authority. Full treatment in Unit 8.",mine:""},
+ {t:"One God, or many?",heat:"Very strong",case:"\"Before me there was no God formed, neither shall there be after me\" (Isaiah 43:10). The Nicene Creed (325, expanded in 381) teaches one God, with the Son \"of one substance\" with the Father. Teaching that the Father and Son are separate beings, and that humans can become gods, looks like polytheism.",
+  reply:"Latter-day Saints worship one Godhead, united in purpose (John 17:21). Isaiah is contrasting the living God with idols. Stephen saw the Son standing at the right hand of God (Acts 7:55–56), and the Hebrew Bible describes a divine council (Psalm 82). The Nicene Creed came almost three centuries after Christ and drew on Greek philosophy (Lesson 0.3).",
+  counter:"The creeds express what Christians had believed all along, and the council of Psalm 82 is not a basis for human deification.",
+  stands:"A genuine difference about God's nature. Full treatment in Unit 8.",mine:""},
+ {t:"Becoming like God",heat:"Strong",case:"Lorenzo Snow's couplet \"As man now is, God once was: as God now is, man may be\" strikes many Christians as blasphemy that erases the line between Creator and creature.",
+  reply:"Eastern Orthodoxy teaches theosis: Athanasius wrote that God \"became man so that we might become god\" (On the Incarnation 54). Peter speaks of becoming \"partakers of the divine nature\" (2 Peter 1:4), Paul of being \"joint-heirs with Christ\" (Romans 8:17), and Jesus quoted \"Ye are gods\" (John 10:34).",
+  counter:"Orthodox theosis means sharing in God's life without becoming a separate god; it never teaches that God was once a man.",
+  stands:"Closer common ground than most people realize, with real differences in the details.",mine:""},
+ {t:"Grace or works?",heat:"Moderate",case:"\"By grace are ye saved through faith… not of works, lest any man should boast\" (Ephesians 2:8–9). Requiring ordinances, temple worthiness, and covenants for exaltation adds human works to Christ's finished work.",
+  reply:"The next verse says we are \"created in Christ Jesus unto good works\" (Ephesians 2:10), and James says faith without works is dead (James 2:17). Latter-day Saints see ordinances as covenants that bind us to Christ, not payments that earn salvation. Recent Church teaching stresses grace heavily.",
+  counter:"Making ordinances required for the highest salvation still makes salvation depend on what we do.",
+  stands:"Less distance than either side usually assumes. The real difference is about covenants and ordinances.",mine:""}
+],
+ground:[["Jesus Christ","Divine Son of God, Savior, crucified and risen."],["The Bible","Revered as the word of God."],["Prayer and worship","Faith lived daily."],["Morality and family","Shared values on honesty, chastity, and service."],["Service","Latter-day Saint and Catholic charities often work together in disaster relief."]],
+starter:"Begin with Christ. Ask what Jesus means to them, and share what he means to you, before discussing differences. In 2004, evangelical leader Richard Mouw stood in the Salt Lake Tabernacle and said evangelicals had \"often seriously misrepresented the faith and beliefs of the Latter-day Saints.\" Respect like that can go both ways."},
+
+{id:"critics",name:"Church critics",title:"Critics of the Latter-day Saint faith",intro:"Historians, former members, and others who argue that the Restoration's claims are false. Some are hostile; many are sincere people, including former members who feel hurt or misled.",
+right:["Some raised historical issues the Church has since addressed openly, in the Gospel Topics essays (2013–2015) and the Joseph Smith Papers.","Insistence on honesty and on telling history accurately.","Many former members still value the community and the good the faith did in their lives.","Their questions push members to know their history well."],
+common:[
+ ["\"Joseph Smith was a treasure-seeker, so it's all fake.\"","Joseph did take part in treasure seeking as a young man, and the Church's essays say so. Attacking his character doesn't settle whether his revelations are true. Scripture is full of flawed prophets (Unit 1)."],
+ ["\"Mormons worship Joseph Smith.\"","Latter-day Saints worship God the Father in the name of Jesus Christ and honor Joseph Smith as a prophet."],
+ ["\"Temple rituals are secret and cultish.\"","Sacred, not secret: temples hold public open houses, and their pattern echoes ancient temple worship (Lesson 1.3)."],
+ ["\"Magic underwear.\"","Temple garments are sacred clothing, like a Jewish prayer shawl, priestly vestments, or a nun's habit. Mockery of sacred clothing in any faith isn't an argument."],
+ ["\"The Book of Mormon has been changed thousands of times.\"","Most changes are spelling, punctuation, and typesetting fixes; Royal Skousen's critical text documents them all. A few were clarifications of doctrine, such as 1 Nephi 11:18 (\"mother of God\" became \"mother of the Son of God\" in 1837), which members should know about."]
+],
+strong:[
+ {t:"Book of Mormon history",heat:"Strongest",case:"No archaeological find confirms a Nephite city or name in the Americas. Horses, steel, wheat, and chariots appear in the text but not in pre-Columbian archaeology. DNA traces most Native American ancestry to Asia. The book also quotes King James wording, including passages scholars date after Lehi left.",
+  reply:"Evidence cited by believers includes Nahom in Arabia, chiasmus, Hebrew-like phrasing, the eleven witnesses, and the speed and complexity of the translation. On DNA, the Church's essay notes Lehi's group was small and that genetic traces can be lost over centuries. Anachronisms may reflect translation choices for unfamiliar animals or metals.",
+  counter:"Believers' evidences are few and debated, while the gaps are large; the King James wording is easier to explain if the book was produced in the 1820s.",
+  stands:"The central question. Treated across Units 4–7 and on the Atlas's Americas map.",mine:""},
+ {t:"The Book of Abraham",heat:"Very strong",case:"The papyri rediscovered in 1966 are Egyptian funerary texts (a Book of Breathings and Book of the Dead fragments), and Egyptologists read the facsimiles very differently from Joseph Smith's explanations.",
+  reply:"The Church's 2014 essay notes that much of the papyrus collection is lost, and that \"translation\" for Joseph may have meant revelation prompted by the papyri rather than reading them word by word. Some details in the book echo ancient Abraham traditions Joseph is unlikely to have known.",
+  counter:"Joseph's surviving Egyptian grammar papers show him linking the characters to the text, which suggests he believed he was translating them directly.",
+  stands:"One of the hardest historical questions. Full treatment in Unit 10.",mine:""},
+ {t:"Plural marriage",heat:"Very strong",case:"Joseph Smith married about 30 to 40 women, some already married to other men and one, Helen Mar Kimball, at 14. Much of it was hidden from the public, and from Emma for a time.",
+  reply:"The Church's essays acknowledge these facts. Believers point to biblical precedent (Abraham, Jacob), the revelation in D&C 132, sealings that may have been for eternity only, and the anguish that early participants, including Joseph, describe.",
+  counter:"Secrecy, denials, and the ages and marital status of some wives are hard to reconcile with prophetic conduct.",
+  stands:"Painful and important. Full treatment in Unit 10.",mine:""},
+ {t:"Differing First Vision accounts",heat:"Moderate",case:"Joseph's 1832 account mentions only \"the Lord\"; the 1838 account, now canonized, describes the Father and the Son. Critics say the story grew.",
+  reply:"Each account emphasizes different things for different audiences, much as Paul's three accounts of his conversion differ (Acts 9, 22, 26). The Church publishes all of them.",
+  counter:"The differences are significant, and early members rarely mentioned the vision.",
+  stands:"Full treatment in Unit 10. Joseph's 1832 account is an optional reading in the plan.",mine:""},
+ {t:"The priesthood and temple restriction",heat:"Strong",case:"From 1852 to 1978, Black members could not hold the priesthood or receive temple ordinances, and leaders taught racial theories to explain it.",
+  reply:"The 1978 revelation ended the restriction (Official Declaration 2), and the Church's 2013 essay disavows the theories and condemns racism. In Joseph Smith's lifetime, Black men such as Elijah Able were ordained to the priesthood.",
+  counter:"If leaders taught wrong theories for over a century, how reliable is their teaching on other matters?",
+  stands:"Full treatment in Unit 11.",mine:""}
+],
+ground:[["Honesty","Truth matters; history should be told accurately."],["Family","Shared love for family, even across faith differences."],["Seeking","Many critics were once devoted seekers."],["Doing good","Service, community, and care for others."]],
+starter:"Listen first, especially to former members, many of whom are hurting. In 2013, Elder Dieter F. Uchtdorf acknowledged that leaders and members have made mistakes, and he invited those struggling to \"first doubt your doubts before you doubt your faith.\" You can hold your convictions and still honor someone else's sincerity."}
+];
+
+const LATER=[["Unit 6","Jewish views of Jesus: why most Jews do not accept him as Messiah, and the strongest Jewish arguments."],["Unit 8","The great creedal debates in depth: the Trinity, apostasy, and authority."],["Unit 9","Islam: the Quran's view of Jesus as prophet and Messiah but not divine, and Muslim objections to the Trinity."],["Unit 10","The Restoration's hardest historical questions in depth, from faithful and critical sources."],["Unit 11","Modern questions: race, gender, and LGBTQ issues, and the Church today."]];
+
+/* ============ RENDER ============ */
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const V=[["start","How Jesus engaged"],...G.map(g=>[g.id,g.name]),["later","Coming later"]];
+$("#nav").innerHTML=V.map(v=>`<a href="#${v[0]}" data-v="${v[0]}">${v[1]}</a>`).join("");
+
+const start=`<section id="start"><div><p class="eyebrow">Genesis to Today · companion</p><h1>Common Ground</h1></div>
+<p class="lede">The strongest arguments against faith, and against the Latter-day Saint faith, with honest replies. The goal isn't to win. It's to understand people well enough to love them, find what we share, and build from there, the way Jesus did.</p>
+<div class="card"><p class="quote">\"You bring with you all the good that you have and let us see if we can add to it.\"</p><p class="refs">President Gordon B. Hinckley, Montreal, 1998</p></div>
+<h2>How Jesus engaged people who disagreed</h2>
+<div class="steps">${WAY.map(w=>`<div class="step"><b>${w[0]}</b><p style="font-size:15px">${w[1]}</p><span class="refs">${w[2]}</span></div>`).join("")}</div>
+<div class="card"><p class="label">How each section works</p><div class="legend"><span><i style="background:var(--olive-soft)"></i>Their strongest case, in their own terms</span><span><i style="background:var(--tek-soft)"></i>A believing reply</span><span><i style="background:var(--wine-soft)"></i>Their counter to that reply</span><span><i style="border:1px dashed var(--line)"></i>Where it stands</span></div><p class="note">Common arguments are listed briefly, since most have been answered many times. The strongest get full treatment and a box for your own answer, which saves in this browser. Your answers from our conversations are already filled in for the atheism section.</p></div>
+<div class="card"><p class="label">Sections</p>${G.map(g=>`<p><a href="#${g.id}"><b style="font-weight:500">${g.title}</b></a> · <span class="note">${g.strong.length} strongest arguments, ${g.common.length} common ones</span></p>`).join("")}<p><a href="#later"><b style="font-weight:500">Coming later</b></a> · <span class="note">Jewish, creedal, and Muslim perspectives, added as the units reach them</span></p></div></section>`;
+
+function groupHTML(g){return `<section id="${g.id}" hidden><div><p class="eyebrow">Common Ground</p><h1>${g.title}</h1></div><p class="lede">${g.intro}</p>
+<div class="card right"><p class="label">What they get right</p><ul class="plain">${g.right.map(r=>`<li>${r}</li>`).join("")}</ul></div>
+<h2>Common arguments</h2><div class="card"><div class="qa">${g.common.map(c=>`<div><b>${c[0]}</b><p>${c[1]}</p></div>`).join("")}</div></div>
+<h2>Strongest arguments</h2><div style="display:flex;flex-direction:column;gap:10px">${g.strong.map((s,i)=>`<details class="arg"${i===0?" open":""}><summary><h3>${s.t}</h3><span class="m">${s.heat}</span></summary><div class="argbody">
+<div class="blk b-case"><b>Their case</b>${s.case}</div><div class="blk b-reply"><b>A believing reply</b>${s.reply}</div><div class="blk b-counter"><b>Their counter</b>${s.counter}</div><div class="blk b-stand"><b>Where it stands</b>${s.stands}</div>
+<div><p class="label" style="margin-bottom:6px">Your answer</p><textarea id="ans-${g.id}-${i}" data-def="${(s.mine||"").replace(/"/g,"&quot;")}" placeholder="How would you answer this, in your own words?"></textarea><span class="saved" id="sv-${g.id}-${i}"></span></div></div></details>`).join("")}</div>
+<h2>Common ground</h2><div class="ground">${g.ground.map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join("")}</div>
+<div class="card starter"><p class="label">Starting a conversation</p><p>${g.starter}</p></div></section>`}
+
+const later=`<section id="later" hidden><div><p class="eyebrow">Common Ground</p><h1>Coming later</h1></div><p class="lede">New sections are added as the course reaches each tradition, so you study their arguments with the history behind them.</p><div class="card"><div class="later">${LATER.map(l=>`<div><span class="mono">${l[0]}</span><span>${l[1]}</span></div>`).join("")}</div></div></section>`;
+
+$("#views").innerHTML=start+G.map(groupHTML).join("")+later;
+document.querySelectorAll("textarea[id^=ans-]").forEach(t=>{const saved=store.get(t.id,null);t.value=saved!==null?saved:(t.dataset.def||"");let tm;t.addEventListener("input",()=>{store.set(t.id,t.value);const s=document.getElementById(t.id.replace("ans-","sv-"));s.textContent="Saved";clearTimeout(tm);tm=setTimeout(()=>s.textContent="",1500)})});
+function show(){let h=(location.hash||"#start").slice(1);if(!V.some(v=>v[0]===h))h="start";V.forEach(v=>$("#"+v[0]).hidden=v[0]!==h);document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===h));window.scrollTo(0,0)}
+window.addEventListener("hashchange",show);show();
+</script>
+
+<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^='http']");if(a){a.target="_blank";a.rel="noopener"}},true);try{parent.postMessage({sl:"page",p:location.pathname.split("/").pop().replace(/\.html$/,"")},"*")}catch(e){}</script></body></html>

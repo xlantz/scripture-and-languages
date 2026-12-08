@@ -1,0 +1,390 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Genesis to Today Reading Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: three hash views (Today, Full plan, Parallel). Readings are color-coded by stream: Old Testament tekhelet, New Testament wine, Book of Mormon green, Apocrypha olive, Restoration pink, extras gray. */
+:root{
+  --bg:#F2F4F8; --surface:#FFFFFF; --ink:#16213A; --muted:#566079; --line:#D6DCE7;
+  --tek:#2645A6; --tek-soft:#E2E8F8; --olive:#6B6914; --olive-soft:#EFEED6; --wine:#8E2A37; --wine-soft:#F6E5E7; --ok:#1F6B43; --ok-soft:#E1F1E7; --pink:#8A2D63; --pink-soft:#F7E6F0; --gray:#8A93A8; --gray-soft:#ECEEF3;
+  --display:"Frank Ruhl Libre", "Times New Roman", serif;
+  --body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0E1322;--surface:#161D31;--ink:#E5E9F2;--muted:#9AA3BA;--line:#2A3350;--tek:#91A9F2;--tek-soft:#1D2950;--olive:#D2CF83;--olive-soft:#2A2A16;--wine:#EE9AA5;--wine-soft:#3A1C22;--ok:#86D3A6;--ok-soft:#163323;--pink:#F0A6CF;--pink-soft:#3A1A2D;--gray:#7D869C;--gray-soft:#222A40;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1322;--surface:#161D31;--ink:#E5E9F2;--muted:#9AA3BA;--line:#2A3350;--tek:#91A9F2;--tek-soft:#1D2950;--olive:#D2CF83;--olive-soft:#2A2A16;--wine:#EE9AA5;--wine-soft:#3A1C22;--ok:#86D3A6;--ok-soft:#163323;--pink:#F0A6CF;--pink-soft:#3A1A2D;--gray:#7D869C;--gray-soft:#222A40;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:760px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,7vw,40px)} h2{font-size:clamp(22px,5vw,28px)} h3{font-size:19px}
+p{margin:0}
+a{color:var(--tek);text-underline-offset:3px}
+.eyebrow,.label{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px;margin-bottom:20px}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:18px;text-decoration:none;color:var(--ink)}
+nav.tabsnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:8px}
+nav.tabsnav a{flex:none;font-family:var(--mono);font-size:12px;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--surface)}
+nav.tabsnav a.on{background:var(--tek);color:var(--surface);border-color:var(--tek)}
+section{display:flex;flex-direction:column;gap:18px}
+.lede{font-size:18px;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.stat b{display:block;font-family:var(--display);font-size:24px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.15}
+.stat.warn b{color:var(--wine)} .stat.good b{color:var(--ok)}
+@media (max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.readings{display:flex;flex-direction:column;gap:8px}
+.rd{display:flex;align-items:center;gap:10px;font-size:17px}
+.rd .dot{flex:none;width:10px;height:10px;border-radius:50%}
+.rd a{text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
+.rd a:hover{border-color:var(--tek)}
+.rd .tag{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.s-ot{background:var(--tek)} .s-nt{background:var(--wine)} .s-bom{background:var(--ok)} .s-apoc{background:var(--olive)} .s-rest{background:var(--pink)} .s-extra{background:var(--gray)}
+.intro{border-left:3px solid var(--tek);padding:2px 0 2px 12px;display:flex;flex-direction:column;gap:2px;border-radius:0}
+.intro.pair{border-left-color:var(--ok)}
+.intro b{font-family:var(--display);font-weight:500;font-size:17px}
+.intro p{font-size:15px;color:var(--muted)}
+.intro .era{font-family:var(--mono);font-size:11px;color:var(--muted)}
+button.btn{font:inherit;font-size:15px;font-weight:500;cursor:pointer;border-radius:8px;padding:10px 16px;border:1px solid var(--tek);background:var(--tek);color:var(--surface);width:max-content}
+button.ghost{background:transparent;color:var(--tek)}
+button.done{background:var(--ok-soft);color:var(--ok);border-color:var(--ok)}
+button.linkish{font:inherit;font-size:14px;background:none;border:none;color:var(--tek);cursor:pointer;padding:0}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--tek);outline-offset:2px}
+.dayrow{display:grid;grid-template-columns:28px 76px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.dayrow:last-child{border-bottom:none}
+.dayrow.today{background:var(--tek-soft);margin:0 -12px;padding:10px 12px;border-radius:8px;border-bottom:none}
+.dayrow .dt{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.35;padding-top:2px}
+.dayrow .dt b{display:block;color:var(--ink);font-family:var(--body);font-size:14px;font-weight:500}
+.dayrow .rs{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:15px}
+.dayrow .rs span{display:inline-flex;align-items:center;gap:6px}
+.dayrow .rs i{display:inline-block;width:8px;height:8px;border-radius:50%}
+.dayrow .sg{grid-column:3;font-size:13px;color:var(--muted)}
+.dayrow.isdone .rs{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--ok);margin:2px 0 0;cursor:pointer}
+details.unit{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+details.unit>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+details.unit>summary::-webkit-details-marker{display:none}
+details.unit[open]>summary{border-bottom:1px solid var(--line)}
+details.unit .body{padding:4px 16px 8px}
+.sumrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sumrow .t{font-family:var(--display);font-size:19px}
+.sumrow .m{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.mix{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--bg)}
+.mix i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}
+.form select,.form input[type=date]{font:inherit;font-size:15px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.tog{display:flex;flex-direction:column;gap:10px}
+.tog label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;font-size:15px;color:var(--ink);cursor:pointer}
+.tog small{display:block;color:var(--muted);font-size:13px}
+details.set>summary{cursor:pointer;font-weight:500;color:var(--tek);list-style:none}
+details.set>summary::-webkit-details-marker{display:none}
+.note{font-size:14px;color:var(--muted)}
+.scroll{overflow-x:auto}
+.pairs{display:flex;flex-direction:column;gap:10px}
+.pr{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.pr .era{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.35}
+.pr h3{font-size:17px}
+.pr p{font-size:15px}
+.pr .refs{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:4px}
+@media (max-width:480px){.pr{grid-template-columns:1fr;gap:4px}}
+.confirm{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+svg text{font-family:var(--body)}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="toprow"><a class="brand" href="#today">Reading plan</a><a class="eyebrow" id="homeLink" style="text-decoration:none">Genesis to Today · course home</a></div>
+  <nav class="tabsnav" id="nav"><a href="#today" data-v="today">Today</a><a href="#plan" data-v="plan">Full plan</a><a href="#parallel" data-v="parallel">Parallel timeline</a><a href="atlas.html">Atlas</a></nav>
+</header>
+
+<section id="today">
+  <div><p class="eyebrow" id="todayDate"></p><h1>Today's reading</h1></div>
+  <div class="stats" id="stats"></div>
+  <div class="card" id="todayCard"></div>
+  <div class="card" id="behindCard" hidden></div>
+  <div class="card"><p class="label">Coming up</p><div id="upcoming"></div></div>
+  <div class="card">
+    <details class="set" id="settings"><summary>Plan settings</summary>
+      <div style="display:flex;flex-direction:column;gap:14px;margin-top:14px">
+        <div class="form">
+          <label for="setStart">Start date<input type="date" id="setStart"></label>
+          <label for="setLen">Finish in<select id="setLen"><option value="365">1 year</option><option value="548">18 months</option><option value="730">2 years</option><option value="1095">3 years</option></select></label>
+          <label for="setDays">Reading days<select id="setDays"><option value="7">Every day</option><option value="6">6 days a week (Sunday free)</option><option value="5">Weekdays only</option></select></label>
+        </div>
+        <div class="tog">
+          <label for="setApoc"><input type="checkbox" id="setApoc"><span>Include the Apocrypha<small>Tobit, Judith, Sirach, Wisdom, Maccabees, and more, placed where they belong in history. D&amp;C 91 says they contain much truth.</small></span></label>
+          <label for="setEther"><input type="checkbox" id="setEther"><span>Read Ether in historical order<small>The Jaredite story at the Tower of Babel and alongside Omni, instead of near the end of the Book of Mormon.</small></span></label>
+          <label for="setExtra"><input type="checkbox" id="setExtra"><span>Add readings beyond the canon<small>1 Enoch, Dead Sea Scrolls, Josephus, early church fathers, Pirkei Avot, the Quran on Jesus and Mary, Luther, and Joseph Smith's 1832 First Vision account.</small></span></label>
+        </div>
+        <div id="resetArea"><button class="linkish" id="resetBtn">Clear all progress</button></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="plan" hidden>
+  <div><p class="eyebrow">Everything, in the order it happened</p><h1>Full plan</h1></div>
+  <p class="lede">Every book of scripture placed in historical order. The Book of Mormon is woven in beside the Old World events of its day, and the Doctrine and Covenants follows Church history. Units match the course lessons.</p>
+  <div class="legend" id="legend"></div>
+  <div id="units" style="display:flex;flex-direction:column;gap:10px"></div>
+</section>
+
+<section id="parallel" hidden>
+  <div><p class="eyebrow">Old World and New World</p><h1>Parallel timeline</h1></div>
+  <p class="lede">From Lehi's departure to Moroni's last words, 1,000 years of history on two continents. The top lane follows the Bible and Jewish history; the bottom follows the Book of Mormon.</p>
+  <div class="card"><div class="scroll"><svg id="tl" width="1240" height="330" viewBox="0 0 1240 330" role="img" aria-label="Parallel timeline of Old World and Book of Mormon events from 600 BC to AD 421"></svg></div>
+  <p class="note">Scroll sideways. Book of Mormon dates follow the book's own count from Lehi's departure, about 600 BC, as in the Church's chapter headings. The Jaredites came much earlier, from the time of the Tower of Babel.</p></div>
+  <h2>Interwoven readings</h2>
+  <p class="note">Each pair below appears together in the plan, so you read them back to back.</p>
+  <div class="pairs" id="pairs"></div>
+</section>
+</div>
+
+<script>
+const HUB="course-home.html";
+const ATLAS="atlas.html";const MAPLINK={"The Fall and the first family": [["flood", "Before the flood: two views"]], "Enoch and Zion": [["flood", "Before the flood: two views"]], "Noah and the flood": [["flood", "Before the flood: two views"]], "The tower and the Jaredites": [["nations", "The Table of Nations and Babel"]], "Abraham": [["patriarchs", "Abraham, Isaac, Jacob, and Joseph"]], "Isaac and Jacob": [["patriarchs", "Abraham, Isaac, Jacob, and Joseph"]], "Joseph": [["patriarchs", "Abraham, Isaac, Jacob, and Joseph"]], "Slavery and the Exodus": [["exodus", "The Exodus"]], "Sinai": [["exodus", "The Exodus"]], "Wilderness wanderings": [["exodus", "The Exodus"]], "Moses' farewell": [["exodus", "The Exodus"]], "The conquest": [["tribes", "The twelve tribes"]], "Judges": [["tribes", "The twelve tribes"]], "David the king": [["kingdom", "David and Solomon's kingdom"]], "Solomon": [["kingdom", "David and Solomon's kingdom"]], "The kingdom divides": [["divided", "The divided kingdom and the prophets"]], "Elisha and the northern kings": [["divided", "The divided kingdom and the prophets"]], "Prophets to the north": [["divided", "The divided kingdom and the prophets"]], "Isaiah and Hezekiah": [["divided", "The divided kingdom and the prophets"]], "The fall of Jerusalem": [["empires", "Assyria, Babylon, and Persia"]], "After the fall": [["empires", "Assyria, Babylon, and Persia"]], "Daniel in Babylon": [["empires", "Assyria, Babylon, and Persia"]], "The return and the second temple": [["empires", "Assyria, Babylon, and Persia"]], "Esther": [["empires", "Assyria, Babylon, and Persia"]], "Ezra and Nehemiah rebuild": [["empires", "Assyria, Babylon, and Persia"]], "Meanwhile, Lehi": [["lehi", "Lehi's trail"]], "Lehi's family in the wilderness": [["lehi", "Lehi's trail"], ["americas", "The Book of Mormon in the Americas"]], "Nephi in the promised land": [["americas", "The Book of Mormon in the Americas"]], "The small plates close": [["americas", "The Book of Mormon in the Americas"]], "King Benjamin": [["americas", "The Book of Mormon in the Americas"]], "The war chapters": [["americas", "The Book of Mormon in the Americas"]], "Samuel the Lamanite": [["americas", "The Book of Mormon in the Americas"]], "The risen Christ in Bountiful": [["americas", "The Book of Mormon in the Americas"]], "The Nephites fall": [["americas", "The Book of Mormon in the Americas"], ["church-300", "Christianity and Judaism, c. AD 300"]], "Moroni alone": [["americas", "The Book of Mormon in the Americas"], ["church-300", "Christianity and Judaism, c. AD 300"]], "Jewish wisdom in a Greek world": [["hellenistic", "Greeks and Maccabees"]], "The Maccabees": [["hellenistic", "Greeks and Maccabees"]], "Baptism and first disciples": [["galilee", "The land in Jesus' time"]], "Ministry in Galilee": [["galilee", "The land in Jesus' time"]], "Parables and miracles": [["galilee", "The land in Jesus' time"]], "Who do you say I am?": [["galilee", "The land in Jesus' time"]], "The road to Jerusalem": [["galilee", "The land in Jesus' time"]], "The last week": [["jerusalem", "Jerusalem in Jesus' last week"]], "The Last Supper, Gethsemane, and the cross": [["jerusalem", "Jerusalem in Jesus' last week"]], "He is risen": [["jerusalem", "Jerusalem in Jesus' last week"]], "First mission and Galatians": [["paul", "Paul's journeys"]], "The Jerusalem council": [["paul", "Paul's journeys"]], "Ephesus and Corinth": [["paul", "Paul's journeys"]], "Romans": [["paul", "Paul's journeys"]], "Arrest and journey to Rome": [["paul", "Paul's journeys"]], "Letters from prison": [["paul", "Paul's journeys"]], "After the Temple falls": [["revelation", "The seven churches of Revelation"]], "The earliest church fathers": [["church-300", "Christianity and Judaism, c. AD 300"]], "Prophecies of the Gentiles and the Bible": [["medieval", "From Islam to the Reformation"]], "The First Vision and Moroni": [["restoration", "The Restoration in America"]], "Translation and organization": [["restoration", "The Restoration in America"]], "The Church is organized": [["restoration", "The Restoration in America"]], "Gathering to Ohio": [["restoration", "The Restoration in America"]], "The Kirtland Temple": [["restoration", "The Restoration in America"]], "Missouri and Liberty Jail": [["restoration", "The Restoration in America"]], "Nauvoo": [["restoration", "The Restoration in America"]], "Last revelations and the martyrdom": [["restoration", "The Restoration in America"]], "Winter Quarters": [["trail", "The pioneer trail"]]};
+
+document.getElementById("homeLink").href=HUB;
+const CR="https://www.churchofjesuschrist.org/study/scriptures/";
+const BG=q=>"https://www.biblegateway.com/passage/?search="+encodeURIComponent(q)+"&version=NRSVUE";
+const BOOKS={};
+const reg=(list,s,fn)=>list.forEach(([n,sl])=>BOOKS[n]={s,u:c=>fn(sl,c)});
+reg([["Genesis","gen"],["Exodus","ex"],["Leviticus","lev"],["Numbers","num"],["Deuteronomy","deut"],["Joshua","josh"],["Judges","judg"],["Ruth","ruth"],["1 Samuel","1-sam"],["2 Samuel","2-sam"],["1 Kings","1-kgs"],["2 Kings","2-kgs"],["1 Chronicles","1-chr"],["2 Chronicles","2-chr"],["Ezra","ezra"],["Nehemiah","neh"],["Esther","esth"],["Job","job"],["Psalms","ps"],["Proverbs","prov"],["Ecclesiastes","eccl"],["Song of Solomon","song"],["Isaiah","isa"],["Jeremiah","jer"],["Lamentations","lam"],["Ezekiel","ezek"],["Daniel","dan"],["Hosea","hosea"],["Joel","joel"],["Amos","amos"],["Obadiah","obad"],["Jonah","jonah"],["Micah","micah"],["Nahum","nahum"],["Habakkuk","hab"],["Zephaniah","zeph"],["Haggai","hag"],["Zechariah","zech"],["Malachi","mal"]],"ot",(sl,c)=>CR+"ot/"+sl+"/"+c+"?lang=eng");
+reg([["Matthew","matt"],["Mark","mark"],["Luke","luke"],["John","john"],["Acts","acts"],["Romans","rom"],["1 Corinthians","1-cor"],["2 Corinthians","2-cor"],["Galatians","gal"],["Ephesians","eph"],["Philippians","philip"],["Colossians","col"],["1 Thessalonians","1-thes"],["2 Thessalonians","2-thes"],["1 Timothy","1-tim"],["2 Timothy","2-tim"],["Titus","titus"],["Philemon","philem"],["Hebrews","heb"],["James","james"],["1 Peter","1-pet"],["2 Peter","2-pet"],["1 John","1-jn"],["2 John","2-jn"],["3 John","3-jn"],["Jude","jude"],["Revelation","rev"]],"nt",(sl,c)=>CR+"nt/"+sl+"/"+c+"?lang=eng");
+reg([["1 Nephi","1-ne"],["2 Nephi","2-ne"],["Jacob","jacob"],["Enos","enos"],["Jarom","jarom"],["Omni","omni"],["Words of Mormon","w-of-m"],["Mosiah","mosiah"],["Alma","alma"],["Helaman","hel"],["3 Nephi","3-ne"],["4 Nephi","4-ne"],["Mormon","morm"],["Ether","ether"],["Moroni","moro"]],"bom",(sl,c)=>CR+"bofm/"+sl+"/"+c+"?lang=eng");
+reg([["D&C","dc-testament/dc"],["Official Declaration","dc-testament/od"],["Moses","pgp/moses"],["Abraham","pgp/abr"],["Joseph Smith—Matthew","pgp/js-m"],["Joseph Smith—History","pgp/js-h"],["Articles of Faith","pgp/a-of-f"]],"rest",(sl,c)=>CR+sl+"/"+c+"?lang=eng");
+reg(["1 Esdras","2 Esdras","Tobit","Judith","Wisdom of Solomon","Sirach","Baruch","1 Maccabees","2 Maccabees"].map(n=>[n,n]),"apoc",(sl,c)=>BG(sl+" "+c));
+const ONE=new Set(["Obadiah","Philemon","2 John","3 John","Jude","Enos","Jarom","Omni","Words of Mormon","4 Nephi","Joseph Smith—Matthew","Joseph Smith—History","Articles of Faith"]);
+
+const UNITS=["","Creation to the patriarchs","Moses, Exodus, and the Law","Judges and kings","Prophets, exile, and Lehi","Second Temple Judaism and the Apocrypha","Jesus of Nazareth","Apostles and the early church","Church fathers and the great debates","Middle Ages to Reformation","The Restoration","Pioneers to a global church"];
+const SEG=[];const s=(u,t,era,parts,note,o)=>SEG.push(Object.assign({u,t,era,parts,note},o||{}));
+const X=(label,w,url,stream)=>["x",label,w,url||null,stream||"extra"];
+
+/* ---------- Unit 1 ---------- */
+s(1,"God speaks to Moses","Before Genesis",[["Moses",1,1]],"Moses 1 is the Restoration's preface to Genesis: a vision Moses received before writing the creation account. Joseph Smith recorded it in June 1830.");
+s(1,"Creation","Creation",[["Genesis",1,2],["Moses",2,3],["Abraham",4,5]],"Three creation accounts side by side. Notice what each adds. Lesson 0.14 compares Genesis 1 and 2.");
+s(1,"The Fall and the first family","",[["Genesis",3,5],["Moses",4,6]],"Moses 5–6 restores what Genesis leaves out: Adam and Eve taught the gospel, offering sacrifice, and Adam baptized.");
+s(1,"Enoch and Zion","",[["Moses",7,7],X("1 Enoch 1–36 (Book of the Watchers)",4)],"Genesis gives Enoch four verses (5:21–24). Moses 7 gives him a whole city. 1 Enoch, quoted in Jude 1:14, survives in the Ethiopian Bible.");
+s(1,"Noah and the flood","",[["Genesis",6,9],["Moses",8,8]],"");
+s(1,"The tower and the Jaredites","",[["Genesis",10,11],["Ether",1,6,{ether:1}]],"Ether 1–6 tells of the brother of Jared, who left the tower for a promised land. Moroni abridged it around AD 400, so in your Book of Mormon it sits near the end.",{pair:1,era2:"Tower of Babel"});
+s(1,"Job","Patriarchal setting",[["Job",1,42]],"Many reading plans place Job here because its world has no Temple, Law, or Israel, like Abraham's. When it was written is debated.");
+s(1,"Abraham","c. 2000–1700 BC",[["Abraham",1,3],["Genesis",12,25]],"Abraham 1–3 adds his early life in Ur and his vision of the premortal council.");
+s(1,"Isaac and Jacob","",[["Genesis",26,36]],"");
+s(1,"Joseph","",[["Genesis",37,50]],"");
+/* ---------- Unit 2 ---------- */
+s(2,"Slavery and the Exodus","c. 1500–1200 BC",[["Exodus",1,18]],"Exodus 12 is the first Passover.");
+s(2,"Sinai","",[["Exodus",19,24]],"The Sinai covenant. See Course home, Covenants.");
+s(2,"The Tabernacle and the golden calf","",[["Exodus",25,40]],"Open the Tabernacle floor plan on Course home, Temples, while you read.");
+s(2,"Leviticus","",[["Leviticus",1,27]],"Leviticus 16 is the Day of Atonement and Leviticus 23 the festival calendar. Watch for laws to add to the Law Ledger.");
+s(2,"Wilderness wanderings","",[["Numbers",1,36],["Psalms",[90]]],"Psalm 90 is the only psalm titled \"A Prayer of Moses.\"");
+s(2,"Moses' farewell","",[["Deuteronomy",1,34]],"Jesus quoted Deuteronomy more than any other book of the Torah. Deuteronomy 6:4–9 is the Shema.");
+/* ---------- Unit 3 ---------- */
+s(3,"The conquest","c. 1200 BC",[["Joshua",1,24]],"");
+s(3,"Judges","",[["Judges",1,21]],"");
+s(3,"Ruth and the line of David","",[["Ruth",1,4],["1 Chronicles",1,9]],"Ruth ends with a genealogy down to David. 1 Chronicles 1–9 traces the whole line from Adam.");
+s(3,"Samuel and Saul","c. 1100–1010 BC",[["1 Samuel",1,15]],"");
+s(3,"David on the run","",[["1 Samuel",16,31],["Psalms",[59,56,34,52,57,142,54]]],"Each of these psalms has a heading tying it to a moment in David's flight from Saul. Psalms 57 and 142 are \"in the cave.\"");
+s(3,"David the king","c. 1010–970 BC",[["2 Samuel",1,10],["1 Chronicles",10,20]],"Chronicles retells Samuel and Kings from a priestly view after the exile. Notice what it leaves out.");
+s(3,"David and Bathsheba","",[["2 Samuel",11,12],["Psalms",[51,32]]],"Psalm 51 is headed as David's prayer after the prophet Nathan confronted him.");
+s(3,"Absalom and David's last years","",[["2 Samuel",13,24],["Psalms",[3,63]],["1 Chronicles",21,29]],"Psalm 3 is headed \"when he fled from Absalom his son.\"");
+s(3,"The Psalms of David","",[["Psalms",1,72]],"Books I and II of the Psalms, most headed \"of David.\" Psalms you already read are skipped.");
+s(3,"Solomon","c. 970–930 BC",[["1 Kings",1,11],["2 Chronicles",1,9]],"");
+s(3,"Solomon's wisdom","",[["Proverbs",1,31],["Song of Solomon",1,8],["Ecclesiastes",1,12]],"Tradition links all three books to Solomon. Most scholars date Ecclesiastes much later.");
+/* ---------- Unit 4 ---------- */
+s(4,"The kingdom divides","930–850 BC",[["1 Kings",12,22],["2 Chronicles",10,20]],"Elijah appears in 1 Kings 17.");
+s(4,"Elisha and the northern kings","850–790 BC",[["2 Kings",1,13],["2 Chronicles",21,24],["Joel",1,3]],"Joel's date is debated; many plans place it here.");
+s(4,"Prophets to the north","790–722 BC",[["Jonah",1,4],["2 Kings",14,17],["2 Chronicles",25,28],["Amos",1,9],["Hosea",1,14]],"Jonah is set in Jeroboam II's reign (2 Kings 14:25). Assyria destroys the northern kingdom in 722 BC (2 Kings 17).");
+s(4,"Isaiah and Hezekiah","740–686 BC",[["2 Kings",18,20],["2 Chronicles",29,32],["Isaiah",1,39],["Micah",1,7]],"Isaiah and Micah preached in Jerusalem at the same time. Isaiah 36–39 repeats 2 Kings 18–20.");
+s(4,"Isaiah of comfort","",[["Isaiah",40,66]],"Most scholars date these chapters to the exile (Lesson 0.14). Nephi and Jesus quote them often, so read slowly.");
+s(4,"Manasseh and Josiah","686–609 BC",[["2 Kings",21,23],["2 Chronicles",33,35],X("Prayer of Manasseh",1,BG("Prayer of Manasseh 1"),"apoc"),["Nahum",1,3],["Zephaniah",1,3],["Habakkuk",1,3]],"2 Chronicles 33:12–13 says wicked King Manasseh repented in captivity. The Prayer of Manasseh imagines his prayer.");
+s(4,"Jeremiah's early ministry","627–597 BC",[["Jeremiah",1,20],["2 Kings",24,24]],"Jeremiah 26:20–23 tells of the prophet Urijah, killed for the same message that soon put Lehi's life at risk (1 Nephi 1:20).");
+s(4,"Jeremiah under Zedekiah","597–588 BC",[["Jeremiah",21,29]],"Jeremiah 29 is his letter to the exiles already in Babylon.",{pair:1,era2:"c. 600 BC"});
+s(4,"Meanwhile, Lehi","c. 600 BC",[["1 Nephi",1,7]],"\"In the commencement of the first year of the reign of Zedekiah\" (1 Nephi 1:4). Lehi preaches in the same streets as Jeremiah, then flees. 1 Nephi 7:14 mentions Jeremiah in prison.",{pair:1});
+s(4,"Ezekiel in Babylon","593–588 BC",[["Ezekiel",1,24]],"Ezekiel, taken to Babylon in 597 BC, prophesies there while Lehi's family crosses the Arabian wilderness.",{pair:1});
+s(4,"Lehi's family in the wilderness","c. 600–589 BC",[["1 Nephi",8,18]],"Eight years in the wilderness (1 Nephi 17:4), then the voyage. Nephi lands in the promised land about when Babylon besieges Jerusalem.",{pair:1});
+s(4,"The fall of Jerusalem","588–586 BC",[["Jeremiah",30,39],["2 Kings",25,25],["2 Chronicles",36,36],["Lamentations",1,5]],"Zedekiah's sons are killed (2 Kings 25:7), but the Book of Mormon says one, Mulek, escaped to the promised land (Helaman 8:21). You'll meet his people in Omni.",{pair:1});
+s(4,"After the fall","586–571 BC",[["Jeremiah",40,52],["Obadiah",1,1],["Psalms",73,89],["Ezekiel",25,48]],"Psalms 74 and 79 mourn the destroyed Temple. Ezekiel 40–48 is his vision of a future temple.");
+s(4,"Nephi in the promised land","c. 589–559 BC",[["1 Nephi",19,22],["2 Nephi",1,5]],"Within 30 years of leaving Jerusalem, Nephi builds a temple \"after the manner of the temple of Solomon\" (2 Nephi 5:16), while Solomon's lies in ruins.",{pair:1});
+s(4,"Daniel in Babylon","605–539 BC",[["Daniel",1,6],X("Prayer of Azariah and Song of the Three Jews",1,BG("Prayer of Azariah 1"),"apoc"),X("Susanna",1,BG("Susanna 1"),"apoc"),X("Bel and the Dragon",1,BG("Bel and the Dragon 1"),"apoc"),["Psalms",91,106]],"Daniel serves Babylon's kings while Nephi's people build a new nation. The Greek additions to Daniel belong with chapter 3 and the end of the book. Psalms 91–106 took shape in and after the exile.",{pair:1});
+s(4,"Jacob's sermon and Isaiah","c. 559–545 BC",[["2 Nephi",6,24]],"Jacob and Nephi quote Isaiah 49–51 and 2–14. You read them in Isaiah; now compare. More than half of the Book of Mormon's Isaiah verses differ from the King James wording in some way.");
+s(4,"Nephi's last words","",[["2 Nephi",25,33]],"");
+s(4,"Daniel's visions","553–536 BC",[["Daniel",7,12]],"");
+/* ---------- Unit 5 ---------- */
+s(5,"The return and the second temple","538–516 BC",[["Ezra",1,6],["Haggai",1,2],["Zechariah",1,14]],"Cyrus lets the Jews go home (Ezra 1). Haggai and Zechariah urge them to finish the Temple (Ezra 5:1).",{pair:1});
+s(5,"Meanwhile, Jacob","after c. 544 BC",[["Jacob",1,7]],"Jacob teaches \"in the temple\" (Jacob 1:17) in the same era the Jews rebuild theirs. Jacob 5 is Zenos's allegory of the olive tree.",{pair:1});
+s(5,"Songs of return","",[["Psalms",107,150]],"Psalms 120–134 are the Songs of Ascents, sung by pilgrims going up to Jerusalem. Psalm 137 remembers Babylon.");
+s(5,"Esther","c. 483–473 BC",[["Esther",1,10],X("Additions to Esther (Greek Esther)",6,BG("Greek Esther 1"),"apoc")],"The Hebrew Esther never mentions God. The Greek version adds prayers and names him often.");
+s(5,"Ezra and Nehemiah rebuild","458–430 BC",[["Ezra",7,10],["Nehemiah",1,13],["1 Esdras",1,9]],"Nehemiah 8 is the scene from Lesson 0.1: Ezra reading the Law. 1 Esdras retells this history and adds a famous contest story (chapters 3–4).");
+s(5,"The last Old Testament prophet","c. 430–420 BC",[["Malachi",1,4],["Enos",1,1]],"Malachi closes the Old Testament promising Elijah's return (4:5–6). Enos's record closes about 420 BC (Enos 1:25); his all-day prayer in the forest came decades earlier.",{pair:1});
+s(5,"The small plates close","c. 399–130 BC",[["Jarom",1,1],["Omni",1,1],["Ether",7,15,{ether:1}],["Words of Mormon",1,1]],"Omni tells how Mosiah found the people of Zarahemla, Mulek's descendants, who had met Coriantumr, the last Jaredite (Omni 1:21). Ether 7–15 tells how his people ended. Words of Mormon is Mormon's bridge, written around AD 385.",{pair:1});
+s(5,"Jewish wisdom in a Greek world","c. 200–180 BC",[["Tobit",1,14],["Sirach",1,51]],"Tobit is a story of faith in exile. Sirach, written in Jerusalem around 180 BC, is the longest wisdom book.");
+s(5,"The Maccabees","175–134 BC",[["1 Maccabees",1,16],["2 Maccabees",1,15],X("Dead Sea Scrolls: the Community Rule (1QS)",2)],"The story behind Hanukkah (Lesson 0.3). 2 Maccabees 7 shows faith in resurrection, and 12:43–45 prayer for the dead.");
+s(5,"King Benjamin","c. 130–121 BC",[["Mosiah",1,8]],"Benjamin's people covenant to take Christ's name (Mosiah 5), a few years after Judea won independence under the Maccabees.",{pair:1});
+s(5,"Zeniff, Noah, and Abinadi","c. 200–121 BC",[["Mosiah",9,22]],"A flashback to Zeniff's colony. Abinadi teaches the law of Moses as a type of Christ (Mosiah 13–16). Add it to the Law Ledger.");
+s(5,"Judith","",[["Judith",1,16]],"A heroine saves her city. Written around 100 BC; its history is deliberately loose, and most readers take it as a story.");
+s(5,"Alma the Elder to the judges","c. 145–91 BC",[["Mosiah",23,29]],"");
+s(5,"Alma the Younger","91–81 BC",[["Alma",1,16]],"Alma 13 on Melchizedek pairs with Genesis 14 and Hebrews 7.");
+s(5,"The sons of Mosiah","91–77 BC",[["Alma",17,27]],"Another flashback: 14 years among the Lamanites. Abish, a Lamanite woman, appears in Alma 19.");
+s(5,"Baruch","",[["Baruch",1,5],X("Letter of Jeremiah",1,BG("Letter of Jeremiah 1"),"apoc")],"Written in the names of Jeremiah's scribe and Jeremiah himself, likely in the 2nd or 1st century BC.");
+s(5,"Korihor and Alma's sons","77–73 BC",[["Alma",28,44]],"Alma 32 on faith and Alma 40–42 on resurrection, justice, and mercy connect to Lessons 0.7 and 0.10.");
+s(5,"The war chapters","73–52 BC",[["Alma",45,63]],"While Captain Moroni defends Nephite liberty, the Roman general Pompey captures Jerusalem (63 BC) and ends Jewish independence.",{pair:1});
+s(5,"Wisdom of Solomon","c. 50 BC",[["Wisdom of Solomon",1,19]],"Written in Greek in Alexandria, blending Jewish faith with Greek ideas, like Philo (Lesson 0.3). Wisdom 7 describes Wisdom much as John later describes the Word.");
+s(5,"Helaman's era","52–7 BC",[["Helaman",1,12]],"Herod the Great rules Judea from 37 BC and rebuilds the Temple, while the Gadianton robbers spread among the Nephites.",{pair:1});
+s(5,"Samuel the Lamanite","c. 6–1 BC",[["Helaman",13,16]],"Samuel prophesies a new star and a night without darkness at Christ's birth (Helaman 14:2–5). Matthew's wise men follow a star.",{pair:1});
+/* ---------- Unit 6 ---------- */
+s(6,"The birth of Jesus","c. 6–4 BC",[["John",1,1],["Luke",1,2],["Matthew",1,2],["3 Nephi",1,1]],"The same night: shepherds in Luke 2, and a night without darkness in 3 Nephi 1:15–19.",{pair:1});
+s(6,"The Nephites while Jesus grows up","AD 1–25",[["3 Nephi",2,5]],"Luke 2:40–52 covers Jesus' childhood in a few verses. These chapters cover the same years in the Americas.",{pair:1});
+s(6,"Baptism and first disciples","c. AD 27–28",[["Matthew",3,4],["Mark",1,1],["Luke",3,4],["John",2,4]],"Matthew, Mark, and Luke tell the same events. John adds Cana, Nicodemus, and the Samaritan woman.");
+s(6,"Ministry in Galilee","",[["Mark",2,3],["Matthew",8,9],["Luke",5,5],["John",5,5]],"");
+s(6,"The Sermon on the Mount","",[["Matthew",5,7],["Luke",6,6]],"The heart of the Law Ledger. Compare each \"ye have heard\" saying with the Torah.");
+s(6,"Parables and miracles","",[["Matthew",10,13],["Mark",4,6],["Luke",7,9],["John",6,6]],"John 6 is the Bread of Life sermon (Lesson 0.8).");
+s(6,"Who do you say I am?","",[["Matthew",14,18],["Mark",7,9],["John",7,10]],"John 7 is set at Sukkot and John 10:22 at Hanukkah. John 10:16, \"other sheep,\" is explained in 3 Nephi 15:21.");
+s(6,"The road to Jerusalem","",[["Luke",10,19],["Matthew",19,20],["Mark",10,10],["John",11,11]],"Luke 10:25–37, the good Samaritan, answers \"Who is my neighbour?\"");
+s(6,"Meanwhile, the Nephites fall apart","AD 26–33",[["3 Nephi",6,7]],"Pride and secret combinations break up the Nephite government while Jesus teaches in Galilee.",{pair:1});
+s(6,"The last week","c. AD 30–33",[["Matthew",21,25],["Joseph Smith—Matthew",1,1],["Mark",11,13],["Luke",20,21],["John",12,12]],"Joseph Smith—Matthew is the Restoration's revision of Matthew 24.");
+s(6,"The Last Supper, Gethsemane, and the cross","",[["Matthew",26,27],["Mark",14,15],["Luke",22,23],["John",13,19]],"A Passover meal. Look for Exodus 12 everywhere.");
+s(6,"Darkness in the Americas","",[["3 Nephi",8,10]],"Three days of darkness while his body lay in the tomb (3 Nephi 8:23).",{pair:1});
+s(6,"He is risen","",[["Matthew",28,28],["Mark",16,16],["Luke",24,24],["John",20,21],["Acts",1,1],X("Josephus on Jesus and John the Baptist (Antiquities 18.3.3; 18.5.2) and Tacitus, Annals 15.44",1)],"");
+s(6,"The risen Christ in Bountiful","AD 34",[["3 Nephi",11,18]],"After his ascension in Acts 1, he appears in the Americas. 3 Nephi 12–14 repeats the Sermon on the Mount with changes; compare it with Matthew 5–7.",{pair:1});
+s(6,"Christ's ministry continues","",[["3 Nephi",19,30]],"");
+/* ---------- Unit 7 ---------- */
+s(7,"Pentecost and the first church","AD 33–35",[["Acts",2,8]],"The Spirit comes at Shavuot (Acts 2). The believers \"had all things common\" (Acts 2:44; 4:32).",{pair:1});
+s(7,"Zion in the Americas","AD 36–321",[["4 Nephi",1,1]],"The same ideal on another continent: \"they had all things common among them\" (4 Nephi 1:3). Nearly 200 years of peace.",{pair:1});
+s(7,"Paul's conversion and Peter's vision","AD 35–45",[["Acts",9,12],["James",1,5]],"James is often dated early. Its \"faith without works is dead\" pairs with Lesson 0.10.");
+s(7,"First mission and Galatians","AD 46–49",[["Acts",13,14],["Galatians",1,6]],"");
+s(7,"The Jerusalem council","AD 49–52",[["Acts",15,18],["1 Thessalonians",1,5],["2 Thessalonians",1,3]],"Acts 15 decides Gentile converts don't need to be circumcised. Add it to the Law Ledger.");
+s(7,"Ephesus and Corinth","AD 52–57",[["Acts",19,19],["1 Corinthians",1,16],["2 Corinthians",1,13]],"1 Corinthians 15 is the earliest written list of resurrection appearances.");
+s(7,"Romans","c. AD 57",[["Acts",20,20],["Romans",1,16]],"");
+s(7,"Arrest and journey to Rome","AD 57–62",[["Acts",21,28]],"");
+s(7,"Letters from prison","AD 60–62",[["Ephesians",1,6],["Philippians",1,4],["Colossians",1,4],["Philemon",1,1]],"Scholars debate whether Paul wrote Ephesians and Colossians himself.");
+s(7,"Letters to leaders; Peter's letters","AD 62–67",[["1 Timothy",1,6],["Titus",1,3],["1 Peter",1,5],["2 Peter",1,3],["2 Timothy",1,4]],"2 Timothy is traditionally Paul's last letter. Many scholars think the letters to Timothy and Titus, and 2 Peter, were written later in the apostles' names.");
+s(7,"Hebrews and Jude","",[["Hebrews",1,13],["Jude",1,1]],"Hebrews reads the Tabernacle and Yom Kippur as pointing to Christ; its author is unknown. Jude quotes 1 Enoch.");
+s(7,"After the Temple falls","AD 70–100",[["2 Esdras",1,16],["1 John",1,5],["2 John",1,1],["3 John",1,1],["Revelation",1,22],X("The Didache and 1 Clement",4)],"2 Esdras is a Jewish apocalypse written after Rome destroyed the Temple in AD 70. Revelation, written around AD 95, answers the same crisis very differently.");
+/* ---------- Unit 8 ---------- */
+s(8,"The earliest church fathers","AD 100–200",[X("Ignatius, Letter to the Romans; Martyrdom of Polycarp",2),X("Justin Martyr, First Apology 61–67",1),X("Pirkei Avot 1–6",3,"https://www.sefaria.org/Pirkei_Avot.1"),X("Irenaeus, Against Heresies 3.1–4",1),X("The Passion of Perpetua and Felicity",2)],"Justin describes Sunday worship, baptism, and the sacrament around AD 155. Pirkei Avot is part of the Mishnah (Lesson 0.12).");
+s(8,"The Nephites fall","AD 321–385",[["Mormon",1,7]],"Mormon becomes a commander at 16 (Mormon 2:2), around the time Constantine legalizes Christianity (313) and the Council of Nicaea meets (325).",{pair:1});
+s(8,"Moroni alone","AD 385–421",[["Mormon",8,9],["Ether",1,15,{etherPub:1}],["Moroni",1,10],X("The Nicene Creed; Augustine, Confessions, Book 8",2)],"Moroni writes his last words as the Western Roman Empire collapses; the Visigoths sack Rome in 410. Moroni 4–5 holds the sacrament prayers.",{pair:1});
+/* ---------- Unit 9 ---------- */
+s(9,"Prophecies of the Gentiles and the Bible","Re-read",[["1 Nephi",13,14,{reread:1}],["2 Nephi",29,29,{reread:1}],X("Quran, Surah 19 (Maryam) and 3:33–63",2,"https://quran.com/19"),X("Rashi on Genesis 1:1",1,"https://www.sefaria.org/Rashi_on_Genesis.1.1"),X("Maimonides' Thirteen Principles of Faith",1),X("Luther's Ninety-five Theses",1),X("KJV preface, \"The Translators to the Reader\"",2)],"Nephi's vision describes a man crossing the sea, a book carried among the Gentiles, and \"plain and precious things\" taken away. Re-read it alongside Unit 9's history of Columbus, the Reformation, and Tyndale.");
+/* ---------- Unit 10 ---------- */
+s(10,"The First Vision and Moroni","1820–1829",[["Joseph Smith—History",1,1],["D&C",2,2],X("Joseph Smith's 1832 First Vision account (Joseph Smith Papers)",1,"https://www.josephsmithpapers.org/")],"D&C 2 is Moroni's 1823 quotation of Malachi 4:5–6, the same promise of Elijah that closes the Old Testament.");
+s(10,"Translation and organization","1828–1830",[["D&C",3,19]],"D&C 13 records John the Baptist restoring the Aaronic priesthood, May 1829.");
+s(10,"The Church is organized","1830",[["D&C",20,40]],"Joseph received Moses 1 in June 1830 and Moses 7 in December, during these months.");
+s(10,"Gathering to Ohio","1831",[["D&C",41,66]],"D&C 42 is the \"law of the Church,\" including consecration. Add it to the Law Ledger.");
+s(10,"The Lord's preface","Nov 1831",[["D&C",1,1],["D&C",67,72],["D&C",133,133]],"Section 1 was given as the preface to the Book of Commandments and Section 133 as its appendix, both in November 1831.");
+s(10,"The vision and the olive leaf","1832–1833",[["D&C",73,88]],"D&C 76, the vision of the degrees of glory, and D&C 84 and 88.");
+s(10,"Word of Wisdom and the Kirtland years","1833",[["D&C",89,96]],"");
+s(10,"Zion's Camp and priesthood order","1833–1835",[["D&C",97,108],["D&C",134,134]],"Joseph began translating the Book of Abraham in 1835; it was published in 1842.");
+s(10,"The Kirtland Temple","1836",[["D&C",137,137],["D&C",109,110]],"D&C 110 happened on April 3, 1836, during Passover week (Lesson 0.11).");
+s(10,"Missouri and Liberty Jail","1836–1839",[["D&C",111,123]],"D&C 121–123 come from Joseph's letters from Liberty Jail.");
+s(10,"Nauvoo","1841–1842",[["D&C",124,126],["Articles of Faith",1,1],["D&C",127,129]],"The Articles of Faith come from Joseph's March 1842 letter to newspaper editor John Wentworth.");
+s(10,"Last revelations and the martyrdom","1843–1844",[["D&C",130,132],["D&C",135,135],X("Gospel Topics essays: First Vision Accounts; Translation and Historicity of the Book of Abraham",2,"https://www.churchofjesuschrist.org/study/manual/gospel-topics-essays")],"D&C 130:20–21 is the law decreed in heaven in the Law Ledger.");
+/* ---------- Unit 11 ---------- */
+s(11,"Winter Quarters","1847",[["D&C",136,136]],"Brigham Young's revelation for the trek west.");
+s(11,"Modern revelation","1890–1978",[["Official Declaration",1,1],["D&C",138,138],["Official Declaration",2,2],X("Gospel Topics essays: Plural Marriage in the Church; Race and the Priesthood",2,"https://www.churchofjesuschrist.org/study/manual/gospel-topics-essays")],"D&C 138, Joseph F. Smith's 1918 vision of the dead, came weeks before the end of World War I.");
+s(11,"Proclamations","1995–2020",[X("The Family: A Proclamation to the World (1995)",1,null,"rest"),X("The Living Christ (2000)",1,null,"rest"),X("The Restoration of the Fulness of the Gospel of Jesus Christ (2020)",1,null,"rest")],"");
+
+/* ---------- STATE ---------- */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const parse=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const TODAY=ymd(new Date());
+let ST=Object.assign({start:TODAY,len:730,days:6,apoc:true,ether:true,extra:false,excl:[]},store.get("rpSet",{}));
+let DONE=store.get("rpDone",{});
+const range=(a,b)=>{const r=[];for(let i=a;i<=b;i++)r.push(i);return r};
+
+function expand(){const items=[],seen=new Set(),excl=new Set(ST.excl);
+ SEG.forEach((g,gi)=>g.parts.forEach(p=>{
+  if(p[0]==="x"){const[,label,w,url,stream]=p;if(stream==="extra"&&!ST.extra)return;if(stream==="apoc"&&!ST.apoc)return;const k="x:"+label;if(excl.has(k))return;items.push({k,label,w,url,stream,g:gi});return}
+  const book=p[0],meta=BOOKS[book];let chs,opt;
+  if(Array.isArray(p[1])){chs=p[1];opt=p[2]||{}}else{chs=range(p[1],p[2]);opt=p[3]||{}}
+  if(meta.s==="apoc"&&!ST.apoc)return;if(opt.ether&&!ST.ether)return;if(opt.etherPub&&ST.ether)return;
+  chs.forEach(c=>{let k=book+" "+c;if(opt.reread)k+=" (re-read)";else{if(seen.has(k))return;seen.add(k)}if(excl.has(k))return;items.push({k,book,ch:c,w:1,stream:meta.s,url:meta.u(c),g:gi,reread:!!opt.reread})})
+ }));return items}
+
+function build(){const items=expand();const start=parse(ST.start);const dates=[];
+ for(let i=0;i<ST.len;i++){const d=new Date(start);d.setDate(d.getDate()+i);const wd=d.getDay();if(ST.days==6&&wd===0)continue;if(ST.days==5&&(wd===0||wd===6))continue;dates.push(ymd(d))}
+ const W=items.reduce((a,b)=>a+b.w,0),D=dates.length;const days=dates.map(d=>({date:d,items:[]}));let cum=0;
+ items.forEach(it=>{let idx=Math.floor((cum+it.w/2)/W*D);idx=Math.min(D-1,Math.max(0,idx));days[idx].items.push(it);cum+=it.w});
+ return{items,days,W,D,end:dates[D-1]}}
+let P=build();
+
+function groups(items){const out=[];items.forEach(it=>{const last=out[out.length-1];if(last&&it.book&&last.book===it.book&&last.to===it.ch-1&&last.reread===it.reread&&last.g===it.g){last.to=it.ch;last.keys.push(it.k)}else out.push({book:it.book,from:it.ch,to:it.ch,label:it.label,url:it.url,stream:it.stream,reread:it.reread,g:it.g,keys:[it.k]})});
+ return out.map(g=>({...g,text:g.book?(ONE.has(g.book)?g.book:g.book+" "+(g.from===g.to?g.from:g.from+"–"+g.to))+(g.reread?" (re-read)":""):g.label}))}
+const dayDone=d=>d.items.length>0&&d.items.every(i=>DONE[i.k]);
+const fmt=(s,o)=>parse(s).toLocaleDateString("en-US",o||{weekday:"short",month:"short",day:"numeric"});
+const firstDayOfSeg={};P.days.forEach((d,i)=>d.items.forEach(it=>{if(!(it.g in firstDayOfSeg))firstDayOfSeg[it.g]=i}));
+function rebuild(){P=build();Object.keys(firstDayOfSeg).forEach(k=>delete firstDayOfSeg[k]);P.days.forEach((d,i)=>d.items.forEach(it=>{if(!(it.g in firstDayOfSeg))firstDayOfSeg[it.g]=i}));renderAll()}
+const $=s=>document.querySelector(s);
+const STREAMS={ot:"Old Testament",bom:"Book of Mormon",nt:"New Testament",apoc:"Apocrypha",rest:"D&C, Pearl of Great Price, and Church sources",extra:"Beyond the canon"};
+
+function readList(d){return groups(d.items).map(g=>`<div class="rd"><span class="dot s-${g.stream}"></span>${g.url?`<a href="${g.url}">${g.text}</a>`:`<span>${g.text}</span>`}${g.stream==="extra"?`<span class="tag">extra</span>`:""}</div>`).join("")}
+function intros(i){const d=P.days[i];const segs=[...new Set(d.items.map(x=>x.g))].filter(g=>firstDayOfSeg[g]===i);return segs.map(g=>{const S=SEG[g];const mp=(MAPLINK[S.t]||[]).map(x=>`<a href="${ATLAS}#${x[0]}">Map: ${x[1]}</a>`).join(" · ");return `<div class="intro ${S.pair?"pair":""}"><span class="era">Unit ${S.u}${S.era?" · "+S.era:""}</span><b>${S.t}</b>${S.note?`<p>${S.note}</p>`:""}${mp?`<p style="font-size:14px">${mp}</p>`:""}</div>`}).join("")}
+function setDone(d,val){d.items.forEach(i=>{if(val)DONE[i.k]=1;else delete DONE[i.k]});store.set("rpDone",DONE)}
+
+function renderToday(){
+ $("#todayDate").textContent=fmt(TODAY,{weekday:"long",month:"long",day:"numeric",year:"numeric"});
+ const idxToday=P.days.findIndex(d=>d.date===TODAY);const nextIdx=P.days.findIndex(d=>d.date>=TODAY);
+ const past=P.days.filter(d=>d.date<TODAY),behind=past.filter(d=>!dayDone(d)),doneCount=P.days.filter(dayDone).length;
+ const perDay=P.W/P.D,mins=Math.round(perDay*4);
+ const notStarted=ST.start>TODAY;
+ $("#stats").innerHTML=`<div class="stat"><span class="label">Day</span><b>${idxToday>=0?idxToday+1:(nextIdx>=0?nextIdx+1:P.D)} <span style="font-size:14px;color:var(--muted)">of ${P.D}</span></b></div><div class="stat"><span class="label">Chapters a day</span><b>${perDay.toFixed(1)}</b></div><div class="stat"><span class="label">Minutes a day</span><b>~${mins}</b></div><div class="stat ${behind.length?"warn":"good"}"><span class="label">${notStarted?"Starts":"Status"}</span><b style="font-size:${notStarted?18:22}px">${notStarted?fmt(ST.start,{month:"short",day:"numeric"}):behind.length?behind.length+" behind":"On track"}</b></div>`;
+ const tc=$("#todayCard");
+ if(idxToday>=0){const d=P.days[idxToday],dn=dayDone(d);tc.innerHTML=`${intros(idxToday)}<div class="readings">${readList(d)}</div><div><button class="btn ${dn?"done":""}" id="markToday">${dn?"Done · undo":"Mark today's reading done"}</button></div>`;$("#markToday").onclick=()=>{setDone(d,!dayDone(d));renderAll()}}
+ else if(nextIdx>=0){const d=P.days[nextIdx];tc.innerHTML=`<p class="label">${notStarted?"Your plan starts "+fmt(d.date,{weekday:"long",month:"long",day:"numeric"}):"No reading today. Use it to catch up or review. Next reading: "+fmt(d.date)}</p>${intros(nextIdx)}<div class="readings">${readList(d)}</div>`}
+ else tc.innerHTML=`<h3>You've reached the end of the plan</h3><p>${doneCount} of ${P.D} days complete.</p>`;
+ const bc=$("#behindCard");if(behind.length&&!notStarted){bc.hidden=false;const show=behind.slice(-7);bc.innerHTML=`<p class="label">Catch up · ${behind.length} day${behind.length>1?"s":""}</p>${behind.length>7?`<p class="note">Showing the most recent 7.</p>`:""}<div>${show.map(d=>row(d,P.days.indexOf(d))).join("")}</div><div class="confirm" id="respread"><button class="btn ghost" id="respreadBtn">Re-spread what's left from today</button><span class="note">Keeps your finish date and progress.</span></div>`;wireRows(bc);$("#respreadBtn").onclick=()=>{const box=$("#respread");box.innerHTML=`<span>Reschedule all unread chapters from today to ${fmt(P.end,{month:"short",day:"numeric",year:"numeric"})}?</span><button class="btn" id="rsYes">Reschedule</button><button class="linkish" id="rsNo">Cancel</button>`;$("#rsNo").onclick=renderAll;$("#rsYes").onclick=()=>{const end=parse(P.end),t=parse(TODAY);const left=Math.max(60,Math.round((end-t)/864e5)+1);ST.excl=[...new Set([...ST.excl,...Object.keys(DONE)])];ST.start=TODAY;ST.len=left;store.set("rpSet",ST);rebuild()}}}else bc.hidden=true;
+ const up=P.days.filter(d=>d.date>TODAY).slice(0,6);$("#upcoming").innerHTML=up.length?up.map(d=>row(d,P.days.indexOf(d))).join(""):`<p class="note">Nothing left after today.</p>`;wireRows($("#upcoming"));
+}
+function row(d,i){const dn=dayDone(d),gs=groups(d.items);const segs=[...new Set(d.items.map(x=>x.g))].filter(g=>firstDayOfSeg[g]===i).map(g=>SEG[g].t+((MAPLINK[SEG[g].t]||[]).length?` · <a href="${ATLAS}#${MAPLINK[SEG[g].t][0][0]}">map</a>`:""));
+ return `<div class="dayrow ${d.date===TODAY?"today":""} ${dn?"isdone":""}"><input type="checkbox" data-day="${i}" ${dn?"checked":""} aria-label="Mark ${fmt(d.date)} done"><div class="dt"><b>${fmt(d.date,{month:"short",day:"numeric"})}</b>${fmt(d.date,{weekday:"short"})} · ${i+1}</div><div><div class="rs">${gs.length?gs.map(g=>`<span><i class="s-${g.stream}"></i>${g.url?`<a href="${g.url}">${g.text}</a>`:g.text}</span>`).join(""):`<span class="note">Catch-up day</span>`}</div>${segs.length?`<div class="sg">${segs.join(" · ")}</div>`:""}</div></div>`}
+function wireRows(el){el.querySelectorAll("input[data-day]").forEach(cb=>cb.onchange=()=>{setDone(P.days[+cb.dataset.day],cb.checked);renderAll()})}
+
+function renderPlan(){
+ $("#legend").innerHTML=Object.keys(STREAMS).filter(k=>k!=="apoc"||ST.apoc).filter(k=>k!=="extra"||ST.extra).map(k=>`<span><i class="s-${k}"></i>${STREAMS[k]}</span>`).join("");
+ const open=new Set([...document.querySelectorAll("#units details[open]")].map(d=>d.dataset.u));
+ const byU={};P.days.forEach((d,i)=>{const u=d.items.length?SEG[d.items[0].g].u:null;const key=u||(byU._last||1);byU._last=key;(byU[key]=byU[key]||[]).push(i)});
+ const curU=(()=>{const i=P.days.findIndex(d=>d.date>=TODAY);return i>=0&&P.days[i].items.length?SEG[P.days[i].items[0].g].u:1})();
+ let h="";for(let u=1;u<=11;u++){const idx=byU[u]||[];if(!idx.length)continue;const w={};P.items.filter(it=>SEG[it.g].u===u).forEach(it=>w[it.stream]=(w[it.stream]||0)+it.w);const tot=Object.values(w).reduce((a,b)=>a+b,0);const dn=idx.filter(i=>dayDone(P.days[i])).length;
+  const isOpen=open.size?open.has(String(u)):u===curU;
+  h+=`<details class="unit" data-u="${u}" ${isOpen?"open":""}><summary><div class="sumrow"><span class="t">Unit ${u}: ${UNITS[u]}</span><span class="m">${fmt(P.days[idx[0]].date,{month:"short",day:"numeric",year:"numeric"})} – ${fmt(P.days[idx[idx.length-1]].date,{month:"short",day:"numeric",year:"numeric"})}</span></div><div class="mix" aria-hidden="true">${Object.keys(STREAMS).filter(k=>w[k]).map(k=>`<i class="s-${k}" style="width:${w[k]/tot*100}%"></i>`).join("")}</div><div class="sumrow"><span class="m">${Math.round(tot)} chapters · ${idx.length} reading days</span><span class="m">${dn} of ${idx.length} done</span></div></summary><div class="body" data-body="${u}"></div></details>`}
+ $("#units").innerHTML=h;
+ const fill=det=>{const b=det.querySelector(".body");if(b.dataset.filled)return;b.dataset.filled=1;b.innerHTML=(byU[det.dataset.u]||[]).map(i=>row(P.days[i],i)).join("");wireRows(b)};
+ document.querySelectorAll("#units details").forEach(det=>{if(det.open)fill(det);det.addEventListener("toggle",()=>{if(det.open)fill(det)})});
+}
+
+function renderParallel(){
+ const OW=[[-597,"Ezekiel taken to Babylon"],[-586,"Jerusalem falls"],[-538,"Cyrus lets the Jews return"],[-516,"Second Temple finished"],[-480,"Esther"],[-445,"Nehemiah rebuilds the walls"],[-430,"Malachi"],[-332,"Alexander the Great"],[-250,"Septuagint"],[-167,"Maccabean revolt"],[-63,"Rome takes Jerusalem"],[-37,"Herod the Great"],[-5,"Jesus born"],[30,"Crucifixion (c. 30–33)"],[50,"Paul's letters"],[70,"Temple destroyed"],[95,"Revelation"],[135,"Bar Kokhba revolt"],[200,"Mishnah"],[313,"Constantine"],[325,"Nicaea"],[410,"Rome sacked"]];
+ const NW=[[-600,"Lehi leaves Jerusalem"],[-589,"Arrival in promised land"],[-586,"Mulek escapes"],[-570,"Nephi's temple"],[-544,"Jacob"],[-420,"Enos"],[-361,"Jarom ends"],[-200,"Zeniff's colony"],[-147,"Waters of Mormon"],[-124,"King Benjamin"],[-91,"Reign of the judges"],[-74,"Captain Moroni's wars"],[-6,"Samuel the Lamanite"],[1,"Sign of Christ's birth"],[34,"Christ visits the Nephites"],[36,"Two centuries of peace"],[201,"Pride returns"],[321,"Mormon gets the record"],[385,"Cumorah"],[421,"Moroni's last words"]];
+ const x=y=>40+(y+620)*1;const AX=165;let s="";
+ s+=`<line x1="${x(-620)}" y1="${AX}" x2="${x(440)}" y2="${AX}" stroke="var(--ink)" stroke-width="1.5"/>`;
+ for(let y=-600;y<=400;y+=100){s+=`<line x1="${x(y)}" y1="${AX-4}" x2="${x(y)}" y2="${AX+4}" stroke="var(--ink)"/><text x="${x(y)}" y="${AX+18}" text-anchor="middle" font-size="10" fill="var(--muted)">${y<0?(-y)+" BC":y===0?"BC | AD":"AD "+y}</text>`}
+ s+=`<text x="8" y="22" font-size="11" fill="var(--tek)" font-weight="600">OLD WORLD</text><text x="8" y="${AX+158}" font-size="11" fill="var(--ok)" font-weight="600">NEW WORLD</text>`;
+ const place=(ev,up)=>{const rows=[];ev.forEach(([y,l])=>{const px=x(y),wd=l.length*6.3+8;let r=rows.findIndex(e=>e<px-4);if(r<0){r=rows.length<5?rows.length:rows.indexOf(Math.min(...rows))}rows[r]=px+wd;const ly=up?AX-22-r*18:AX+52+r*18;const dotY=up?AX-6:AX+6;
+  s+=`<line x1="${px}" y1="${dotY}" x2="${px}" y2="${up?ly+4:ly-11}" stroke="var(--line)"/><circle cx="${px}" cy="${dotY}" r="3.5" fill="${up?"var(--tek)":"var(--ok)"}"/><text x="${px+3}" y="${ly}" font-size="11" fill="var(--ink)">${l}</text>`})};
+ place(OW,true);place(NW,false);$("#tl").innerHTML=s;
+ const pairs=SEG.map((g,i)=>({g,i})).filter(o=>o.g.pair&&(!o.g.parts.every(p=>p[3]&&p[3].ether)||ST.ether));
+ $("#pairs").innerHTML=pairs.map(({g,i})=>{const its=P.items.filter(it=>it.g===i);const txt=groups(its).map(x=>x.text).join(" · ");const di=firstDayOfSeg[i];return `<div class="pr"><div class="era">${g.era||g.era2||""}<br>Unit ${g.u}</div><div><h3>${g.t}</h3>${g.note?`<p>${g.note}</p>`:""}<p class="refs">${txt}${di!=null?" · day "+(di+1)+", "+fmt(P.days[di].date,{month:"short",day:"numeric",year:"numeric"}):""}</p></div></div>`}).join("");
+}
+
+function renderSettings(){$("#setStart").value=ST.start;$("#setLen").value=String(ST.len);if(!$("#setLen").value){const o=document.createElement("option");o.value=String(ST.len);o.textContent=`${ST.len} days (rescheduled)`;$("#setLen").appendChild(o);$("#setLen").value=String(ST.len)}$("#setDays").value=String(ST.days);$("#setApoc").checked=ST.apoc;$("#setEther").checked=ST.ether;$("#setExtra").checked=ST.extra}
+[["#setStart","start",v=>v||TODAY],["#setLen","len",Number],["#setDays","days",Number]].forEach(([sel,key,f])=>$(sel).addEventListener("change",e=>{ST[key]=f(e.target.value);store.set("rpSet",ST);rebuild()}));
+[["#setApoc","apoc"],["#setEther","ether"],["#setExtra","extra"]].forEach(([sel,key])=>$(sel).addEventListener("change",e=>{ST[key]=e.target.checked;store.set("rpSet",ST);rebuild()}));
+function resetAsk(){$("#resetArea").innerHTML=`<div class="confirm"><span>Clear every checkmark and reset the schedule?</span><button class="btn" id="rsetYes">Clear progress</button><button class="linkish" id="rsetNo">Cancel</button></div>`;$("#rsetNo").onclick=()=>{$("#resetArea").innerHTML=`<button class="linkish" id="resetBtn">Clear all progress</button>`;$("#resetBtn").onclick=resetAsk};$("#rsetYes").onclick=()=>{DONE={};store.set("rpDone",DONE);ST=Object.assign(ST,{excl:[],start:TODAY,len:730});store.set("rpSet",ST);$("#resetArea").innerHTML=`<button class="linkish" id="resetBtn">Clear all progress</button>`;$("#resetBtn").onclick=resetAsk;rebuild()}}
+$("#resetBtn").onclick=resetAsk;
+
+function renderAll(){renderSettings();renderToday();renderPlan();renderParallel()}
+const V=["today","plan","parallel"];function show(){let h=(location.hash||"#today").slice(1);if(!V.includes(h))h="today";V.forEach(v=>$("#"+v).hidden=v!==h);document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===h));window.scrollTo(0,0)}
+window.addEventListener("hashchange",show);renderAll();show();
+</script>
+
+<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^='http']");if(a){a.target="_blank";a.rel="noopener"}},true);try{parent.postMessage({sl:"page",p:location.pathname.split("/").pop().replace(/\.html$/,"")},"*")}catch(e){}</script></body></html>
