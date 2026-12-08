@@ -603,7 +603,7 @@ addEventListener('keydown',e=>{if(!S||$('study').hidden||/INPUT|TEXTAREA|SELECT/
 /* ---------- journal ---------- */
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 let J=store.get('sl-journal',null)||(window.JOURNAL_SEED||[]).filter(s=>!store.get('sl-jdel',[]).includes(s.id)).map(x=>({...x}));const PUBLIC=!!window.ARTICLES_PUBLIC;if(PUBLIC)document.documentElement.classList.add('public');
-const SEED=window.JOURNAL_SEED||[];const fresh=x=>{const s=SEED.find(y=>y.id===x.id);return s&&!(x.rev>=4)?{...s}:x};
+const SEED=window.JOURNAL_SEED||[];const fresh=x=>{const s=SEED.find(y=>y.id===x.id);return s&&!(x.rev>=6)?{...s}:x};
 if(PUBLIC)J=SEED.map(x=>({...x}));
 J=J.filter(x=>!['reading','idea','Reading','Idea'].includes(x.kind)&&!(/^imp/.test(x.id)&&!SEED.some(y=>y.id===x.id))).map(fresh);let mode='local',db=null,editing=null,lastDel=null;
 const jstat=m=>$('jstat').textContent=m;
@@ -636,7 +636,7 @@ $('jq').addEventListener('input',renderJ);$('jfk').addEventListener('change',ren
 function md(){sortJ();return '# Scripture articles\n\n'+J.map(x=>`## ${x.title}\n_${x.date||''}${x.unit?' · '+x.unit:''}${x.lesson?' · '+x.lesson:''} · ${x.kind}_\n\n${x.body}\n`).join('\n')}
 $('jcopy').onclick=async()=>{try{await navigator.clipboard.writeText(md());$('jcount').textContent='Copied all entries as Markdown.'}catch(_){$('jcount').textContent='Copying is blocked in this view.'}};
 $('jexp').onclick=()=>saveFile('scripture-articles-backup-'+today()+'.json',JSON.stringify(J.map(x=>{const y={...x};delete y.local;return y}),null,1),$('jcount'));
-$('jimp').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const arr=JSON.parse(await f.text());if(!Array.isArray(arr))throw 0;let n=0;for(const r of arr){if(!r||typeof r.id!=='string'||typeof r.title!=='string'||typeof r.body!=='string')continue;const x={id:r.id,title:r.title,body:r.body,date:String(r.date||''),kind:String(r.kind||'Opinion'),unit:String(r.unit||''),lesson:String(r.lesson||''),status:r.status==='Settled conclusion'?'Settled conclusion':'Working position',created:String(r.created||new Date().toISOString()),rev:4};const i=J.findIndex(y=>y.id===x.id);if(i>=0)J[i]=x;else J.push(x);await putJ(x);n++}renderJ();$('jcount').textContent=`Restored ${n} entries.`}catch(_){$('jcount').textContent='That file is not an articles backup.'}e.target.value=''};
+$('jimp').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const arr=JSON.parse(await f.text());if(!Array.isArray(arr))throw 0;let n=0;for(const r of arr){if(!r||typeof r.id!=='string'||typeof r.title!=='string'||typeof r.body!=='string')continue;const x={id:r.id,title:r.title,body:r.body,date:String(r.date||''),kind:String(r.kind||'Opinion'),unit:String(r.unit||''),lesson:String(r.lesson||''),status:r.status==='Settled conclusion'?'Settled conclusion':'Working position',created:String(r.created||new Date().toISOString()),rev:6};const i=J.findIndex(y=>y.id===x.id);if(i>=0)J[i]=x;else J.push(x);await putJ(x);n++}renderJ();$('jcount').textContent=`Restored ${n} entries.`}catch(_){$('jcount').textContent='That file is not an articles backup.'}e.target.value=''};
 $('jdl').onclick=()=>saveFile('scripture-articles-'+today()+'.md',md(),$('jcount'));
 resetForm();renderJ();
 if(!PUBLIC)(async()=>{const timer=new Promise(r=>setTimeout(()=>r('t'),10000));const d=await Promise.race([capP('db'),timer]);
