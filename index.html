@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Scripture &amp; Languages</title>
-<meta name="claude:search" content="A study website that holds a full self-study scripture course and Biblical Hebrew, Aramaic and Greek study in one place. It has a paired start-here path, the course units, atlas, reading plan and review pages inside the site, a visual Hebrew grammar reference, flashcard decks per chapter with Anki export, a personal study journal, verse readers and a roadmap. Styled like a blue-ink study codex.">
+<meta name="claude:search" content="A study website that holds a full self-study scripture course and Biblical Hebrew, Aramaic and Greek study in one place. It has a paired start-here path, the course units, atlas, reading plan and review pages inside the site, a visual Hebrew grammar reference, flashcard decks per chapter with Anki export, personal articles, verse readers and a roadmap. Styled like a blue-ink study codex.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@400;600&family=Alegreya:ital,wght@0,500;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&display=swap">
@@ -44,7 +44,7 @@ button{font:inherit;color:inherit}
 .tabs a[aria-current=page]{background:var(--blue);color:var(--bg)}
 </style>
 <nav class="top" aria-label="Sections"><div class="tabs" id="tabs">
-<a href="#home">Home</a><a href="#start">Start here</a><a href="#course">Scripture course</a><a href="#journal">Journal</a><a href="#grammar">Hebrew grammar</a><a href="#flashcards">Flashcards</a><a href="#verses">Verses</a><a href="#deep-dives">Deep dives</a><a href="#roadmap">Roadmap</a>
+<a href="#home">Home</a><a href="#start">Start here</a><a href="#course">Scripture course</a><a href="#articles">Articles</a><a href="#grammar">Hebrew grammar</a><a href="#flashcards">Flashcards</a><a href="#verses">Verses</a><a href="#deep-dives">Deep dives</a><a href="#roadmap">Roadmap</a>
 </div></nav>
 
 <!-- HOME -->
@@ -82,7 +82,7 @@ button{font:inherit;color:inherit}
     <a class="tile" href="#roadmap"><span class="h">דֶּרֶךְ</span><b>Roadmap</b><span class="d">Check off Hebrew phases A–E, Aramaic and Greek.</span></a>
     <a class="tile" href="#course"><span class="h">תּוֹרָה</span><b>Scripture course</b><span class="d">Units 0 and 1, atlas, reading plan, Law Ledger, Common Ground and review, all inside this site.</span></a>
     <a class="tile" href="#flashcards"><span class="h">זִכָּרוֹן</span><b>Flashcards</b><span class="d">A deck for every chapter and unit, each ready to download for Anki.</span></a>
-    <a class="tile" href="#journal"><span class="h">יוֹמָן</span><b>Journal</b><span class="d">Your thoughts, questions and article drafts as you go through the course.</span></a>
+    <a class="tile" href="#articles"><span class="h">מַאֲמָר</span><b>Articles</b><span class="d">Conclusions on the scriptures and the questions they raise.</span></a>
   </div>
 </section>
 
@@ -118,9 +118,9 @@ textarea{width:100%;min-height:96px;font:16px/1.5 var(--ui);color:var(--ink);bac
     <div class="letters" id="s1letters"></div>
     <div class="drill"><span class="big heb" id="dl">א</span><div class="opts" id="dopts"></div><p class="small muted" id="dscore">Pick the letter's name.</p></div>
     <div class="note"><b>Where they meet:</b> <span class="heb">תּוֹרָה</span> <i>Torah</i>, toh-RAH. From a root meaning to aim or point, so it means <b>instruction</b> more than "law." You can already read its <span class="heb">ו</span> and <span class="heb">ה</span>; <span class="heb">ת</span> and <span class="heb">ר</span> come in Session 2.</div>
-    <p style="margin-top:14px"><b>Journal:</b> What surprised you? What do you want to look into further?</p>
-    <textarea id="j1" aria-label="Session 1 journal" placeholder="Jot it here, then save it to your journal"></textarea>
-    <div class="tools" style="margin-top:8px"><button class="btn pri" type="button" id="j1save">Save to journal</button><span class="small muted" id="j1msg"></span></div>
+    <p style="margin-top:14px" class="priv"><b>Notes for an article:</b> What surprised you? What do you want to look into further?</p>
+    <textarea class="priv" id="j1" aria-label="Session 1 journal" placeholder="Jot it here, then save it as an article draft"></textarea>
+    <div class="tools priv" style="margin-top:8px"><button class="btn pri" type="button" id="j1save">Save as draft</button><span class="small muted" id="j1msg"></span></div>
   </div>
 
   <div class="card sess"><h3>The path</h3><p class="small muted">Check off each session as you finish. Saved in this browser.</p><div class="meter"><i id="sbar"></i></div><div class="small muted" id="stxt"></div><div id="sessions"></div></div>
@@ -366,25 +366,26 @@ input,select{font:16px var(--ui);color:var(--ink);background:var(--bg);border:1p
 .jent .b.clip{max-height:9.5em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 60%,transparent)}
 .jent .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .kind{display:inline-block;border-radius:999px;padding:1px 9px;background:var(--blue-soft);color:var(--blue);font-weight:700;font-size:12px;margin-right:6px}
+.public .priv{display:none!important}:root:not(.public) .pubonly{display:none}
 .kind.Question{background:var(--red-soft);color:var(--red)}.kind.wk{background:transparent;border:1px solid var(--line);color:var(--muted)}.kind.set{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
 .undo{position:sticky;bottom:12px;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between}
 .undo button{background:none;border:1px solid var(--bg);color:var(--bg);border-radius:8px;padding:6px 10px;min-height:36px;cursor:pointer}
 </style>
-<section data-view="journal" class="wrap" hidden>
-  <div class="vhead"><h2>Journal</h2><p class="muted">Your own thoughts and opinions on the scriptures and the topics they raise, as you go through the course. Your earlier entries are here, cleaned up. Mark an entry settled once it's your final conclusion.</p><p class="small" id="jstat">Loading your journal…</p></div>
-  <div class="card"><h3 id="jformh">New entry</h3>
+<section data-view="articles" class="wrap" hidden>
+  <div class="vhead"><h2>Articles</h2><p class="muted"><span class="priv">Your own thoughts and opinions on the scriptures and the topics they raise. Draft them here as you go through the course; only articles marked final are published to your public site.</span><span class="pubonly">Conclusions on the scriptures and the questions they raise, written while working through the course.</span></p><p class="small priv" id="jstat">Loading your articles…</p></div>
+  <div class="card priv"><h3 id="jformh">New article</h3>
     <form class="jform" id="jform" autocomplete="off">
       <label class="full">Title<input id="jtitle" required placeholder="e.g. Who decided what counts as scripture?"></label>
       <label>Date<input type="date" id="jdate" required></label>
       <label>Kind<select id="jkind"><option>Impression</option><option>Opinion</option><option>Question</option><option>Article</option></select></label>
       <label>Unit<select id="junit"><option>Unit 0</option><option>Unit 1</option><option>Unit 2</option><option>Unit 3</option><option>Languages</option><option>General</option></select></label>
-      <label>Status<select id="jstatus"><option>Working position</option><option>Settled conclusion</option></select></label>
+      <label>Status<select id="jstatus"><option value="Working position">Draft</option><option value="Settled conclusion">Final, ready to publish</option></select></label>
       <label>Lesson or passage<input id="jlesson" placeholder="e.g. 0.1 The library · Luke 24:44"></label>
       <label class="full">What you're thinking<textarea id="jbody" required placeholder="Write in your own words: what struck you in the passage, what you think it means, what you doubt, and the strongest view on the other side."></textarea></label>
-      <div class="full tools"><button class="btn pri" type="submit" id="jsave">Save entry</button><button class="btn" type="button" id="jcancel" hidden>Cancel edit</button><span class="small muted" id="jdraft"></span></div>
+      <div class="full tools"><button class="btn pri" type="submit" id="jsave">Save article</button><button class="btn" type="button" id="jcancel" hidden>Cancel edit</button><span class="small muted" id="jdraft"></span></div>
     </form>
   </div>
-  <div class="tools" style="margin:6px 0"><input type="search" id="jq" placeholder="Search your journal" aria-label="Search your journal" style="flex:1 1 200px"><select id="jfk" aria-label="Filter by kind"><option value="">All kinds</option><option>Impression</option><option>Opinion</option><option>Question</option><option>Article</option><option value="settled">Settled conclusions</option><option value="working">Working positions</option></select><button class="btn" type="button" id="jcopy">Copy all as Markdown</button><button class="btn" type="button" id="jdl" hidden>Download .md</button><button class="btn" type="button" id="jexp">Back up (.json)</button><label class="btn" style="display:inline-flex;align-items:center">Restore backup<input type="file" id="jimp" accept=".json,application/json" hidden></label></div>
+  <div class="tools" style="margin:6px 0"><input type="search" id="jq" placeholder="Search articles" aria-label="Search articles" style="flex:1 1 200px"><select id="jfk" aria-label="Filter by kind"><option value="">All kinds</option><option>Impression</option><option>Opinion</option><option>Question</option><option>Article</option><option value="settled">Final</option><option value="working">Drafts</option></select><button class="btn priv" type="button" id="jcopy">Copy all as Markdown</button><button class="btn priv" type="button" id="jdl" hidden>Download .md</button><button class="btn priv" type="button" id="jexp">Back up (.json)</button><label class="btn priv" style="display:inline-flex;align-items:center">Restore backup<input type="file" id="jimp" accept=".json,application/json" hidden></label></div>
   <p class="small muted" id="jcount"></p>
   <div id="jlist"></div>
   <div class="undo" id="jundo" hidden><span id="jundomsg">Entry deleted.</span><button type="button" id="jundob">Undo</button></div>
@@ -420,7 +421,7 @@ input,select{font:16px var(--ui);color:var(--ink);background:var(--bg);border:1p
 </section>
 </main>
 
-<footer class="wrap muted small" style="padding:20px 16px 40px;text-align:center">Your scripture course, language lessons, flashcards and journal in one place · <span class="heb">כָּל הַכָּבוֹד</span></footer>
+<footer class="wrap muted small" style="padding:20px 16px 40px;text-align:center">Your scripture course, language lessons, flashcards and articles in one place · <span class="heb">כָּל הַכָּבוֹד</span></footer>
 
 <script>
 {
@@ -429,7 +430,7 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v)
 
 /* routing */
 const views=[...document.querySelectorAll('[data-view]')];
-function route(){const h=location.hash.slice(1);const cp=h.startsWith('course-')?h.slice(7):null;const name=cp?'course':views.some(v=>v.dataset.view===h)?h:'home';
+function route(){const h=location.hash.slice(1);if(h==='journal'){location.replace('#articles');return}const cp=h.startsWith('course-')?h.slice(7):null;const name=cp?'course':views.some(v=>v.dataset.view===h)?h:'home';
   if(name==='course')openCourse(cp||curPage||'course-home');
   views.forEach(v=>v.hidden=v.dataset.view!==name);
   document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -601,17 +602,19 @@ addEventListener('keydown',e=>{if(!S||$('study').hidden||/INPUT|TEXTAREA|SELECT/
 
 /* ---------- journal ---------- */
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-let J=store.get('sl-journal',null)||(window.JOURNAL_SEED||[]).filter(s=>!store.get('sl-jdel',[]).includes(s.id)).map(x=>({...x}));const SEED=window.JOURNAL_SEED||[];const fresh=x=>{const s=SEED.find(y=>y.id===x.id);return s&&!(x.rev>=2)?{...s}:x};
+let J=store.get('sl-journal',null)||(window.JOURNAL_SEED||[]).filter(s=>!store.get('sl-jdel',[]).includes(s.id)).map(x=>({...x}));const PUBLIC=!!window.ARTICLES_PUBLIC;if(PUBLIC)document.documentElement.classList.add('public');
+const SEED=window.JOURNAL_SEED||[];const fresh=x=>{const s=SEED.find(y=>y.id===x.id);return s&&!(x.rev>=2)?{...s}:x};
+if(PUBLIC)J=SEED.map(x=>({...x}));
 J=J.filter(x=>!['reading','idea','Reading','Idea'].includes(x.kind)&&!(/^imp/.test(x.id)&&!SEED.some(y=>y.id===x.id))).map(fresh);let mode='local',db=null,editing=null,lastDel=null;
 const jstat=m=>$('jstat').textContent=m;
 jstat('Saved in this browser for now. Connecting to your account…');
 function sortJ(){J.sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||'').localeCompare(a.created||''))}
 function cacheJ(){store.set('sl-journal',J)}
-function renderJ(){sortJ();const q=$('jq').value.trim().toLowerCase(),fk=$('jfk').value;
+function renderJ(){sortJ();if(PUBLIC)J=J.filter(x=>x.status==='Settled conclusion');const q=$('jq').value.trim().toLowerCase(),fk=$('jfk').value;
   const list=J.filter(x=>(!fk||(fk==='settled'?x.status==='Settled conclusion':fk==='working'?x.status!=='Settled conclusion':x.kind===fk))&&(!q||(x.title+' '+x.body+' '+(x.lesson||'')+' '+(x.unit||'')).toLowerCase().includes(q)));
-  $('jcount').textContent=`${list.length} of ${J.length} entries`;
-  $('jlist').innerHTML=list.length?list.map(x=>{const long=(x.body||'').length>420;const kd=x.kind==='entry'?'Study Journal':x.kind==='question'?'Open questions':x.kind==='idea'?'Ideas':x.kind==='reading'?'Reading':x.kind;
-    return `<article class="jent" data-id="${esc(x.id)}"><div class="meta"><span class="kind ${esc(x.kind)}">${esc(kd)}</span><span class="kind ${x.status==='Settled conclusion'?'set':'wk'}">${x.status==='Settled conclusion'?'Settled':'Working position'}</span>${esc(x.date||'')}${x.unit?' · '+esc(x.unit):''}${x.lesson?' · '+esc(x.lesson):''}</div><h4>${esc(x.title)}</h4><div class="b${long?' clip':''}">${esc(x.body)}</div><div class="row">${long?'<button class="btn" type="button" data-a="more">Read all</button>':''}<button class="btn" type="button" data-a="edit">Edit</button><button class="btn" type="button" data-a="del">Delete</button></div></article>`}).join(''):'<p class="muted">No entries match. Write your first impression above.</p>'}
+  $('jcount').textContent=PUBLIC?`${list.length} published`:`${list.length} of ${J.length} articles · ${J.filter(x=>x.status==='Settled conclusion').length} final`;
+  $('jlist').innerHTML=list.length?list.map(x=>{const long=(x.body||'').length>420;const kd=x.kind==='entry'?'Article':x.kind==='question'?'Open questions':x.kind==='idea'?'Ideas':x.kind==='reading'?'Reading':x.kind;
+    return `<article class="jent" data-id="${esc(x.id)}"><div class="meta"><span class="kind ${esc(x.kind)}">${esc(kd)}</span><span class="kind ${x.status==='Settled conclusion'?'set':'wk'}">${x.status==='Settled conclusion'?'Final':'Draft'}</span>${esc(x.date||'')}${x.unit?' · '+esc(x.unit):''}${x.lesson?' · '+esc(x.lesson):''}</div><h4>${esc(x.title)}</h4><div class="b${long?' clip':''}">${esc(x.body)}</div><div class="row">${long?'<button class="btn" type="button" data-a="more">Read all</button>':''}<button class="btn priv" type="button" data-a="edit">Edit</button><button class="btn priv" type="button" data-a="del">Delete</button></div></article>`}).join(''):'<p class="muted">'+(PUBLIC?'No articles published yet.':'No articles match. Start a draft above.')+'</p>'}
 async function putJ(x){x.updated=new Date().toISOString();if(mode==='db'){try{await db.doc('journal/'+x.id).set({...x});delete x.local}catch(err){x.local=1;jstat('Could not save to your account just now; kept in this browser and will retry.')}}else x.local=1;cacheJ()}
 async function delJ(x){if(mode==='db'){try{await db.doc('journal/'+x.id).set({id:x.id,deleted:true,updated:new Date().toISOString()})}catch(err){}}else{const t=store.get('sl-jdel',[]);t.push(x.id);store.set('sl-jdel',t)}cacheJ()}
 function resetForm(){editing=null;$('jform').reset();$('jdate').value=today();$('jformh').textContent='New entry';$('jsave').textContent='Save entry';$('jcancel').hidden=true;
@@ -630,13 +633,13 @@ $('jlist').addEventListener('click',async e=>{const b=e.target.closest('button')
   if(b.dataset.a==='del'){J=J.filter(y=>y.id!==id);lastDel=x;renderJ();$('jundomsg').textContent=`Deleted "${x.title.slice(0,40)}".`;$('jundo').hidden=false;await delJ(x)}});
 $('jundob').onclick=async()=>{if(!lastDel)return;J.push(lastDel);const x=lastDel;lastDel=null;$('jundo').hidden=true;renderJ();await putJ(x)};
 $('jq').addEventListener('input',renderJ);$('jfk').addEventListener('change',renderJ);
-function md(){sortJ();return '# Scripture study journal\n\n'+J.map(x=>`## ${x.title}\n_${x.date||''}${x.unit?' · '+x.unit:''}${x.lesson?' · '+x.lesson:''} · ${x.kind}_\n\n${x.body}\n`).join('\n')}
+function md(){sortJ();return '# Scripture articles\n\n'+J.map(x=>`## ${x.title}\n_${x.date||''}${x.unit?' · '+x.unit:''}${x.lesson?' · '+x.lesson:''} · ${x.kind}_\n\n${x.body}\n`).join('\n')}
 $('jcopy').onclick=async()=>{try{await navigator.clipboard.writeText(md());$('jcount').textContent='Copied all entries as Markdown.'}catch(_){$('jcount').textContent='Copying is blocked in this view.'}};
-$('jexp').onclick=()=>saveFile('scripture-journal-backup-'+today()+'.json',JSON.stringify(J.map(x=>{const y={...x};delete y.local;return y}),null,1),$('jcount'));
-$('jimp').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const arr=JSON.parse(await f.text());if(!Array.isArray(arr))throw 0;let n=0;for(const r of arr){if(!r||typeof r.id!=='string'||typeof r.title!=='string'||typeof r.body!=='string')continue;const x={id:r.id,title:r.title,body:r.body,date:String(r.date||''),kind:String(r.kind||'Opinion'),unit:String(r.unit||''),lesson:String(r.lesson||''),status:r.status==='Settled conclusion'?'Settled conclusion':'Working position',created:String(r.created||new Date().toISOString()),rev:2};const i=J.findIndex(y=>y.id===x.id);if(i>=0)J[i]=x;else J.push(x);await putJ(x);n++}renderJ();$('jcount').textContent=`Restored ${n} entries.`}catch(_){$('jcount').textContent='That file is not a journal backup.'}e.target.value=''};
-$('jdl').onclick=()=>saveFile('scripture-journal-'+today()+'.md',md(),$('jcount'));
+$('jexp').onclick=()=>saveFile('scripture-articles-backup-'+today()+'.json',JSON.stringify(J.map(x=>{const y={...x};delete y.local;return y}),null,1),$('jcount'));
+$('jimp').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const arr=JSON.parse(await f.text());if(!Array.isArray(arr))throw 0;let n=0;for(const r of arr){if(!r||typeof r.id!=='string'||typeof r.title!=='string'||typeof r.body!=='string')continue;const x={id:r.id,title:r.title,body:r.body,date:String(r.date||''),kind:String(r.kind||'Opinion'),unit:String(r.unit||''),lesson:String(r.lesson||''),status:r.status==='Settled conclusion'?'Settled conclusion':'Working position',created:String(r.created||new Date().toISOString()),rev:2};const i=J.findIndex(y=>y.id===x.id);if(i>=0)J[i]=x;else J.push(x);await putJ(x);n++}renderJ();$('jcount').textContent=`Restored ${n} entries.`}catch(_){$('jcount').textContent='That file is not an articles backup.'}e.target.value=''};
+$('jdl').onclick=()=>saveFile('scripture-articles-'+today()+'.md',md(),$('jcount'));
 resetForm();renderJ();
-(async()=>{const timer=new Promise(r=>setTimeout(()=>r('t'),10000));const d=await Promise.race([capP('db'),timer]);
+if(!PUBLIC)(async()=>{const timer=new Promise(r=>setTimeout(()=>r('t'),10000));const d=await Promise.race([capP('db'),timer]);
   if(!d||d==='t'){jstat(d==='t'?'Could not reach your account storage; entries are saved in this browser.':'Saved in this browser only (account storage is not available in this view).');return}
   try{const snap=await Promise.race([d.collection('journal').get(),timer]);if(snap==='t')throw new Error('timeout');
     db=d;mode='db';const all=snap.docs.map(s=>({...s.data()}));const ids=new Set(all.map(r=>r.id));const remote=all.filter(r=>!r.deleted&&!['reading','idea','Reading','Idea'].includes(r.kind)&&!(/^imp/.test(r.id)&&!SEED.some(y=>y.id===r.id))).map(fresh);const pending=J.filter(x=>x.local&&!ids.has(x.id));
@@ -647,7 +650,7 @@ resetForm();renderJ();
 /* session 1 journal handoff */
 $('j1save').onclick=async()=>{const body=$('j1').value.trim();if(!body){$('j1msg').textContent='Write something first.';return}
   const x={id:'j'+Date.now().toString(36),created:new Date().toISOString(),title:'Session 1: The library',date:today(),kind:'Impression',unit:'Unit 0',lesson:'0.1 The library · BBH 1',status:'Working position',body};
-  J.push(x);renderJ();await putJ(x);renderJ();$('j1').value='';store.set('sl-j1','');$('j1msg').innerHTML='Saved. <a href="#journal">Open your journal</a>.'};
+  J.push(x);renderJ();await putJ(x);renderJ();$('j1').value='';store.set('sl-j1','');$('j1msg').innerHTML='Saved as a draft. <a href="#articles">Open Articles</a>.'};
 
 route();
 }
