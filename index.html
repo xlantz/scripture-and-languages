@@ -33,6 +33,7 @@ button{font:inherit;color:inherit}
 </style>
 <script src="decks.js"></script>
 <script src="journal-seed.js"></script>
+<script src="progress.js"></script>
 </head>
 <body>
 
@@ -343,6 +344,7 @@ summary{cursor:pointer;font-weight:700;min-height:32px}
 <section data-view="roadmap" class="wrap" hidden>
   <nav class="subnav" aria-label="Languages"><a href="#grammar">Hebrew grammar</a><a href="#verses">Verses</a><a href="#roadmap">Roadmap</a></nav>
   <div class="vhead"><h2>Roadmap</h2><p class="muted">Hebrew first, then Aramaic, then Greek. Restarted from zero on 8 Dec 2026; the first pass reached chapter 12. Check-offs save in this browser.</p></div>
+  <p class="small muted pubonly" id="pubprog"></p>
   <div id="roadmap"></div>
   <div class="card"><h3>How your books fit</h3><table class="stack"><thead><tr><th>Book</th><th>Role</th></tr></thead><tbody><tr><td><i>Basics of Biblical Hebrew</i> (Pratico &amp; Van Pelt) + workbook</td><td>Main course; workbook after each lesson</td></tr><tr><td><i>Learning Biblical Hebrew</i> (Kutz &amp; Josberger) + workbook</td><td>Second explanation and extra practice</td></tr><tr><td><i>The First Hebrew Primer</i></td><td>Easy story-based reading alongside each phase</td></tr><tr><td>Frequency vocabulary companion</td><td>Daily vocab, fed into the flashcards</td></tr><tr><td><i>Basics of Biblical Aramaic</i> (Van Pelt)</td><td>About 270 verses: Daniel, Ezra, Jeremiah 10:11</td></tr><tr><td><i>Basics of Biblical Greek</i> (Mounce)</td><td>New Testament and Septuagint</td></tr></tbody></table><p class="small muted" style="margin-top:8px">Threads across all three: Jewish culture and thinking, the names and titles of God, and the divine council.</p></div>
 </section>
@@ -376,7 +378,8 @@ input,select{font:16px var(--ui);color:var(--ink);background:var(--bg);border:1p
 .jent .b.clip{max-height:9.5em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 60%,transparent)}
 .jent .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .kind{display:inline-block;border-radius:999px;padding:1px 9px;background:var(--blue-soft);color:var(--blue);font-weight:700;font-size:12px;margin-right:6px}
-.public .priv{display:none!important}:root:not(.public) .pubonly{display:none}
+.public .priv{display:none!important}
+.public .ck,.public #s1letters{pointer-events:none}.public .ck input{opacity:.8}:root:not(.public) .pubonly{display:none}
 .kind.Question{background:var(--red-soft);color:var(--red)}.kind.wk{background:transparent;border:1px solid var(--line);color:var(--muted)}.kind.set{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
 .undo{position:sticky;bottom:12px;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between}
 .undo button{background:none;border:1px solid var(--bg);color:var(--bg);border-radius:8px;padding:6px 10px;min-height:36px;cursor:pointer}
@@ -437,7 +440,11 @@ input,select{font:16px var(--ui);color:var(--ink);background:var(--bg);border:1p
 <script>
 {
 const $=id=>document.getElementById(id);
-const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const PROG_KEYS=['sl-road2','sl-sess','sl-known','u0done','u1done','rpDone'];
+const IS_PUBLIC=!!window.ARTICLES_PUBLIC;
+/* public site: show the owner's published progress, read-only */
+if(IS_PUBLIC){const P=(window.PUBLIC_PROGRESS&&window.PUBLIC_PROGRESS.data)||{};try{for(const k of PROG_KEYS){if(P[k]!=null)localStorage.setItem(k,JSON.stringify(P[k]));else localStorage.removeItem(k)}}catch(e){}}
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){if(IS_PUBLIC&&PROG_KEYS.includes(k))return;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 /* personal website link: set the address here */
 const MY_SITE='https://xlantz.github.io/';
@@ -615,6 +622,11 @@ $('sdir').onclick=()=>{rev=!rev;$('sdir').textContent=rev?'English → Hebrew':'
 $('sclose').onclick=()=>{$('study').hidden=true;FS=null};
 addEventListener('keydown',e=>{if(!S||$('study').hidden||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
   if(e.key===' '||e.key==='Enter'){e.preventDefault();$('fc').click()}else if(FS.flip&&(e.key==='1'||e.key==='ArrowLeft'))$('fbar').querySelector('[data-r="0"]').click();else if(FS.flip&&(e.key==='2'||e.key==='ArrowRight'))$('fbar').querySelector('[data-r="1"]').click()});
+
+/* ---------- progress portfolio ---------- */
+if(IS_PUBLIC){const pp=window.PUBLIC_PROGRESS;$('pubprog').textContent=pp&&pp.updated?'This is my own progress, updated '+new Date(pp.updated).toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'})+'. It is read-only.':'This is my own progress. It is read-only.'}
+else{let lastSnap='';const snap=()=>{const o={};for(const k of PROG_KEYS){try{const v=localStorage.getItem(k);if(v!=null)o[k]=JSON.parse(v)}catch(e){}}return o};
+  capP('db').then(d=>{if(!d)return;const push=async()=>{const o=snap();const s=JSON.stringify(o);if(s===lastSnap)return;lastSnap=s;try{await d.doc('progress/owner').set({data:o,updated:new Date().toISOString()})}catch(e){lastSnap=''}};push();setInterval(push,20000);addEventListener('pagehide',push)})}
 
 /* ---------- journal ---------- */
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
