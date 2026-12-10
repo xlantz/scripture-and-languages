@@ -45,13 +45,12 @@ button{font:inherit;color:inherit}
 .tabs .brand{font-family:var(--display);font-weight:500;font-size:17px;gap:8px;margin-right:6px;padding-left:4px}
 .tabs .brand .heb{font-size:24px;color:var(--blue);line-height:1}
 @media(max-width:700px){.tabs .brand .bt{display:none}}
-.tabs .ext{margin-left:auto;border:1px solid var(--line)}
 .subnav{display:flex;gap:6px;flex-wrap:wrap;padding:16px 0 0}
 .subnav a{text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:15px;min-height:40px;display:flex;align-items:center}
 .subnav a[aria-current=page]{color:var(--ink);border-color:var(--ink);font-weight:700}
 </style>
 <nav class="top" aria-label="Sections"><div class="tabs" id="tabs">
-<a class="brand" href="#home" aria-label="Scripture and Languages, home"><span class="heb" lang="he">ב</span><span class="bt">Scripture &amp; Languages</span></a><a href="#home" data-g="home">Home</a><a href="#start" data-g="start" class="priv">Start here</a><a href="#course" data-g="course">Course</a><a href="#grammar" data-g="lang">Languages</a><a href="#flashcards" data-g="flashcards">Flashcards</a><a href="#articles" data-g="articles">Articles</a><a class="ext" id="mysite" href="#" target="_blank" rel="noopener" hidden>xlantz.github.io ↗</a>
+<a class="brand" href="#home" aria-label="Scripture and Languages, home"><span class="heb" lang="he">ב</span><span class="bt">Scripture &amp; Languages</span></a><a href="#home" data-g="home">Home</a><a href="#start" data-g="start" class="priv">Start here</a><a href="#course" data-g="course">Course</a><a href="#grammar" data-g="lang">Languages</a><a href="#flashcards" data-g="flashcards">Flashcards</a><a href="#articles" data-g="articles">Articles</a><a id="mysite" href="#" target="_blank" rel="noopener" hidden>Personal site</a>
 </div></nav>
 
 <!-- HOME -->
@@ -442,7 +441,7 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v)
 
 /* personal website link: set the address here */
 const MY_SITE='https://xlantz.github.io/';
-if(/^https:\/\//.test(MY_SITE)){const m=$('mysite');m.href=MY_SITE;m.hidden=false}
+if(/^https:\/\//.test(MY_SITE)){const m=$('mysite');m.href=MY_SITE;m.hidden=false;try{if(window.top===window){m.removeAttribute('target')}}catch(_){}}
 /* routing */
 const views=[...document.querySelectorAll('[data-view]')];
 function route(){const h=location.hash.slice(1);if(h==='journal'){location.replace('#articles');return}const cp=h.startsWith('course-')?h.slice(7):null;const name=cp?'course':views.some(v=>v.dataset.view===h)?h:'home';
