@@ -42,9 +42,16 @@ button{font:inherit;color:inherit}
 .tabs::-webkit-scrollbar{display:none}
 .tabs a{flex:none;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px;padding:10px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center}
 .tabs a[aria-current=page]{background:var(--blue);color:var(--bg)}
+.tabs .brand{font-family:var(--display);font-weight:500;font-size:17px;gap:8px;margin-right:6px;padding-left:4px}
+.tabs .brand .heb{font-size:24px;color:var(--blue);line-height:1}
+@media(max-width:700px){.tabs .brand .bt{display:none}}
+.tabs .ext{margin-left:auto;border:1px solid var(--line)}
+.subnav{display:flex;gap:6px;flex-wrap:wrap;padding:16px 0 0}
+.subnav a{text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:15px;min-height:40px;display:flex;align-items:center}
+.subnav a[aria-current=page]{color:var(--ink);border-color:var(--ink);font-weight:700}
 </style>
 <nav class="top" aria-label="Sections"><div class="tabs" id="tabs">
-<a href="#home">Home</a><a href="#start">Start here</a><a href="#course">Scripture course</a><a href="#articles">Articles</a><a href="#grammar">Hebrew grammar</a><a href="#flashcards">Flashcards</a><a href="#verses">Verses</a><a href="#deep-dives">Deep dives</a><a href="#roadmap">Roadmap</a>
+<a class="brand" href="#home" aria-label="Scripture and Languages, home"><span class="heb" lang="he">ב</span><span class="bt">Scripture &amp; Languages</span></a><a href="#home" data-g="home">Home</a><a href="#start" data-g="start" class="priv">Start here</a><a href="#course" data-g="course">Course</a><a href="#grammar" data-g="lang">Languages</a><a href="#flashcards" data-g="flashcards">Flashcards</a><a href="#articles" data-g="articles">Articles</a><a class="ext" id="mysite" href="#" target="_blank" rel="noopener" hidden>xlantz.github.io ↗</a>
 </div></nav>
 
 <!-- HOME -->
@@ -74,7 +81,7 @@ button{font:inherit;color:inherit}
     <p class="muted small" id="journey-note">Progress comes from your roadmap check-offs.</p>
     <div class="fig"><svg id="journey" role="img" aria-label="Progress through Hebrew, Aramaic and Greek"></svg></div>
   </div>
-  <a class="tile startcta" href="#start"><span class="h">אָלֶף</span><b>Begin again: Session 1</b><span class="d">Both tracks from step one, side by side: "The library" and the first eleven Hebrew letters.</span></a>
+  <a class="tile startcta priv" href="#start"><span class="h">אָלֶף</span><b>Begin again: Session 1</b><span class="d">Both tracks from step one, side by side: "The library" and the first eleven Hebrew letters.</span></a>
   <div class="grid">
     <a class="tile" href="#grammar"><span class="h">דִּקְדּוּק</span><b>Hebrew grammar</b><span class="d">Every lesson so far as a visual reference, BBH 1–12.</span></a>
     <a class="tile" href="#verses"><span class="h">פָּסוּק</span><b>Verses read</b><span class="d">Word-by-word readers for the verses you've translated.</span></a>
@@ -156,6 +163,7 @@ td.h{font-family:var(--heb);font-size:26px;direction:rtl;text-align:right;white-
 .flip td.h{color:var(--red)}
 </style>
 <section data-view="grammar" class="wrap" hidden>
+  <nav class="subnav" aria-label="Languages"><a href="#grammar">Hebrew grammar</a><a href="#verses">Verses</a><a href="#roadmap">Roadmap</a></nav>
   <div class="vhead"><h2>Hebrew grammar</h2><p class="muted">Following <i>Basics of Biblical Hebrew</i> chapter by chapter. Tap a topic to jump.</p></div>
   <div class="chips" id="gchips"></div>
 
@@ -271,6 +279,7 @@ td.h{font-family:var(--heb);font-size:26px;direction:rtl;text-align:right;white-
 .btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer;font-size:15px}
 </style>
 <section data-view="verses" class="wrap" hidden>
+  <nav class="subnav" aria-label="Languages"><a href="#grammar">Hebrew grammar</a><a href="#verses">Verses</a><a href="#roadmap">Roadmap</a></nav>
   <div class="vhead"><h2>Verses read</h2><p class="muted">Tap a word to see its gloss. Try to read the whole verse first.</p>
   <div class="tools"><button class="btn" id="showall" type="button">Show all glosses</button><button class="btn" id="hideall" type="button">Hide all</button></div></div>
   <div id="verselist"></div>
@@ -286,7 +295,8 @@ details{border-top:1px solid var(--line);padding:10px 0}
 summary{cursor:pointer;font-weight:700;min-height:32px}
 </style>
 <section data-view="deep-dives" class="wrap" hidden>
-  <div class="vhead"><h2>Deep dives</h2><p class="muted">Questions you raised along the way, kept for your book and videos.</p></div>
+  <nav class="subnav" aria-label="Articles"><a href="#articles">Articles</a><a href="#deep-dives">Deep dives</a></nav>
+  <div class="vhead"><h2>Deep dives</h2><p class="muted">Questions raised along the way, with the main views set side by side.</p></div>
 
   <div class="card"><h3>Could Elohim mean a council of gods?</h3>
     <p><span class="heb">אֱלֹהִים</span> is plural in form. With a singular verb, as in <span class="heb">בָּרָא אֱלֹהִים</span>, it refers to one God. With plural agreement it can mean "gods." Psalm 82:1 uses it both ways in one line.</p>
@@ -332,6 +342,7 @@ summary{cursor:pointer;font-weight:700;min-height:32px}
 .ck input:checked + span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
 </style>
 <section data-view="roadmap" class="wrap" hidden>
+  <nav class="subnav" aria-label="Languages"><a href="#grammar">Hebrew grammar</a><a href="#verses">Verses</a><a href="#roadmap">Roadmap</a></nav>
   <div class="vhead"><h2>Roadmap</h2><p class="muted">Hebrew first, then Aramaic, then Greek. Restarted from zero on 8 Dec 2026; the first pass reached chapter 12. Check-offs save in this browser.</p></div>
   <div id="roadmap"></div>
   <div class="card"><h3>How your books fit</h3><table class="stack"><thead><tr><th>Book</th><th>Role</th></tr></thead><tbody><tr><td><i>Basics of Biblical Hebrew</i> (Pratico &amp; Van Pelt) + workbook</td><td>Main course; workbook after each lesson</td></tr><tr><td><i>Learning Biblical Hebrew</i> (Kutz &amp; Josberger) + workbook</td><td>Second explanation and extra practice</td></tr><tr><td><i>The First Hebrew Primer</i></td><td>Easy story-based reading alongside each phase</td></tr><tr><td>Frequency vocabulary companion</td><td>Daily vocab, fed into the flashcards</td></tr><tr><td><i>Basics of Biblical Aramaic</i> (Van Pelt)</td><td>About 270 verses: Daniel, Ezra, Jeremiah 10:11</td></tr><tr><td><i>Basics of Biblical Greek</i> (Mounce)</td><td>New Testament and Septuagint</td></tr></tbody></table><p class="small muted" style="margin-top:8px">Threads across all three: Jewish culture and thinking, the names and titles of God, and the divine council.</p></div>
@@ -372,6 +383,7 @@ input,select{font:16px var(--ui);color:var(--ink);background:var(--bg);border:1p
 .undo button{background:none;border:1px solid var(--bg);color:var(--bg);border-radius:8px;padding:6px 10px;min-height:36px;cursor:pointer}
 </style>
 <section data-view="articles" class="wrap" hidden>
+  <nav class="subnav" aria-label="Articles"><a href="#articles">Articles</a><a href="#deep-dives">Deep dives</a></nav>
   <div class="vhead"><h2>Articles</h2><p class="muted"><span class="priv">Your own thoughts and opinions on the scriptures and the topics they raise. Draft them here as you go through the course; only articles marked final are published to your public site.</span><span class="pubonly">Conclusions on the scriptures and the questions they raise, written while working through the course.</span></p><p class="small priv" id="jstat">Loading your articles…</p></div>
   <div class="card priv"><h3 id="jformh">New article</h3>
     <form class="jform" id="jform" autocomplete="off">
@@ -428,12 +440,17 @@ input,select{font:16px var(--ui);color:var(--ink);background:var(--bg);border:1p
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
+/* personal website link: set the address here */
+const MY_SITE='https://xlantz.github.io/';
+if(/^https:\/\//.test(MY_SITE)){const m=$('mysite');m.href=MY_SITE;m.hidden=false}
 /* routing */
 const views=[...document.querySelectorAll('[data-view]')];
 function route(){const h=location.hash.slice(1);if(h==='journal'){location.replace('#articles');return}const cp=h.startsWith('course-')?h.slice(7):null;const name=cp?'course':views.some(v=>v.dataset.view===h)?h:'home';
   if(name==='course')openCourse(cp||curPage||'course-home');
   views.forEach(v=>v.hidden=v.dataset.view!==name);
-  document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  const grp={grammar:'lang',verses:'lang',roadmap:'lang','deep-dives':'articles'}[name]||name;
+  document.querySelectorAll('#tabs a[data-g]').forEach(a=>{if(a.dataset.g===grp)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  document.querySelectorAll('.subnav a').forEach(a=>{if(a.getAttribute('href')==='#'+name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   window.scrollTo(0,0);if(name==='home')drawJourney()}
 addEventListener('hashchange',route);
 
