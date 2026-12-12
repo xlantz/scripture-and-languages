@@ -33,6 +33,7 @@ button{font:inherit;color:inherit}
 </style>
 <script src="decks.js"></script>
 <script src="weeks.js"></script>
+<script src="aramaic.js"></script>
 <script src="journal-seed.js"></script>
 <script src="progress.js"></script>
 </head>
@@ -85,6 +86,7 @@ button{font:inherit;color:inherit}
   <a class="tile startcta priv" href="#start"><span class="h">אָלֶף</span><b>Begin again: Session 1</b><span class="d">Both tracks from step one, side by side: "The library" and the first eleven Hebrew letters.</span></a>
   <div class="grid">
     <a class="tile" href="#weeks"><span class="h">שָׁבוּעַ</span><b>Weekly Hebrew lessons</b><span class="d">One grammar topic a week: the lesson with examples, the words to learn (ready for Anki) and homework with answer keys.</span></a>
+    <a class="tile" href="#aramaic"><span class="h">אֲרָמִית</span><b>Weekly Aramaic lessons</b><span class="d">After Hebrew: 29 weeks of Biblical Aramaic, from the grammar to reading every Aramaic chapter of Daniel and Ezra.</span></a>
     <a class="tile" href="#grammar"><span class="h">דִּקְדּוּק</span><b>Grammar reference</b><span class="d">Every topic so far on one page, BBH 1–12.</span></a>
     <a class="tile" href="#verses"><span class="h">פָּסוּק</span><b>Verses read</b><span class="d">Word-by-word readers for the verses you've translated.</span></a>
     <a class="tile" href="#deep-dives"><span class="h">שְׁאֵלוֹת</span><b>Deep dives</b><span class="d">The divine council, hateph vowels, chiasm, verse numbering.</span></a>
@@ -165,7 +167,7 @@ td.h{font-family:var(--heb);font-size:26px;direction:rtl;text-align:right;white-
 .flip td.h{color:var(--red)}
 </style>
 <section data-view="grammar" class="wrap" hidden>
-  <nav class="subnav" aria-label="Languages"><a href="#weeks">Weekly lessons</a><a href="#grammar">Grammar reference</a><a href="#verses">Verses</a><a href="#roadmap">Roadmap</a></nav>
+  <nav class="subnav" aria-label="Languages"><a href="#weeks">Hebrew weeks</a><a href="#aramaic">Aramaic weeks</a><a href="#grammar">Grammar reference</a><a href="#verses">Verses</a><a href="#roadmap">Roadmap</a></nav>
   <div class="vhead"><h2>Hebrew grammar</h2><p class="muted">Following <i>Basics of Biblical Hebrew</i> chapter by chapter. Tap a topic to jump.</p></div>
   <div class="chips" id="gchips"></div>
 
@@ -303,7 +305,7 @@ details.key summary{cursor:pointer;color:var(--blue);font-weight:700;font-size:1
 .wki.done{border-color:var(--ok)}.wki.done .st{color:var(--ok);font-weight:700}
 </style>
 <section data-view="weeks" class="wrap wk" hidden>
-  <nav class="subnav" aria-label="Languages"><a href="#weeks">Weekly lessons</a><a href="#grammar">Grammar reference</a><a href="#verses">Verses</a><a href="#roadmap">Roadmap</a></nav>
+  <nav class="subnav" aria-label="Languages"><a href="#weeks">Hebrew weeks</a><a href="#aramaic">Aramaic weeks</a><a href="#grammar">Grammar reference</a><a href="#verses">Verses</a><a href="#roadmap">Roadmap</a></nav>
   <div id="wkindex"></div>
   <div id="wkpage" hidden></div>
 </section>
@@ -322,7 +324,7 @@ details.key summary{cursor:pointer;color:var(--blue);font-weight:700;font-size:1
 .btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer;font-size:15px}
 </style>
 <section data-view="verses" class="wrap" hidden>
-  <nav class="subnav" aria-label="Languages"><a href="#weeks">Weekly lessons</a><a href="#grammar">Grammar reference</a><a href="#verses">Verses</a><a href="#roadmap">Roadmap</a></nav>
+  <nav class="subnav" aria-label="Languages"><a href="#weeks">Hebrew weeks</a><a href="#aramaic">Aramaic weeks</a><a href="#grammar">Grammar reference</a><a href="#verses">Verses</a><a href="#roadmap">Roadmap</a></nav>
   <div class="vhead"><h2>Verses read</h2><p class="muted">Tap a word to see its gloss. Try to read the whole verse first.</p>
   <div class="tools"><button class="btn" id="showall" type="button">Show all glosses</button><button class="btn" id="hideall" type="button">Hide all</button></div></div>
   <div id="verselist"></div>
@@ -385,7 +387,7 @@ summary{cursor:pointer;font-weight:700;min-height:32px}
 .ck input:checked + span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
 </style>
 <section data-view="roadmap" class="wrap" hidden>
-  <nav class="subnav" aria-label="Languages"><a href="#weeks">Weekly lessons</a><a href="#grammar">Grammar reference</a><a href="#verses">Verses</a><a href="#roadmap">Roadmap</a></nav>
+  <nav class="subnav" aria-label="Languages"><a href="#weeks">Hebrew weeks</a><a href="#aramaic">Aramaic weeks</a><a href="#grammar">Grammar reference</a><a href="#verses">Verses</a><a href="#roadmap">Roadmap</a></nav>
   <div class="vhead"><h2>Roadmap</h2><p class="muted">Hebrew first, then Aramaic, then Greek. Restarted from zero on 8 Dec 2026; the first pass reached chapter 12. Check-offs save in this browser.</p></div>
   <p class="small muted pubonly" id="pubprog"></p>
   <div id="roadmap"></div>
@@ -485,7 +487,7 @@ input,select{font:16px var(--ui);color:var(--ink);background:var(--bg);border:1p
 const $=id=>document.getElementById(id);
 const PROG_KEYS=['sl-road2','sl-sess','sl-known','u0done','u1done','rpDone'];
 /* weekly lessons: everyone keeps their own check-offs; the owner's are also saved for the public progress line */
-const SNAP_KEYS=PROG_KEYS.concat(['sl-wk']);
+const SNAP_KEYS=PROG_KEYS.concat(['sl-wk','sl-awk']);
 const IS_PUBLIC=!!window.ARTICLES_PUBLIC;
 /* public site: show the owner's published progress, read-only */
 if(IS_PUBLIC){const P=(window.PUBLIC_PROGRESS&&window.PUBLIC_PROGRESS.data)||{};try{for(const k of PROG_KEYS){if(P[k]!=null)localStorage.setItem(k,JSON.stringify(P[k]));else localStorage.removeItem(k)}}catch(e){}}
@@ -496,13 +498,13 @@ const MY_SITE='https://xlantz.github.io/';
 if(/^https:\/\//.test(MY_SITE)){const m=$('mysite');m.href=MY_SITE;m.hidden=false;try{if(window.top===window){m.removeAttribute('target')}}catch(_){}}
 /* routing */
 const views=[...document.querySelectorAll('[data-view]')];
-function route(){const h=location.hash.slice(1);if(h==='journal'){location.replace('#articles');return}const cp=h.startsWith('course-')?h.slice(7):null;const wkm=/^week-(\d+)$/.exec(h);const name=cp?'course':wkm?'weeks':views.some(v=>v.dataset.view===h)?h:'home';
-  if(name==='weeks')showWeek(wkm?+wkm[1]:0);
+function route(){const h=location.hash.slice(1);if(h==='journal'){location.replace('#articles');return}const cp=h.startsWith('course-')?h.slice(7):null;const wkm=/^week-(\d+)$/.exec(h);const awm=/^aram-week-(\d+)$/.exec(h);const isA=h==='aramaic'||!!awm;const name=cp?'course':(wkm||isA)?'weeks':views.some(v=>v.dataset.view===h)?h:'home';
+  if(name==='weeks')showWeek(isA?(awm?+awm[1]:0):(wkm?+wkm[1]:0),isA?'a':'h');
   if(name==='course')openCourse(cp||curPage||'course-home');
   views.forEach(v=>v.hidden=v.dataset.view!==name);
   const grp={weeks:'lang',grammar:'lang',verses:'lang',roadmap:'lang','deep-dives':'articles'}[name]||name;
   document.querySelectorAll('#tabs a[data-g]').forEach(a=>{if(a.dataset.g===grp)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  document.querySelectorAll('.subnav a').forEach(a=>{if(a.getAttribute('href')==='#'+name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  document.querySelectorAll('.subnav a').forEach(a=>{if(a.getAttribute('href')==='#'+(isA?'aramaic':name))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   window.scrollTo(0,0);if(name==='home')drawJourney()}
 addEventListener('hashchange',route);
 
@@ -634,7 +636,8 @@ if(STANDALONE){$('jdl').hidden=false}else capP('downloads').then(d=>{dl=d;if(d)$
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const HEB=/[֐-׿]/,GRK=/[Ͱ-Ͽ]/;
 const WK=window.WEEKS||[];
-const DK=WK.map(w=>({id:'w'+String(w.n).padStart(2,'0'),g:'Hebrew weekly vocabulary',name:'Week '+String(w.n).padStart(2,'0')+' · '+w.title,cards:w.vocab})).concat(window.DECKS||[]);let known=store.get('sl-known',{});
+const AW=window.ARAM_WEEKS||[];
+const DK=WK.map(w=>({id:'w'+String(w.n).padStart(2,'0'),g:'Hebrew weekly vocabulary',name:'Week '+String(w.n).padStart(2,'0')+' · '+w.title,cards:w.vocab})).concat(AW.map(w=>({id:'a'+String(w.n).padStart(2,'0'),g:'Aramaic weekly vocabulary',name:'Aramaic week '+String(w.n).padStart(2,'0')+' · '+w.title,cards:w.vocab}))).concat(window.DECKS||[]);let known=store.get('sl-known',{});
 const wrapHeb=s=>esc(s).replace(/([֐-׿][֐-׿\s־׳״'·]*[֐-׿]|[֐-׿])/g,'<span class="h2" dir="rtl">$1</span>');
 function renderDecks(){let g='';$('decks').innerHTML=DK.map(d=>{const k=d.cards.filter((_,i)=>known[d.id+':'+i]).length;const head=d.g!==g?`<div class="dgroup">${esc(d.g)}</div>`:'';g=d.g;
   return head+`<div class="deck"><span><b>${esc(d.name)}</b><span class="small muted">${d.cards.length} cards · ${k} known</span></span><span class="acts"><button class="btn pri" type="button" data-study="${d.id}">Study</button><button class="btn" type="button" data-anki="${d.id}">Anki</button></span><div class="meter"><i style="width:${Math.round(k/d.cards.length*100)}%"></i></div></div>`}).join('')}
@@ -671,47 +674,49 @@ addEventListener('keydown',e=>{if(!S||$('study').hidden||/INPUT|TEXTAREA|SELECT/
   if(e.key===' '||e.key==='Enter'){e.preventDefault();$('fc').click()}else if(FS.flip&&(e.key==='1'||e.key==='ArrowLeft'))$('fbar').querySelector('[data-r="0"]').click();else if(FS.flip&&(e.key==='2'||e.key==='ArrowRight'))$('fbar').querySelector('[data-r="1"]').click()});
 
 /* ---------- weekly lessons ---------- */
-let wk=store.get('sl-wk',{});
+const TRK={h:{L:WK,key:'sl-wk',pre:'week-',home:'weeks',dk:'w',lang:'Hebrew'},a:{L:AW,key:'sl-awk',pre:'aram-week-',home:'aramaic',dk:'a',lang:'Aramaic'}};
+for(const t of Object.values(TRK))t.st=store.get(t.key,{});
+let T=TRK.h;
 const pad2=n=>String(n).padStart(2,'0');
 const HRUN=/([֐-׿יִ-ﭏ](?:[֐-׿יִ-ﭏ ]*[֐-׿יִ-ﭏ])?)/g;
 const hebHTML=html=>String(html).split(/(<[^>]+>)/).map(t=>t.charAt(0)==='<'?t:t.replace(HRUN,'<span class="heb" lang="he">$1</span>')).join('');
-const wkTicks=w=>{const s=wk[w.n];return s&&s.t?Object.keys(s.t).filter(k=>s.t[k]).length:0};
+const wkTicks=w=>{const s=T.st[w.n];return s&&s.t?Object.keys(s.t).filter(k=>s.t[k]).length:0};
 function wkIndex(){
-  const pp=IS_PUBLIC&&window.PUBLIC_PROGRESS&&window.PUBLIC_PROGRESS.data&&window.PUBLIC_PROGRESS.data['sl-wk'];
-  const ownerDone=pp?WK.filter(w=>pp[w.n]&&pp[w.n].done).length:0;
-  const nDone=WK.filter(w=>wk[w.n]&&wk[w.n].done).length;
-  const next=WK.find(w=>!(wk[w.n]&&wk[w.n].done));
-  $('wkindex').innerHTML=`<div class="vhead"><h2>Weekly Hebrew lessons</h2><p class="muted">One grammar topic a week, from the alphabet to reading poetry fluently. Weeks 1–41 follow the order of <i>Basics of Biblical Hebrew</i> (Pratico and Van Pelt); weeks 42–52 go on to poetry, the history of the Hebrew text, a first taste of Aramaic, and a plan for fluent reading. No experience is needed: every term is explained when it first appears, and the glossary below the list explains the grammar words in plain English. Each week has the lesson with examples from real verses, the words to learn (ready to download for Anki) and homework with an answer key. Anyone can follow along: your check-offs are saved in your own browser.</p></div>
+  const pp=IS_PUBLIC&&window.PUBLIC_PROGRESS&&window.PUBLIC_PROGRESS.data&&window.PUBLIC_PROGRESS.data[T.key];
+  const ownerDone=pp?T.L.filter(w=>pp[w.n]&&pp[w.n].done).length:0;
+  const nDone=T.L.filter(w=>T.st[w.n]&&T.st[w.n].done).length;
+  const next=T.L.find(w=>!(T.st[w.n]&&T.st[w.n].done));
+  $('wkindex').innerHTML=`${T===TRK.a?`<div class="vhead"><h2>Weekly Aramaic lessons</h2><p class="muted">Biblical Aramaic, all the way through, in 29 weeks. Aramaic is Hebrew's sister language, so this course assumes you have finished the Hebrew weeks (at least weeks 1–41). Weeks 1–19 teach the grammar by comparing it with the Hebrew you know; weeks 20–29 read every Aramaic verse in the Bible: Daniel 2–7, Ezra 4–7, Jeremiah 10:11 and Genesis 31:47. Between them the decks hold every Aramaic word in the Bible except names. Each week has the lesson with examples from real verses, the words to learn (ready to download for Anki) and homework with an answer key. Your check-offs are saved in your own browser.</p></div>`:`<div class="vhead"><h2>Weekly Hebrew lessons</h2><p class="muted">One grammar topic a week, from the alphabet to reading poetry fluently. Weeks 1–41 follow the order of <i>Basics of Biblical Hebrew</i> (Pratico and Van Pelt); weeks 42–52 go on to poetry, the history of the Hebrew text, a first taste of Aramaic, and a plan for fluent reading. No experience is needed: every term is explained when it first appears, and the glossary below the list explains the grammar words in plain English. Each week has the lesson with examples from real verses, the words to learn (ready to download for Anki) and homework with an answer key. Anyone can follow along: your check-offs are saved in your own browser.</p></div>`}
   <div class="card"><h3>How a week works</h3><div class="plan"><div><b>Day 1</b>Read the lesson. Import the week's words into Anki.</div><div><b>Days 2–5</b>One or two homework tasks a day, plus 10–15 minutes of Anki.</div><div><b>Day 6</b>Check your answers, redo what you missed, read the verses aloud.</div><div><b>Day 7</b>Rest. Keep up your Anki reviews.</div></div>
-  <p class="small muted" style="margin-top:10px">About 4–5 hours a week. If a week feels shaky, repeat it before moving on: every week builds on the ones before. The BBH chapter is named on each week if you want the textbook and its workbook alongside.</p>
-  <div class="meter"><i style="width:${Math.round(nDone/WK.length*100)}%"></i></div><div class="small muted">${nDone} of ${WK.length} weeks complete${next?` · <a href="#week-${next.n}">Continue with Week ${next.n}</a>`:''}</div>
-  ${pp?`<p class="small muted">My own progress: ${ownerDone} of ${WK.length} weeks finished.</p>`:''}</div>
-  <div class="wkl">${WK.map(w=>{const d=wk[w.n]&&wk[w.n].done,t=wkTicks(w);return `<a class="wki${d?' done':''}" href="#week-${w.n}"><span class="num">${w.n}</span><span><b>${esc(w.title)}</b><span class="d">${hebHTML(esc(w.goal))}</span></span><span class="st">${d?'✓ Done':t?`${t} of ${w.hw.length} tasks`:esc(w.bbh)}</span></a>`}).join('')}</div>
+  <p class="small muted" style="margin-top:10px">About 4–5 hours a week. If a week feels shaky, repeat it before moving on: every week builds on the ones before. ${T===TRK.a?'If you want a textbook alongside, <i>Basics of Biblical Aramaic</i> (Van Pelt) covers the same ground.':'The BBH chapter is named on each week if you want the textbook and its workbook alongside.'}</p>
+  <div class="meter"><i style="width:${Math.round(nDone/T.L.length*100)}%"></i></div><div class="small muted">${nDone} of ${T.L.length} weeks complete${next?` · <a href="#${T.pre}${next.n}">Continue with Week ${next.n}</a>`:''}</div>
+  ${pp?`<p class="small muted">My own progress: ${ownerDone} of ${T.L.length} weeks finished.</p>`:''}</div>
+  <div class="wkl">${T.L.map(w=>{const d=T.st[w.n]&&T.st[w.n].done,t=wkTicks(w);return `<a class="wki${d?' done':''}" href="#${T.pre}${w.n}"><span class="num">${w.n}</span><span><b>${esc(w.title)}</b><span class="d">${hebHTML(esc(w.goal))}</span></span><span class="st">${d?'✓ Done':t?`${t} of ${w.hw.length} tasks`:esc(w.bbh)}</span></a>`}).join('')}</div>
   <div class="card" id="wkgloss"><h3>Grammar words in plain English</h3><p class="small muted">Grammar has its own vocabulary. Here is what each word used in the lessons means.</p><dl class="gl">${(window.GLOSS||[]).map(([t,d])=>`<dt>${hebHTML(esc(t))}</dt><dd>${hebHTML(esc(d))}</dd>`).join('')}</dl></div>`}
-function wkPage(n){const w=WK.find(x=>x.n===n);if(!w)return false;const s=wk[n]||{t:{}};const did='w'+pad2(n);
-  const prev=WK.find(x=>x.n===n-1),next=WK.find(x=>x.n===n+1);
-  $('wkpage').innerHTML=`<div class="wkhead"><div class="kicker">WEEK ${n} OF ${WK.length} · ${esc(w.bbh)}</div><h2>${esc(w.title)}</h2><p class="goal">${hebHTML(esc(w.goal))}</p></div>
+function wkPage(n){const w=T.L.find(x=>x.n===n);if(!w)return false;const s=T.st[n]||{t:{}};const did=T.dk+pad2(n);
+  const prev=T.L.find(x=>x.n===n-1),next=T.L.find(x=>x.n===n+1);
+  $('wkpage').innerHTML=`<div class="wkhead"><div class="kicker">${T===TRK.a?'ARAMAIC ':''}WEEK ${n} OF ${T.L.length} · ${esc(w.bbh)}</div><h2>${esc(w.title)}</h2><p class="goal">${hebHTML(esc(w.goal))}</p></div>
   <div class="card"><h3><span class="secn">1</span>The lesson</h3>${hebHTML(w.grammar)}</div>
   <div class="card"><h3><span class="secn">2</span>Words to learn <small>${w.vocab.length} words</small></h3>
-    <p class="small muted">Chosen from the most frequent words in the Hebrew Bible and fitted to this week's grammar.</p>
+    <p class="small muted">${T===TRK.a?(n<20?'The most frequent Aramaic words, fitted to this week\'s grammar.':'The words used only once or twice that first appear in this passage.'):'Chosen from the most frequent words in the Hebrew Bible and fitted to this week\'s grammar.'}</p>
     <div class="tools"><button class="btn pri" type="button" data-wa="anki">Download for Anki</button><button class="btn" type="button" data-wa="study">Study here</button>${w.drill?'<button class="btn" type="button" data-wa="drill">Drill the forms</button>':''}</div><p class="small muted" id="wkmsg" aria-live="polite"></p>
-    <table class="vtab"><thead><tr><th style="text-align:right">Hebrew</th><th>Meaning</th><th>Notes</th></tr></thead><tbody>${w.vocab.map(([h,g,nt])=>`<tr><td class="h">${esc(h)}</td><td>${esc(g)}</td><td class="n">${hebHTML(esc(nt||''))}</td></tr>`).join('')}</tbody></table>
-    <p class="small muted">The file imports into Anki as front/back cards, both directions, in a deck called <i>Scripture &amp; Languages::Week ${pad2(n)} · ${esc(w.title)}</i>. In Anki choose File → Import and pick the file.</p></div>
+    <table class="vtab"><thead><tr><th style="text-align:right">${T.lang}</th><th>Meaning</th><th>Notes</th></tr></thead><tbody>${w.vocab.map(([h,g,nt])=>`<tr><td class="h">${esc(h)}</td><td>${esc(g)}</td><td class="n">${hebHTML(esc(nt||''))}</td></tr>`).join('')}</tbody></table>
+    <p class="small muted">The file imports into Anki as front/back cards, both directions, in a deck called <i>Scripture &amp; Languages::${T===TRK.a?'Aramaic week':'Week'} ${pad2(n)} · ${esc(w.title)}</i>. In Anki choose File → Import and pick the file.</p></div>
   <div class="card"><h3><span class="secn">3</span>Homework</h3><p class="small muted">Do the tasks in order. Try each one before opening its answer key, and tick it off when you're done.</p>
     ${w.hw.map(([t,b,k],i)=>`<div class="task"><label class="ck"><input type="checkbox" data-t="${i}" ${s.t&&s.t[i]?'checked':''}><span>${i+1}. ${hebHTML(esc(t))}</span></label><div class="tb">${hebHTML(b)}${k?`<details class="key"><summary>Answer key</summary>${hebHTML(k)}</details>`:''}</div></div>`).join('')}</div>
   <div class="card"><h3><span class="secn">4</span>Finish the week</h3><p>You're ready for the next week when you can do this without notes: <b>${hebHTML(esc(w.goal.charAt(0).toLowerCase()+w.goal.slice(1)))}</b> And when you know about nine of every ten words in the deck.</p>
     <div class="tools"><button class="btn pri" type="button" data-wa="done">${s.done?'✓ Week complete (tap to undo)':'Mark Week '+n+' complete'}</button></div></div>
-  <nav class="wknav" aria-label="Weeks">${prev?`<a class="btn" href="#week-${prev.n}">← Week ${prev.n}</a>`:'<span></span>'}<a class="btn" href="#weeks">All weeks</a>${next?`<a class="btn pri" href="#week-${next.n}">Week ${next.n} →</a>`:'<span></span>'}</nav>`;
+  <nav class="wknav" aria-label="Weeks">${prev?`<a class="btn" href="#${T.pre}${prev.n}">← Week ${prev.n}</a>`:'<span></span>'}<a class="btn" href="#${T.home}">All weeks</a>${next?`<a class="btn pri" href="#${T.pre}${next.n}">Week ${next.n} →</a>`:'<span></span>'}</nav>`;
   $('wkpage').dataset.n=n;return true}
-function showWeek(n){const ok=n&&wkPage(n);$('wkpage').hidden=!ok;$('wkindex').hidden=!!ok;if(!ok)wkIndex();
-  document.querySelectorAll('[data-view="weeks"] .subnav a').forEach(a=>{if(a.getAttribute('href')==='#weeks')a.setAttribute('aria-current','page')})}
+function showWeek(n,tk){T=TRK[tk||'h'];const ok=n&&wkPage(n);$('wkpage').hidden=!ok;$('wkindex').hidden=!!ok;if(!ok)wkIndex();
+  document.querySelectorAll('[data-view="weeks"] .subnav a').forEach(a=>{if(a.getAttribute('href')==='#'+T.home)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 function goDeck(id){location.hash='#flashcards';setTimeout(()=>startDeck(id),60)}
-$('wkpage').addEventListener('change',e=>{const i=e.target.dataset.t;if(i==null)return;const n=+$('wkpage').dataset.n;const s=wk[n]||(wk[n]={t:{}});s.t=s.t||{};if(e.target.checked)s.t[i]=1;else delete s.t[i];store.set('sl-wk',wk)});
-$('wkpage').addEventListener('click',e=>{const b=e.target.closest('button[data-wa]');if(!b)return;const n=+$('wkpage').dataset.n;const w=WK.find(x=>x.n===n);const id='w'+pad2(n);
+$('wkpage').addEventListener('change',e=>{const i=e.target.dataset.t;if(i==null)return;const n=+$('wkpage').dataset.n;const s=T.st[n]||(T.st[n]={t:{}});s.t=s.t||{};if(e.target.checked)s.t[i]=1;else delete s.t[i];store.set(T.key,T.st)});
+$('wkpage').addEventListener('click',e=>{const b=e.target.closest('button[data-wa]');if(!b)return;const n=+$('wkpage').dataset.n;const w=T.L.find(x=>x.n===n);const id=T.dk+pad2(n);
   if(b.dataset.wa==='anki'){const d=DK.find(x=>x.id===id);saveFile(fname(d),ankiFile([d]),$('wkmsg'))}
   else if(b.dataset.wa==='study')goDeck(id);
   else if(b.dataset.wa==='drill'&&DK.some(x=>x.id===w.drill))goDeck(w.drill);
-  else if(b.dataset.wa==='done'){const s=wk[n]||(wk[n]={t:{}});s.done=s.done?0:1;store.set('sl-wk',wk);b.textContent=s.done?'✓ Week complete (tap to undo)':'Mark Week '+n+' complete'}});
+  else if(b.dataset.wa==='done'){const s=T.st[n]||(T.st[n]={t:{}});s.done=s.done?0:1;store.set(T.key,T.st);b.textContent=s.done?'✓ Week complete (tap to undo)':'Mark Week '+n+' complete'}});
 
 /* ---------- progress portfolio ---------- */
 if(IS_PUBLIC){const pp=window.PUBLIC_PROGRESS;$('pubprog').textContent=pp&&pp.updated?'This is my own progress, updated '+new Date(pp.updated).toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'})+'. It is read-only.':'This is my own progress. It is read-only.'}
