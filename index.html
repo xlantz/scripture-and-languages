@@ -612,7 +612,7 @@ function drawJourney(){const s=$('journey');const W=s.clientWidth||320,H=s.clien
 const ro=new ResizeObserver(()=>{if(!$('journey').closest('[hidden]'))drawJourney()});ro.observe($('journey'));
 
 /* ---------- course pages, folded in ---------- */
-const CP=[["course-home","Course home"],["unit0","Unit 0 · Think like a Jew"],["unit1","Unit 1 · Creation to the patriarchs"],["unit2","Unit 2 · Moses and the Law"],["reading-plan","Reading plan"],["atlas","Atlas"],["law-ledger","Law Ledger"],["common-ground","Common Ground"],["review","Review deck"]];
+const CP=[["course-home","Course home"],["unit0","Unit 0 · Think like a Jew"],["unit1","Unit 1 · Creation to the patriarchs"],["unit2","Unit 2 · Moses and the Law"],["unit3","Unit 3 · Judges and kings"],["reading-plan","Reading plan"],["atlas","Atlas"],["law-ledger","Law Ledger"],["common-ground","Common Ground"],["review","Review deck"]];
 let curPage=null;const cf=$('cframe');
 $('cnav').innerHTML=CP.map(([id,n])=>`<a href="#course-${id}" data-p="${id}">${n}</a>`).join('');
 function markCourse(p){document.querySelectorAll('#cnav a').forEach(a=>{if(a.dataset.p===p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
