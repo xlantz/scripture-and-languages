@@ -3075,7 +3075,7 @@ grammar:`
 </tbody></table>
 
 <h4>What comes next</h4>
-<p>The site's roadmap continues with <b>Biblical Aramaic</b> (Week 51 was the preview) and then <b>Koine Greek</b>, the language of the New Testament. Your Hebrew will help: the Greek Old Testament (the Septuagint) translates the Hebrew you can now read, and the New Testament quotes it constantly.</p>`,
+<p>The site's roadmap continues with <b>Biblical Aramaic</b> (Week 51 was the preview) and then <b>Koine Greek</b>, the language of the New Testament (this site's <a href=\"#greek\">weekly Greek lessons</a> start from the alphabet). Your Hebrew will help: the Greek Old Testament (the Septuagint) translates the Hebrew you can now read, and the New Testament quotes it constantly.</p>`,
 vocab:[
 ["מֶלַח","salt","melach · בְּרִית מֶלַח"],
 ["שָׂרִיד","survivor","sarid"],
