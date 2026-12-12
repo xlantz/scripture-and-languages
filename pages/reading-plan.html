@@ -294,7 +294,7 @@ s(11,"Modern revelation","1890–1978",[["Official Declaration",1,1],["D&C",138,
 s(11,"Proclamations","1995–2020",[X("The Family: A Proclamation to the World (1995)",1,null,"rest"),X("The Living Christ (2000)",1,null,"rest"),X("The Restoration of the Fulness of the Gospel of Jesus Christ (2020)",1,null,"rest")],"");
 
 /* ---------- STATE ---------- */
-const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* saved here and, inside the site, by the site itself (it keeps a copy that survives refreshes) */const store={get(k,d){let v=null;try{const m=parent!==window&&parent.SL_MEM;if(m&&k in m)v=m[k]}catch(e){}if(v===null)try{v=localStorage.getItem(k)}catch(e){}if(v===null)return d;try{return JSON.parse(v)}catch(e){return d}},set(k,v){const s=JSON.stringify(v);try{localStorage.setItem(k,s)}catch(e){}try{if(parent!==window)parent.postMessage({sl:"set",k:k,v:s},"*")}catch(e){}}};
 const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const parse=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
 const TODAY=ymd(new Date());

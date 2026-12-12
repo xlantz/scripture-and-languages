@@ -662,7 +662,7 @@ const QZ={
 Object.values(SYM0).forEach(s=>s.u=0);Object.values(SYM1).forEach(s=>s.u=1);
 const SYMBOLS=Object.assign({},SYM0,SYM1);
 const $=s=>document.querySelector(s);
-const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* saved here and, inside the site, by the site itself (it keeps a copy that survives refreshes) */const store={get(k,d){let v=null;try{const m=parent!==window&&parent.SL_MEM;if(m&&k in m)v=m[k]}catch(e){}if(v===null)try{v=localStorage.getItem(k)}catch(e){}if(v===null)return d;try{return JSON.parse(v)}catch(e){return d}},set(k,v){const s=JSON.stringify(v);try{localStorage.setItem(k,s)}catch(e){}try{if(parent!==window)parent.postMessage({sl:"set",k:k,v:s},"*")}catch(e){}}};
 const symLink=s=>s.u===0?`<a href="${U0}#lesson-${s.l}">Lesson 0.${s.l}</a>`:`<a href="#lesson-${s.l}">Lesson 1.${s.l}</a>`;
 function symHTML(keys){return `<div class="syms">${keys.map(k=>{const s=SYMBOLS[k];return `<div class="sym"><div class="nm">${s.n}<span class="he">${s.he}</span></div><div><p>${s.m}</p><p class="refs">${s.r}${s.u===0?" · from "+symLink(s):""}</p></div></div>`}).join("")}</div>`}
 function lessonHTML(x){

@@ -220,7 +220,7 @@ const H=[
 const HC={scripture:["Scripture promise","b-scripture"],covenant:["Covenant","b-covenant"],teaching:["Prophetic teaching","b-teaching"]};
 
 const $=s=>document.querySelector(s);
-const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* saved here and, inside the site, by the site itself (it keeps a copy that survives refreshes) */const store={get(k,d){let v=null;try{const m=parent!==window&&parent.SL_MEM;if(m&&k in m)v=m[k]}catch(e){}if(v===null)try{v=localStorage.getItem(k)}catch(e){}if(v===null)return d;try{return JSON.parse(v)}catch(e){return d}},set(k,v){const s=JSON.stringify(v);try{localStorage.setItem(k,s)}catch(e){}try{if(parent!==window)parent.postMessage({sl:"set",k:k,v:s},"*")}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
 
 function filterBar(el,items,key,names,onPick){let cur="all";function draw(){el.innerHTML=`<button data-k="all" class="${cur==="all"?"on":""}">All<span class="n">${items.length}</span></button>`+Object.keys(names).map(k=>`<button data-k="${k}" class="${cur===k?"on":""}">${names[k][0]}<span class="n">${items.filter(i=>i[key]===k).length}</span></button>`).join("");el.querySelectorAll("button").forEach(b=>b.onclick=()=>{cur=b.dataset.k;draw();onPick(cur)})}draw();onPick(cur)}
