@@ -2997,7 +2997,7 @@ grammar:`
 <tr><td><b>"Not"</b> is <b>לָא</b>; <b>"there is"</b> is <b>אִיתַי</b> (Hebrew יֵשׁ)</td><td class="h">הֵן אִיתַי אֱלָהַנָא if our God exists (Dan 3:17)</td></tr>
 <tr><td><b>Verbs</b> work like Hebrew: a perfect, an imperfect, stems, participles</td><td>but there is no wayyiqtol. Stories use the perfect and participles.</td></tr>
 </tbody></table>
-<p>Most of the Hebrew you know carries over. The standard next textbook is <i>Basics of Biblical Aramaic</i> (Van Pelt), which follows the same method as your Hebrew book.</p>
+<p>Most of the Hebrew you know carries over. The standard next textbook is <i>Basics of Biblical Aramaic</i> (Van Pelt), which follows the same method as your Hebrew book.</p>\n\n<p>When you finish the Hebrew weeks, this site's own <a href=\"#aramaic\">Aramaic weeks</a> take you through all of Biblical Aramaic in 29 weeks: the grammar, then every Aramaic verse in Daniel, Ezra, Jeremiah and Genesis, with every Aramaic word in the Bible (except names) in the weekly decks.</p>
 
 <h4>In real verses</h4>
 <ul>
