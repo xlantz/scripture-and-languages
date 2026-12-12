@@ -32,6 +32,7 @@ button{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script src="decks.js"></script>
+<script src="weeks.js"></script>
 <script src="journal-seed.js"></script>
 <script src="progress.js"></script>
 </head>
@@ -51,7 +52,7 @@ button{font:inherit;color:inherit}
 .subnav a[aria-current=page]{color:var(--ink);border-color:var(--ink);font-weight:700}
 </style>
 <nav class="top" aria-label="Sections"><div class="tabs" id="tabs">
-<a class="brand" href="#home" aria-label="Scripture and Languages, home"><span class="heb" lang="he">ב</span><span class="bt">Scripture &amp; Languages</span></a><a href="#home" data-g="home">Home</a><a href="#start" data-g="start" class="priv">Start here</a><a href="#course" data-g="course">Course</a><a href="#grammar" data-g="lang">Languages</a><a href="#flashcards" data-g="flashcards">Flashcards</a><a href="#articles" data-g="articles">Articles</a><a id="mysite" href="#" target="_blank" rel="noopener" hidden>Personal site</a>
+<a class="brand" href="#home" aria-label="Scripture and Languages, home"><span class="heb" lang="he">ב</span><span class="bt">Scripture &amp; Languages</span></a><a href="#home" data-g="home">Home</a><a href="#start" data-g="start" class="priv">Start here</a><a href="#course" data-g="course">Course</a><a href="#weeks" data-g="lang">Languages</a><a href="#flashcards" data-g="flashcards">Flashcards</a><a href="#articles" data-g="articles">Articles</a><a id="mysite" href="#" target="_blank" rel="noopener" hidden>Personal site</a>
 </div></nav>
 
 <!-- HOME -->
@@ -83,7 +84,8 @@ button{font:inherit;color:inherit}
   </div>
   <a class="tile startcta priv" href="#start"><span class="h">אָלֶף</span><b>Begin again: Session 1</b><span class="d">Both tracks from step one, side by side: "The library" and the first eleven Hebrew letters.</span></a>
   <div class="grid">
-    <a class="tile" href="#grammar"><span class="h">דִּקְדּוּק</span><b>Hebrew grammar</b><span class="d">Every lesson so far as a visual reference, BBH 1–12.</span></a>
+    <a class="tile" href="#weeks"><span class="h">שָׁבוּעַ</span><b>Weekly Hebrew lessons</b><span class="d">One grammar topic a week: the lesson with examples, the words to learn (ready for Anki) and homework with answer keys.</span></a>
+    <a class="tile" href="#grammar"><span class="h">דִּקְדּוּק</span><b>Grammar reference</b><span class="d">Every topic so far on one page, BBH 1–12.</span></a>
     <a class="tile" href="#verses"><span class="h">פָּסוּק</span><b>Verses read</b><span class="d">Word-by-word readers for the verses you've translated.</span></a>
     <a class="tile" href="#deep-dives"><span class="h">שְׁאֵלוֹת</span><b>Deep dives</b><span class="d">The divine council, hateph vowels, chiasm, verse numbering.</span></a>
     <a class="tile" href="#roadmap"><span class="h">דֶּרֶךְ</span><b>Roadmap</b><span class="d">Check off Hebrew phases A–E, Aramaic and Greek.</span></a>
@@ -163,7 +165,7 @@ td.h{font-family:var(--heb);font-size:26px;direction:rtl;text-align:right;white-
 .flip td.h{color:var(--red)}
 </style>
 <section data-view="grammar" class="wrap" hidden>
-  <nav class="subnav" aria-label="Languages"><a href="#grammar">Hebrew grammar</a><a href="#verses">Verses</a><a href="#roadmap">Roadmap</a></nav>
+  <nav class="subnav" aria-label="Languages"><a href="#weeks">Weekly lessons</a><a href="#grammar">Grammar reference</a><a href="#verses">Verses</a><a href="#roadmap">Roadmap</a></nav>
   <div class="vhead"><h2>Hebrew grammar</h2><p class="muted">Following <i>Basics of Biblical Hebrew</i> chapter by chapter. Tap a topic to jump.</p></div>
   <div class="chips" id="gchips"></div>
 
@@ -265,6 +267,47 @@ td.h{font-family:var(--heb);font-size:26px;direction:rtl;text-align:right;white-
   </div>
 </section>
 
+<!-- WEEKS -->
+<style>
+.wk .heb{font-size:1.2em}
+.wk h4{font-family:var(--display);font-weight:500;font-size:20px;margin:18px 0 4px}
+.wk h4:first-child{margin-top:4px}
+.wk ul,.wk ol{padding-left:22px}.wk li{margin:4px 0}
+.wk p.big,.wk .big{font-family:var(--heb);font-size:28px;direction:rtl;text-align:right;line-height:1.7;margin:8px 0}
+.wk p.big .heb{font-size:1em}
+.wk .heb-list li{font-size:24px;line-height:1.6}.wk .heb-list li .heb{font-size:1em}
+.wk table td{vertical-align:top}
+.wk table.abc td.h{font-size:30px}
+.wkhead{padding:24px 0 4px}
+.wkhead .kicker{font-size:14px;font-weight:700;color:var(--red);letter-spacing:.02em}
+.wkhead .goal{font-family:var(--display);font-style:italic;font-size:19px;margin-top:6px}
+.secn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--blue);color:var(--bg);font:700 15px var(--ui);margin-right:8px;vertical-align:2px}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px;margin-top:8px}
+.plan div{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--bg);font-size:14px}
+.plan b{display:block;font-size:13px;color:var(--blue)}
+.vtab td.h{font-size:28px}.vtab td.n{font-size:13px;color:var(--muted)}
+.task{border-top:1px solid var(--line);padding:12px 0}
+.task:first-of-type{border-top:0}
+.task .ck{border:0;padding:0;font-weight:700;font-size:17px}
+.task .tb{margin-left:32px}
+details.key{margin-top:8px;border:1px dashed var(--line);border-radius:10px;padding:6px 10px;background:var(--bg)}
+details.key summary{cursor:pointer;color:var(--blue);font-weight:700;font-size:15px;min-height:32px;display:flex;align-items:center}
+.wknav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:6px 0 40px}
+.wkl{display:grid;gap:10px;margin:12px 0 40px}
+.gl{display:grid;grid-template-columns:minmax(120px,max-content) 1fr;gap:6px 16px;margin:8px 0 0}.gl dt{font-weight:600}.gl dd{margin:0}@media(max-width:600px){.gl{grid-template-columns:1fr}.gl dd{margin:0 0 8px}}
+.wki{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.wki .num{font-family:var(--display);font-size:28px;color:var(--blue);width:44px;text-align:center}
+.wki b{font-family:var(--display);font-weight:500;font-size:20px;display:block}
+.wki .d{font-size:14px;color:var(--muted)}
+.wki .st{font-size:13px;color:var(--muted);text-align:right;white-space:nowrap}
+.wki.done{border-color:var(--ok)}.wki.done .st{color:var(--ok);font-weight:700}
+</style>
+<section data-view="weeks" class="wrap wk" hidden>
+  <nav class="subnav" aria-label="Languages"><a href="#weeks">Weekly lessons</a><a href="#grammar">Grammar reference</a><a href="#verses">Verses</a><a href="#roadmap">Roadmap</a></nav>
+  <div id="wkindex"></div>
+  <div id="wkpage" hidden></div>
+</section>
+
 <!-- VERSES -->
 <style>
 .verse .ref{font-family:var(--display);font-size:22px}
@@ -279,7 +322,7 @@ td.h{font-family:var(--heb);font-size:26px;direction:rtl;text-align:right;white-
 .btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer;font-size:15px}
 </style>
 <section data-view="verses" class="wrap" hidden>
-  <nav class="subnav" aria-label="Languages"><a href="#grammar">Hebrew grammar</a><a href="#verses">Verses</a><a href="#roadmap">Roadmap</a></nav>
+  <nav class="subnav" aria-label="Languages"><a href="#weeks">Weekly lessons</a><a href="#grammar">Grammar reference</a><a href="#verses">Verses</a><a href="#roadmap">Roadmap</a></nav>
   <div class="vhead"><h2>Verses read</h2><p class="muted">Tap a word to see its gloss. Try to read the whole verse first.</p>
   <div class="tools"><button class="btn" id="showall" type="button">Show all glosses</button><button class="btn" id="hideall" type="button">Hide all</button></div></div>
   <div id="verselist"></div>
@@ -342,7 +385,7 @@ summary{cursor:pointer;font-weight:700;min-height:32px}
 .ck input:checked + span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
 </style>
 <section data-view="roadmap" class="wrap" hidden>
-  <nav class="subnav" aria-label="Languages"><a href="#grammar">Hebrew grammar</a><a href="#verses">Verses</a><a href="#roadmap">Roadmap</a></nav>
+  <nav class="subnav" aria-label="Languages"><a href="#weeks">Weekly lessons</a><a href="#grammar">Grammar reference</a><a href="#verses">Verses</a><a href="#roadmap">Roadmap</a></nav>
   <div class="vhead"><h2>Roadmap</h2><p class="muted">Hebrew first, then Aramaic, then Greek. Restarted from zero on 8 Dec 2026; the first pass reached chapter 12. Check-offs save in this browser.</p></div>
   <p class="small muted pubonly" id="pubprog"></p>
   <div id="roadmap"></div>
@@ -441,6 +484,8 @@ input,select{font:16px var(--ui);color:var(--ink);background:var(--bg);border:1p
 {
 const $=id=>document.getElementById(id);
 const PROG_KEYS=['sl-road2','sl-sess','sl-known','u0done','u1done','rpDone'];
+/* weekly lessons: everyone keeps their own check-offs; the owner's are also saved for the public progress line */
+const SNAP_KEYS=PROG_KEYS.concat(['sl-wk']);
 const IS_PUBLIC=!!window.ARTICLES_PUBLIC;
 /* public site: show the owner's published progress, read-only */
 if(IS_PUBLIC){const P=(window.PUBLIC_PROGRESS&&window.PUBLIC_PROGRESS.data)||{};try{for(const k of PROG_KEYS){if(P[k]!=null)localStorage.setItem(k,JSON.stringify(P[k]));else localStorage.removeItem(k)}}catch(e){}}
@@ -451,10 +496,11 @@ const MY_SITE='https://xlantz.github.io/';
 if(/^https:\/\//.test(MY_SITE)){const m=$('mysite');m.href=MY_SITE;m.hidden=false;try{if(window.top===window){m.removeAttribute('target')}}catch(_){}}
 /* routing */
 const views=[...document.querySelectorAll('[data-view]')];
-function route(){const h=location.hash.slice(1);if(h==='journal'){location.replace('#articles');return}const cp=h.startsWith('course-')?h.slice(7):null;const name=cp?'course':views.some(v=>v.dataset.view===h)?h:'home';
+function route(){const h=location.hash.slice(1);if(h==='journal'){location.replace('#articles');return}const cp=h.startsWith('course-')?h.slice(7):null;const wkm=/^week-(\d+)$/.exec(h);const name=cp?'course':wkm?'weeks':views.some(v=>v.dataset.view===h)?h:'home';
+  if(name==='weeks')showWeek(wkm?+wkm[1]:0);
   if(name==='course')openCourse(cp||curPage||'course-home');
   views.forEach(v=>v.hidden=v.dataset.view!==name);
-  const grp={grammar:'lang',verses:'lang',roadmap:'lang','deep-dives':'articles'}[name]||name;
+  const grp={weeks:'lang',grammar:'lang',verses:'lang',roadmap:'lang','deep-dives':'articles'}[name]||name;
   document.querySelectorAll('#tabs a[data-g]').forEach(a=>{if(a.dataset.g===grp)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   document.querySelectorAll('.subnav a').forEach(a=>{if(a.getAttribute('href')==='#'+name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   window.scrollTo(0,0);if(name==='home')drawJourney()}
@@ -499,7 +545,7 @@ $('gchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 
 /* verses */
 const VS=[
- {ref:"Genesis 1:1",tr:"In the beginning God created the heavens and the earth.",w:[["בְּרֵאשִׁית","in the beginning"],["בָּרָא","he created"],["אֱלֹהִים","God"],["אֵת","[object marker]"],["הַשָּׁמַיִם","the heavens"],["וְאֵת","and [object]"],["הָאָרֶץ","the earth"]],n:"Verb before subject. Only God is ever the subject of בָּרָא."},
+ {ref:"Genesis 1:1",tr:"In the beginning God created the heavens and the earth.",w:[["בְּרֵאשִׁית","in the beginning"],["בָּרָא","he created"],["אֱלֹהִים","God"],["אֵת","[object marker]"],["הַשָּׁמַיִם","the heavens"],["וְאֵת","and [object]"],["הָאָרֶץ","the earth"]],n:"Verb before subject. When בָּרָא means \"create,\" only God is its subject."},
  {ref:"Psalm 82:1",tr:"God stands in the council of El; among the gods he judges.",w:[["אֱלֹהִים","God"],["נִצָּב","stands"],["בַּעֲדַת־אֵל","in the council of El"],["בְּקֶרֶב","in the midst of"],["אֱלֹהִים","gods"],["יִשְׁפֹּט","he judges"]],n:"Same word, two meanings: singular verbs make the first Elohim one God."},
  {ref:"Deuteronomy 6:4",tr:"Hear, O Israel: the LORD our God, the LORD is one.",w:[["שְׁמַע","hear!"],["יִשְׂרָאֵל","Israel"],["יְהוָה","the LORD"],["אֱלֹהֵינוּ","our God"],["יְהוָה","the LORD"],["אֶחָד","one"]],n:"The Shema. ־ֵינוּ is the plural-noun \"our.\""},
  {ref:"Ruth 1:16",tr:"Your people shall be my people, and your God my God.",w:[["עַמֵּךְ","your people (f)"],["עַמִּי","my people"],["וֵאלֹהַיִךְ","and your God (f)"],["אֱלֹהָי","my God"]],n:"Ruth to Naomi, so \"your\" is feminine. No verb needed."},
@@ -543,7 +589,7 @@ $('dopts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   $('dopts').dataset.lock=1;setTimeout(()=>{delete $('dopts').dataset.lock;nextQ()},ok?600:1400)});
 nextQ();
 $('j1').value=store.get('sl-j1','');$('j1').addEventListener('input',e=>store.set('sl-j1',e.target.value));
-const SP=[["Unit 0.1 · The library","BBH 1 · Letters א to כ"],["Unit 0.2 · From scroll to your phone","BBH 1 · Letters ל to ת and the five final forms"],["Unit 0.3 · Athens and Jerusalem","BBH 1 · Dagesh and the begadkefat letters"],["Unit 0.4","BBH 2 · Vowels: long and short"],["Unit 0.5","BBH 2 · Sheva and the hateph vowels"],["Unit 0.6","BBH 3 · Syllables, stress and three-letter roots"],["Unit 0.7","BBH 4 · Nouns: gender, number, dual"],["Unit 0.8","BBH 5 · The article and \"and\""],["Unit 0.9","BBH 6 · Prepositions"],["Unit 0.10","BBH 7 · Adjectives"],["Unit 0.11","BBH 8 · Pronouns and demonstratives"],["Unit 0.12","BBH 9 · Pronoun suffixes on nouns"],["Unit 0.13","Read Genesis 1:1 word by word (Verses tab)"],["Unit 0.14 · Unit 0 review","Flashcards review, then read Psalm 82:1"],["Unit 1 begins: Genesis 1","BBH 10 · The construct chain"]];
+const SP=[["Unit 0.1 · The library","Week 1 (BBH 1) · Letters א to כ"],["Unit 0.2 · From scroll to your phone","Week 1 (BBH 1) · Letters ל to ת and the five final forms"],["Unit 0.3 · Athens and Jerusalem","Week 1 (BBH 1) · Dagesh, then finish the Week 1 homework"],["Unit 0.4","Week 2 (BBH 2) · Vowels: long and short"],["Unit 0.5","Week 2 (BBH 2) · Sheva, hateph vowels, then finish the Week 2 homework"],["Unit 0.6","Week 3 (BBH 3) · Syllables, stress and three-letter roots"],["Unit 0.7","Week 4 (BBH 4) · Nouns: gender, number, dual"],["Unit 0.8","Week 5 (BBH 5) · The article and \"and\""],["Unit 0.9","Week 6 (BBH 6) · Prepositions"],["Unit 0.10","Week 7 (BBH 7) · Adjectives"],["Unit 0.11","Week 8 (BBH 8) · Pronouns and demonstratives"],["Unit 0.12","Week 9 (BBH 9) · Pronoun suffixes"],["Unit 0.13","Read Genesis 1:1 word by word (Verses tab)"],["Unit 0.14 · Unit 0 review","Flashcards review, then read Psalm 82:1"],["Unit 1 begins: Genesis 1","Week 10 (BBH 10) · The construct chain"]];
 let sd=store.get('sl-sess',{});
 function renderSess(){const n=SP.filter((_,i)=>sd[i]).length;$('sbar').style.width=Math.round(n/SP.length*100)+'%';$('stxt').textContent=`${n} of ${SP.length} sessions done`;
   $('sessions').innerHTML=SP.map(([a,b],i)=>`<label class="ck"><input type="checkbox" data-s="${i}" ${sd[i]?'checked':''}><span><b>Session ${i+1}</b> · ${a}<small>${b}</small></span></label>`).join('')}
@@ -587,7 +633,8 @@ if(STANDALONE){$('jdl').hidden=false}else capP('downloads').then(d=>{dl=d;if(d)$
 /* ---------- flashcards ---------- */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const HEB=/[֐-׿]/,GRK=/[Ͱ-Ͽ]/;
-const DK=window.DECKS||[];let known=store.get('sl-known',{});
+const WK=window.WEEKS||[];
+const DK=WK.map(w=>({id:'w'+String(w.n).padStart(2,'0'),g:'Hebrew weekly vocabulary',name:'Week '+String(w.n).padStart(2,'0')+' · '+w.title,cards:w.vocab})).concat(window.DECKS||[]);let known=store.get('sl-known',{});
 const wrapHeb=s=>esc(s).replace(/([֐-׿][֐-׿\s־׳״'·]*[֐-׿]|[֐-׿])/g,'<span class="h2" dir="rtl">$1</span>');
 function renderDecks(){let g='';$('decks').innerHTML=DK.map(d=>{const k=d.cards.filter((_,i)=>known[d.id+':'+i]).length;const head=d.g!==g?`<div class="dgroup">${esc(d.g)}</div>`:'';g=d.g;
   return head+`<div class="deck"><span><b>${esc(d.name)}</b><span class="small muted">${d.cards.length} cards · ${k} known</span></span><span class="acts"><button class="btn pri" type="button" data-study="${d.id}">Study</button><button class="btn" type="button" data-anki="${d.id}">Anki</button></span><div class="meter"><i style="width:${Math.round(k/d.cards.length*100)}%"></i></div></div>`}).join('')}
@@ -623,9 +670,52 @@ $('sclose').onclick=()=>{$('study').hidden=true;FS=null};
 addEventListener('keydown',e=>{if(!S||$('study').hidden||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
   if(e.key===' '||e.key==='Enter'){e.preventDefault();$('fc').click()}else if(FS.flip&&(e.key==='1'||e.key==='ArrowLeft'))$('fbar').querySelector('[data-r="0"]').click();else if(FS.flip&&(e.key==='2'||e.key==='ArrowRight'))$('fbar').querySelector('[data-r="1"]').click()});
 
+/* ---------- weekly lessons ---------- */
+let wk=store.get('sl-wk',{});
+const pad2=n=>String(n).padStart(2,'0');
+const HRUN=/([֐-׿יִ-ﭏ](?:[֐-׿יִ-ﭏ ]*[֐-׿יִ-ﭏ])?)/g;
+const hebHTML=html=>String(html).split(/(<[^>]+>)/).map(t=>t.charAt(0)==='<'?t:t.replace(HRUN,'<span class="heb" lang="he">$1</span>')).join('');
+const wkTicks=w=>{const s=wk[w.n];return s&&s.t?Object.keys(s.t).filter(k=>s.t[k]).length:0};
+function wkIndex(){
+  const pp=IS_PUBLIC&&window.PUBLIC_PROGRESS&&window.PUBLIC_PROGRESS.data&&window.PUBLIC_PROGRESS.data['sl-wk'];
+  const ownerDone=pp?WK.filter(w=>pp[w.n]&&pp[w.n].done).length:0;
+  const nDone=WK.filter(w=>wk[w.n]&&wk[w.n].done).length;
+  const next=WK.find(w=>!(wk[w.n]&&wk[w.n].done));
+  $('wkindex').innerHTML=`<div class="vhead"><h2>Weekly Hebrew lessons</h2><p class="muted">One grammar topic a week, from the alphabet to reading poetry fluently. Weeks 1–41 follow the order of <i>Basics of Biblical Hebrew</i> (Pratico and Van Pelt); weeks 42–52 go on to poetry, the history of the Hebrew text, a first taste of Aramaic, and a plan for fluent reading. No experience is needed: every term is explained when it first appears, and the glossary below the list explains the grammar words in plain English. Each week has the lesson with examples from real verses, the words to learn (ready to download for Anki) and homework with an answer key. Anyone can follow along: your check-offs are saved in your own browser.</p></div>
+  <div class="card"><h3>How a week works</h3><div class="plan"><div><b>Day 1</b>Read the lesson. Import the week's words into Anki.</div><div><b>Days 2–5</b>One or two homework tasks a day, plus 10–15 minutes of Anki.</div><div><b>Day 6</b>Check your answers, redo what you missed, read the verses aloud.</div><div><b>Day 7</b>Rest. Keep up your Anki reviews.</div></div>
+  <p class="small muted" style="margin-top:10px">About 4–5 hours a week. If a week feels shaky, repeat it before moving on: every week builds on the ones before. The BBH chapter is named on each week if you want the textbook and its workbook alongside.</p>
+  <div class="meter"><i style="width:${Math.round(nDone/WK.length*100)}%"></i></div><div class="small muted">${nDone} of ${WK.length} weeks complete${next?` · <a href="#week-${next.n}">Continue with Week ${next.n}</a>`:''}</div>
+  ${pp?`<p class="small muted">My own progress: ${ownerDone} of ${WK.length} weeks finished.</p>`:''}</div>
+  <div class="wkl">${WK.map(w=>{const d=wk[w.n]&&wk[w.n].done,t=wkTicks(w);return `<a class="wki${d?' done':''}" href="#week-${w.n}"><span class="num">${w.n}</span><span><b>${esc(w.title)}</b><span class="d">${hebHTML(esc(w.goal))}</span></span><span class="st">${d?'✓ Done':t?`${t} of ${w.hw.length} tasks`:esc(w.bbh)}</span></a>`}).join('')}</div>
+  <div class="card" id="wkgloss"><h3>Grammar words in plain English</h3><p class="small muted">Grammar has its own vocabulary. Here is what each word used in the lessons means.</p><dl class="gl">${(window.GLOSS||[]).map(([t,d])=>`<dt>${hebHTML(esc(t))}</dt><dd>${hebHTML(esc(d))}</dd>`).join('')}</dl></div>`}
+function wkPage(n){const w=WK.find(x=>x.n===n);if(!w)return false;const s=wk[n]||{t:{}};const did='w'+pad2(n);
+  const prev=WK.find(x=>x.n===n-1),next=WK.find(x=>x.n===n+1);
+  $('wkpage').innerHTML=`<div class="wkhead"><div class="kicker">WEEK ${n} OF ${WK.length} · ${esc(w.bbh)}</div><h2>${esc(w.title)}</h2><p class="goal">${hebHTML(esc(w.goal))}</p></div>
+  <div class="card"><h3><span class="secn">1</span>The lesson</h3>${hebHTML(w.grammar)}</div>
+  <div class="card"><h3><span class="secn">2</span>Words to learn <small>${w.vocab.length} words</small></h3>
+    <p class="small muted">Chosen from the most frequent words in the Hebrew Bible and fitted to this week's grammar.</p>
+    <div class="tools"><button class="btn pri" type="button" data-wa="anki">Download for Anki</button><button class="btn" type="button" data-wa="study">Study here</button>${w.drill?'<button class="btn" type="button" data-wa="drill">Drill the forms</button>':''}</div><p class="small muted" id="wkmsg" aria-live="polite"></p>
+    <table class="vtab"><thead><tr><th style="text-align:right">Hebrew</th><th>Meaning</th><th>Notes</th></tr></thead><tbody>${w.vocab.map(([h,g,nt])=>`<tr><td class="h">${esc(h)}</td><td>${esc(g)}</td><td class="n">${hebHTML(esc(nt||''))}</td></tr>`).join('')}</tbody></table>
+    <p class="small muted">The file imports into Anki as front/back cards, both directions, in a deck called <i>Scripture &amp; Languages::Week ${pad2(n)} · ${esc(w.title)}</i>. In Anki choose File → Import and pick the file.</p></div>
+  <div class="card"><h3><span class="secn">3</span>Homework</h3><p class="small muted">Do the tasks in order. Try each one before opening its answer key, and tick it off when you're done.</p>
+    ${w.hw.map(([t,b,k],i)=>`<div class="task"><label class="ck"><input type="checkbox" data-t="${i}" ${s.t&&s.t[i]?'checked':''}><span>${i+1}. ${hebHTML(esc(t))}</span></label><div class="tb">${hebHTML(b)}${k?`<details class="key"><summary>Answer key</summary>${hebHTML(k)}</details>`:''}</div></div>`).join('')}</div>
+  <div class="card"><h3><span class="secn">4</span>Finish the week</h3><p>You're ready for the next week when you can do this without notes: <b>${hebHTML(esc(w.goal.charAt(0).toLowerCase()+w.goal.slice(1)))}</b> And when you know about nine of every ten words in the deck.</p>
+    <div class="tools"><button class="btn pri" type="button" data-wa="done">${s.done?'✓ Week complete (tap to undo)':'Mark Week '+n+' complete'}</button></div></div>
+  <nav class="wknav" aria-label="Weeks">${prev?`<a class="btn" href="#week-${prev.n}">← Week ${prev.n}</a>`:'<span></span>'}<a class="btn" href="#weeks">All weeks</a>${next?`<a class="btn pri" href="#week-${next.n}">Week ${next.n} →</a>`:'<span></span>'}</nav>`;
+  $('wkpage').dataset.n=n;return true}
+function showWeek(n){const ok=n&&wkPage(n);$('wkpage').hidden=!ok;$('wkindex').hidden=!!ok;if(!ok)wkIndex();
+  document.querySelectorAll('[data-view="weeks"] .subnav a').forEach(a=>{if(a.getAttribute('href')==='#weeks')a.setAttribute('aria-current','page')})}
+function goDeck(id){location.hash='#flashcards';setTimeout(()=>startDeck(id),60)}
+$('wkpage').addEventListener('change',e=>{const i=e.target.dataset.t;if(i==null)return;const n=+$('wkpage').dataset.n;const s=wk[n]||(wk[n]={t:{}});s.t=s.t||{};if(e.target.checked)s.t[i]=1;else delete s.t[i];store.set('sl-wk',wk)});
+$('wkpage').addEventListener('click',e=>{const b=e.target.closest('button[data-wa]');if(!b)return;const n=+$('wkpage').dataset.n;const w=WK.find(x=>x.n===n);const id='w'+pad2(n);
+  if(b.dataset.wa==='anki'){const d=DK.find(x=>x.id===id);saveFile(fname(d),ankiFile([d]),$('wkmsg'))}
+  else if(b.dataset.wa==='study')goDeck(id);
+  else if(b.dataset.wa==='drill'&&DK.some(x=>x.id===w.drill))goDeck(w.drill);
+  else if(b.dataset.wa==='done'){const s=wk[n]||(wk[n]={t:{}});s.done=s.done?0:1;store.set('sl-wk',wk);b.textContent=s.done?'✓ Week complete (tap to undo)':'Mark Week '+n+' complete'}});
+
 /* ---------- progress portfolio ---------- */
 if(IS_PUBLIC){const pp=window.PUBLIC_PROGRESS;$('pubprog').textContent=pp&&pp.updated?'This is my own progress, updated '+new Date(pp.updated).toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'})+'. It is read-only.':'This is my own progress. It is read-only.'}
-else{let lastSnap='';const snap=()=>{const o={};for(const k of PROG_KEYS){try{const v=localStorage.getItem(k);if(v!=null)o[k]=JSON.parse(v)}catch(e){}}return o};
+else{let lastSnap='';const snap=()=>{const o={};for(const k of SNAP_KEYS){try{const v=localStorage.getItem(k);if(v!=null)o[k]=JSON.parse(v)}catch(e){}}return o};
   capP('db').then(d=>{if(!d)return;const push=async()=>{const o=snap();const s=JSON.stringify(o);if(s===lastSnap)return;lastSnap=s;try{await d.doc('progress/owner').set({data:o,updated:new Date().toISOString()})}catch(e){lastSnap=''}};push();setInterval(push,20000);addEventListener('pagehide',push)})}
 
 /* ---------- journal ---------- */
