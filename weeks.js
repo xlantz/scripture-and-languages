@@ -2269,8 +2269,8 @@ grammar:`
 <tr><td><b>טֶרֶם</b></td><td>before, not yet (+ imperfect)</td><td class="h">טֶרֶם יִהְיֶה בָאָרֶץ before it was in the land (Gen 2:5)</td></tr>
 <tr><td><b>עַד אֲשֶׁר</b></td><td>until</td><td class="h">עַד אֲשֶׁר אִם־עָשִׂיתִי until I have done (Gen 28:15)</td></tr>
 <tr><td><b>כַּאֲשֶׁר</b></td><td>as, just as; when</td><td class="h">כַּאֲשֶׁר דִּבֶּר אֵלָיו יְהוָה as the LORD had told him (Gen 12:4)</td></tr>
-<tr><td><b>אַחֲרֵי אֲשֶׁר</b></td><td>after</td><td></td></tr>
-<tr><td><b>יַעַן אֲשֶׁר</b></td><td>because</td><td></td></tr>
+<tr><td><b>אַחֲרֵי אֲשֶׁר</b></td><td>after</td><td class="h">אַחֲרֵי אֲשֶׁר הֻטַּמָּאָה after she has been defiled (Deut 24:4)</td></tr>
+<tr><td><b>יַעַן אֲשֶׁר</b></td><td>because</td><td class="h">יַעַן אֲשֶׁר עָשִׂיתָ אֶת־הַדָּבָר הַזֶּה because you have done this thing (Gen 22:16)</td></tr>
 </tbody></table>`,
 vocab:[
 ["טֶרֶם","before, not yet","terem · בְּטֶרֶם before"],
