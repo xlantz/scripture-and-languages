@@ -785,7 +785,7 @@ if(IS_PUBLIC){const pp=window.PUBLIC_PROGRESS;$('pubprog').textContent=pp&&pp.up
 /* ---------- journal ---------- */
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 let J=store.get('sl-journal',null)||(window.JOURNAL_SEED||[]).filter(s=>!store.get('sl-jdel',[]).includes(s.id)).map(x=>({...x}));const PUBLIC=!!window.ARTICLES_PUBLIC;if(PUBLIC)document.documentElement.classList.add('public');
-const SEED=window.JOURNAL_SEED||[];const fresh=x=>{const s=SEED.find(y=>y.id===x.id);return s&&!(x.rev>=6)?{...s}:x};
+const SEED=window.JOURNAL_SEED||[];const fresh=x=>{const s=SEED.find(y=>y.id===x.id);return s&&!(x.rev>=(s.rev||6))?{...s}:x};
 if(PUBLIC)J=SEED.map(x=>({...x}));
 J=J.filter(x=>!['reading','idea','Reading','Idea'].includes(x.kind)&&!(/^imp/.test(x.id)&&!SEED.some(y=>y.id===x.id))).map(fresh);let mode='local',db=null,editing=null,lastDel=null;
 const jstat=m=>$('jstat').textContent=m;
