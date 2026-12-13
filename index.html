@@ -479,7 +479,7 @@ input,select{font:16px var(--ui);color:var(--ink);background:var(--bg);border:1p
     <div class="fbar" id="fbar"></div>
   </div>
   <div id="decks"></div>
-  <details class="card"><summary>How to import into Anki</summary><p>In Anki (desktop 2.1.55 or newer), choose <b>File → Import</b> and pick the downloaded .txt file. The note type (Basic and reversed), the deck name and the tags are set by the file, so just press Import. Each chapter lands in its own subdeck under "Scripture &amp; Languages." On AnkiMobile or AnkiDroid, open the file from your Files app.</p></details>
+  <details class="card"><summary>How to import into Anki</summary><p>In Anki (desktop 2.1.55 or newer), choose <b>File → Import</b> and pick the downloaded .txt file. The note type (Basic and reversed), the deck name and the tags are set by the file. Before pressing Import, set <b>Match scope</b> to <b>Note type and deck</b>: many words appear in more than one deck, and with the default setting Anki would merge them instead of adding them to each deck. Each chapter lands in its own subdeck under "Scripture &amp; Languages." On AnkiMobile or AnkiDroid, open the file from your Files app.</p></details>
 </section>
 </main>
 
@@ -682,9 +682,10 @@ addEventListener('message',e=>{if(e.source!==cf.contentWindow||!e.data||e.data.s
 const capP=n=>new Promise(res=>{let tries=0;(function go(){if(window.claude&&window.claude.use){window.claude.use(n).then(res,()=>res(null))}else if(++tries>30)res(null);else setTimeout(go,100)})()});
 let dl=null;
 const STANDALONE=(()=>{try{return window.top===window}catch(_){return false}})();
+const ankiTip=n=>/\.txt$/.test(n)?' When you import it, set Match scope to "Note type and deck" so words shared by several decks go into each one.':'';
 async function saveFile(name,text,msgEl){
-  if(STANDALONE){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:name.endsWith('.json')?'application/json':'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();msgEl.textContent='Downloaded '+name+'.';return}const d=dl||await Promise.race([capP('downloads'),new Promise(r=>setTimeout(()=>r(null),4000))]);
-  if(d){try{await d.save({filename:name,data:text});msgEl.textContent='Saved '+name+'.';return}catch(err){msgEl.textContent='Download was declined or blocked.';return}}
+  if(STANDALONE){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:name.endsWith('.json')?'application/json':'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();msgEl.textContent='Downloaded '+name+'.'+ankiTip(name);return}const d=dl||await Promise.race([capP('downloads'),new Promise(r=>setTimeout(()=>r(null),4000))]);
+  if(d){try{await d.save({filename:name,data:text});msgEl.textContent='Saved '+name+'.'+ankiTip(name);return}catch(err){msgEl.textContent='Download was declined or blocked.';return}}
   try{await navigator.clipboard.writeText(text);msgEl.textContent='Downloads are not available here, so the file was copied. Paste it into a .txt file to import.'}catch(_){msgEl.textContent='Downloads and copying are both blocked in this view.'}}
 if(STANDALONE){$('jdl').hidden=false}else capP('downloads').then(d=>{dl=d;if(d)$('jdl').hidden=false});
 
@@ -704,7 +705,9 @@ function ankiRow(c,d,all){const front=HEB.test(c[0])?`<div dir="rtl" style="font
   const tag='SL '+d.id+' '+d.g.replace(/\s+/g,'_');return [front,back,tag].concat(all?['Scripture & Languages::'+d.name.replace(/::/g,' ')]:[]).join('\t')}
 function ankiFile(ds){const all=ds.length>1;const h=['#separator:tab','#html:true','#notetype:Basic (and reversed card)','#tags column:3'];
   if(all)h.push('#deck column:4');else h.push('#deck:Scripture & Languages::'+ds[0].name);
-  return h.concat(ds.flatMap(d=>d.cards.map(c=>ankiRow(c,d,all)))).join('\n')+'\n'}
+  return h.concat(ds.flatMap(d=>ankiMerge(d.cards).map(c=>ankiRow(c,d,all)))).join('\n')+'\n'}
+/* Anki treats two cards with the same front as one note, so cards that share a front within a deck are joined into one */
+function ankiMerge(cards){const m=new Map();for(const c of cards){const k=clean(c[0]);const o=m.get(k);if(o){o[1]=o[1]+'; '+c[1];o[2]=[o[2],c[2]].filter(Boolean).join(' | ')}else m.set(k,[c[0],c[1],c[2]||''])}return [...m.values()]}
 const fname=d=>('SL-'+d.name).replace(/[^\w\- ]+/g,'').replace(/\s+/g,'-').replace(/-+/g,'-')+'.txt';
 $('ankiall').onclick=()=>saveFile('Scripture-and-Languages-all-decks.txt',ankiFile(DK),$('ankimsg'));
 let FS=null,rev=false;
