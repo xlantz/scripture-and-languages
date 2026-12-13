@@ -117,7 +117,7 @@ grammar:`
 <p>The three <b>hateph</b> ("hurried") vowels mostly appear under gutturals (א ה ח ע), which cannot take a plain vocal sheva: <b>אֱלֹהִים</b> ʾĕlōhîm, "God"; <b>אֲנִי</b> ʾănî, "I."</p>
 
 <h4>Vowel letters</h4>
-<p>Before the Masoretes, scribes already used three consonants to hint at vowels: <b>ה</b> at the end of a word (־ָה, ־ֶה), <b>ו</b> for o or u (וֹ, וּ), and <b>י</b> for i or e (ִי, ֵי). These are called <i>matres lectionis</i>, "mothers of reading." When they work as vowels, they are not pronounced as consonants: <b>תּוֹרָה</b> is to-ra, not to-v-ra-h.</p>
+<p>Before the Masoretes, scribes already used three consonants to hint at vowels: <b>ה</b> at the end of a word (־ָה, ־ֶה), <b>ו</b> for o or u (וֹ, וּ), and <b>י</b> for i or e (ִי, ֵי). These are called <i>matres lectionis</i>, "mothers of reading." When they work as vowels, they are not pronounced as consonants: <b>תּוֹרָה</b> is said to-ra: the ו and the final ה are not said as v or h.</p>
 
 <h4>Two special cases</h4>
 <p><b>Furtive patach.</b> A patach under a final <b>ח</b> or <b>ע</b> (or <b>הּ</b>) is said <i>before</i> the letter: <b>רוּחַ</b> ru-ach, "spirit"; <b>יְהוֹשֻׁעַ</b> ye-ho-shu-a.</p>
@@ -252,7 +252,7 @@ grammar:`
 </tbody></table>
 
 <h4>Plural in form, singular in meaning</h4>
-<p>A few nouns are always plural in form: <b>שָׁמַיִם</b> heavens, <b>מַיִם</b> water, <b>פָּנִים</b> face. <b>אֱלֹהִים</b> is plural in form; with a singular verb it means the one God. In Genesis 1:1, <b>בָּרָא אֱלֹהִים</b>, the verb בָּרָא is singular: "God created." With plural words around it, it can mean "gods" (Psalm 82:1, the second אֱלֹהִים).</p>
+<p>A few nouns are always plural in form: <b>שָׁמַיִם</b> heavens, <b>מַיִם</b> water, <b>פָּנִים</b> face. <b>אֱלֹהִים</b> is plural in form; with a singular verb it means the one God. In Genesis 1:1, <b>בָּרָא אֱלֹהִים</b>, the verb בָּרָא is singular: "God created." When the context points to many, it means "gods": in Psalm 82:1 God stands "in the midst of the אֱלֹהִים," the gods of his council.</p>
 
 <h4>Lexical form</h4>
 <p>Dictionaries list a noun in its singular form (for most nouns, the masculine singular). So to look up <b>מְלָכִים</b> you find <b>מֶלֶךְ</b>.</p>`,
@@ -419,7 +419,7 @@ grammar:`
 <tr><td>bad</td><td class="h">רַע</td><td class="h">רָעָה</td><td class="h">רָעִים</td><td class="h">רָעוֹת</td></tr>
 <tr><td>many</td><td class="h">רַב</td><td class="h">רַבָּה</td><td class="h">רַבִּים</td><td class="h">רַבּוֹת</td></tr>
 </tbody></table>
-<p>Like nouns, a qamets far from the stress reduces (<b>גָּדוֹל → גְּדוֹלָה</b>), and some adjectives double their last letter before an ending (<b>רַב → רַבִּים</b>). Spelling varies: <b>גְּדֹלוֹת</b> or <b>גְּדֹלוֹת</b>.</p>
+<p>Like nouns, a qamets far from the stress reduces (<b>גָּדוֹל → גְּדוֹלָה</b>), and some adjectives double their last letter before an ending (<b>רַב → רַבִּים</b>). Spelling varies: <b>גְּדוֹלוֹת</b> or <b>גְּדֹלוֹת</b>.</p>
 
 <h4>1. Describing (attributive)</h4>
 <p>The adjective comes <b>after</b> the noun and matches it in gender, number <b>and definiteness</b>:</p>
@@ -874,7 +874,7 @@ vocab:[
 hw:[
 ["Fill the chart","<p>Write all nine Qal perfect forms of <b>כָּתַב</b> \"write.\" Then do the same for <b>זָכַר</b> \"remember\" without looking.</p>","<p>כָּתַב · כָּתְבָה · כָּתַבְתָּ · כָּתַבְתְּ · כָּתַבְתִּי · כָּתְבוּ · כְּתַבְתֶּם · כְּתַבְתֶּן · כָּתַבְנוּ</p><p>זָכַר · זָכְרָה · זָכַרְתָּ · זָכַרְתְּ · זָכַרְתִּי · זָכְרוּ · זְכַרְתֶּם · זְכַרְתֶּן · זָכַרְנוּ</p>"],
 ["Parse and translate","<ol class=\"heb-list\"><li>עָמַדְתִּי</li><li>נָפְלוּ</li><li>שְׁכַחְתֶּם</li><li>כָּרַתְנוּ</li><li>בָּטְחָה</li><li>שָׂרַפְתָּ</li><li>פָּקַד</li><li>שָׁפַכְתְּ</li></ol>","<ol><li>Qal pf 1cs, I stood</li><li>Qal pf 3cp, they fell</li><li>Qal pf 2mp, you (pl) forgot</li><li>Qal pf 1cp, we cut</li><li>Qal pf 3fs, she trusted</li><li>Qal pf 2ms, you burned</li><li>Qal pf 3ms, he visited / appointed</li><li>Qal pf 2fs, you (f) poured out</li></ol>"],
-["Read three verses","<p>Translate, then check the tense you chose:</p><ol class=\"heb-list\"><li>וְאָנֹכִי לֹא יָדָעְתִּי (Gen 28:16)</li><li>לְךָ לְבַדְּךָ חָטָאתִי (Ps 51:6; 51:4 in English)</li><li>אֲנִי בְּחַסְדְּךָ בָטַחְתִּי (Ps 13:6; 13:5 in English)</li></ol>","<ol><li>\"And I did not know [it].\" Jacob, waking at Bethel.</li><li>\"Against you, you only, have I sinned.\"</li><li>\"But I have trusted in your mercy.\" English often uses a present: \"I trust.\"</li></ol>"],
+["Read three verses","<p>Translate, then check the tense you chose:</p><ol class=\"heb-list\"><li>וְאָנֹכִי לֹא יָדָעְתִּי (Gen 28:16)</li><li>לְךָ לְבַדְּךָ חָטָאתִי (Ps 51:6; 51:4 in English)</li><li>וַאֲנִי בְּחַסְדְּךָ בָטַחְתִּי (Ps 13:6; 13:5 in English)</li></ol>","<ol><li>\"And I did not know [it].\" Jacob, waking at Bethel.</li><li>\"Against you, you only, have I sinned.\"</li><li>\"But I have trusted in your mercy.\" English often uses a present: \"I trust.\"</li></ol>"],
 ["Make it yours","<p>Write five short Hebrew sentences about your week using this week's verbs in the perfect, such as <b>שָׁמַרְתִּי אֶת־הַתּוֹרָה</b>. Read them aloud twice.</p>",""]]});
 
 window.WEEKS.push({n:14,title:"The Qal perfect: weak verbs",bbh:"Part 2 · The Qal verb",drill:"",
@@ -2264,7 +2264,7 @@ grammar:`
 
 <h4>Purpose, time and manner</h4>
 <table class="stack"><tbody>
-<tr><td><b>לְמַעַן</b></td><td>so that</td><td class="h">לְמַעַן יַאֲרִכֻן יָמֶיךָ that your days may be long (Exod 20:12)</td></tr>
+<tr><td><b>לְמַעַן</b></td><td>so that</td><td class="h">לְמַעַן יַאֲרִכוּן יָמֶיךָ that your days may be long (Exod 20:12)</td></tr>
 <tr><td><b>פֶּן</b></td><td>lest, so that not</td><td class="h">פֶּן־נָפוּץ lest we be scattered (Gen 11:4)</td></tr>
 <tr><td><b>טֶרֶם</b></td><td>before, not yet (+ imperfect)</td><td class="h">טֶרֶם יִהְיֶה בָאָרֶץ before it was in the land (Gen 2:5)</td></tr>
 <tr><td><b>עַד אֲשֶׁר</b></td><td>until</td><td class="h">עַד אֲשֶׁר אִם־עָשִׂיתִי until I have done (Gen 28:15)</td></tr>
