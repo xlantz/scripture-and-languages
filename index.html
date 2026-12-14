@@ -565,7 +565,7 @@ function route(){const h=location.hash.slice(1);if(h==='journal'){location.repla
 addEventListener('hashchange',route);
 
 /* alphabet */
-const L=[["א","Alef","silent · ox"],["ב","Bet","b / v · house"],["ג","Gimel","g · camel"],["ד","Dalet","d · door"],["ה","He","h · behold"],["ו","Vav","v · hook"],["ז","Zayin","z · weapon"],["ח","Het","ch · fence"],["ט","Tet","t · coil"],["י","Yod","y · hand"],["כ","Kaf","k / kh · palm","ך"],["ל","Lamed","l · goad"],["מ","Mem","m · water","ם"],["נ","Nun","n · fish","ן"],["ס","Samekh","s · prop"],["ע","Ayin","silent · eye"],["פ","Pe","p / f · mouth","ף"],["צ","Tsade","ts · hook","ץ"],["ק","Qof","q · back of head"],["ר","Resh","r · head"],["שׂשׁ","Sin / Shin","s / sh"],["ת","Tav","t · mark"]];
+const L=[["א","Alef","silent · ox"],["ב","Bet","b / v · house"],["ג","Gimel","g · camel"],["ד","Dalet","d · door"],["ה","He","h · behold"],["ו","Vav","v · hook"],["ז","Zayin","z · weapon"],["ח","Het","ch · fence"],["ט","Tet","t · coil"],["י","Yod","y · hand"],["כ","Kaf","k / kh · palm","ך"],["ל","Lamed","l · goad"],["מ","Mem","m · water","ם"],["נ","Nun","n · fish","ן"],["ס","Samekh","s · prop"],["ע","Ayin","silent · eye"],["פ","Pe","p / f · mouth","ף"],["צ","Tsade","ts · fishhook","ץ"],["ק","Qof","q · back of head"],["ר","Resh","r · head"],["שׂשׁ","Sin / Shin","s / sh"],["ת","Tav","t · mark"]];
 $('letters').innerHTML=L.map(([g,n,s,f])=>`<div class="lt"><span class="g">${f?`<i>${f}</i>`:''}${g}</span><b>${n}</b><span>${s}</span></div>`).join('');
 
 /* vowels */
