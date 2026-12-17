@@ -32,7 +32,7 @@ grammar:`
 <tr><td class="h">ת</td><td>Tav</td><td>t</td><td>t</td></tr>
 </tbody></table>
 <p class="small muted">Sin and shin count as one letter in the alphabet. The second column of shapes (ך ם ן ף ץ) are final forms.</p>
-<p class="small muted">These "square" letters are not the oldest Hebrew script. Before the exile, Hebrew was written in Paleo-Hebrew letters; see <a href="#scripts">Ancient Hebrew scripts</a>.</p>
+<p class="small muted">To learn to write them by hand, in print and in cursive, see <a href="#writing">Writing Hebrew</a>. These "square" letters are not the oldest Hebrew script. Before the exile, Hebrew was written in Paleo-Hebrew letters; see <a href="#scripts">Ancient Hebrew scripts</a>.</p>
 
 <h4>Five final forms</h4>
 <p>Five letters change shape at the end of a word: <b>כ → ך</b>, <b>מ → ם</b>, <b>נ → ן</b>, <b>פ → ף</b>, <b>צ → ץ</b>. Same letter, same sound, different shape. Four of them drop below the line; final mem is a closed box. Compare <b>מֶלֶךְ</b> "king": the כ at the end is written ך.</p>

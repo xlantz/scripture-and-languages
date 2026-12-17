@@ -87,6 +87,7 @@ button{font:inherit;color:inherit}
   <a class="tile startcta priv" href="#start"><span class="h">אָלֶף</span><b>Begin again: Session 1</b><span class="d">Both tracks from step one, side by side: "The library" and the first eleven Hebrew letters.</span></a>
   <div class="grid">
     <a class="tile" href="#weeks"><span class="h">שָׁבוּעַ</span><b>Weekly Hebrew lessons</b><span class="d">One grammar topic a week: the lesson with examples, the words to learn (ready for Anki) and homework with answer keys.</span></a>
+    <a class="tile" href="#writing"><span class="h ky">כתב</span><b>Writing Hebrew</b><span class="d">How to write the print letters by hand, the everyday cursive script, look-alikes to keep apart, a quiz and practice.</span></a>
     <a class="tile" href="#scripts"><span class="h phn">𐤀𐤁</span><b>Ancient Hebrew scripts</b><span class="d">Before the square letters: the alphabet's origins, Paleo-Hebrew with a letter chart, the great inscriptions, and the switch to Aramaic script.</span></a>
     <a class="tile" href="#aramaic"><span class="h">אֲרָמִית</span><b>Weekly Aramaic lessons</b><span class="d">After Hebrew: 29 weeks of Biblical Aramaic, from the grammar to reading every Aramaic chapter of Daniel and Ezra.</span></a>
     <a class="tile" href="#greek"><span class="g">Ἑλληνική</span><b>Weekly Greek lessons</b><span class="d">52 weeks of New Testament Greek: the whole grammar, then reading key chapters, with nearly every word of the New Testament in the decks.</span></a>
@@ -170,7 +171,7 @@ td.h{font-family:var(--heb);font-size:26px;direction:rtl;text-align:right;white-
 .flip td.h{color:var(--red)}
 </style>
 <section data-view="grammar" class="wrap" hidden>
-  <nav class="subnav" aria-label="Languages"><a href="#weeks">Hebrew weeks</a><a href="#scripts">Ancient scripts</a><a href="#aramaic">Aramaic weeks</a><a href="#greek">Greek weeks</a><a href="#grammar">Grammar reference</a><a href="#verses">Verses</a><a href="#roadmap">Roadmap</a></nav>
+  <nav class="subnav" aria-label="Languages"><a href="#weeks">Hebrew weeks</a><a href="#writing">Writing Hebrew</a><a href="#scripts">Ancient scripts</a><a href="#aramaic">Aramaic weeks</a><a href="#greek">Greek weeks</a><a href="#grammar">Grammar reference</a><a href="#verses">Verses</a><a href="#roadmap">Roadmap</a></nav>
   <div class="vhead"><h2>Hebrew grammar</h2><p class="muted">Following <i>Basics of Biblical Hebrew</i> chapter by chapter. Tap a topic to jump.</p></div>
   <div class="chips" id="gchips"></div>
 
@@ -309,7 +310,7 @@ details.key summary{cursor:pointer;color:var(--blue);font-weight:700;font-size:1
 .wki.done{border-color:var(--ok)}.wki.done .st{color:var(--ok);font-weight:700}
 </style>
 <section data-view="weeks" class="wrap wk" hidden>
-  <nav class="subnav" aria-label="Languages"><a href="#weeks">Hebrew weeks</a><a href="#scripts">Ancient scripts</a><a href="#aramaic">Aramaic weeks</a><a href="#greek">Greek weeks</a><a href="#grammar">Grammar reference</a><a href="#verses">Verses</a><a href="#roadmap">Roadmap</a></nav>
+  <nav class="subnav" aria-label="Languages"><a href="#weeks">Hebrew weeks</a><a href="#writing">Writing Hebrew</a><a href="#scripts">Ancient scripts</a><a href="#aramaic">Aramaic weeks</a><a href="#greek">Greek weeks</a><a href="#grammar">Grammar reference</a><a href="#verses">Verses</a><a href="#roadmap">Roadmap</a></nav>
   <div id="wkindex"></div>
   <div id="wkpage" hidden></div>
 </section>
@@ -328,6 +329,123 @@ details.key summary{cursor:pointer;color:var(--blue);font-weight:700;font-size:1
 .btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer;font-size:15px}
 </style>
 <style>
+@font-face{font-family:"Ktav Yad CLM";src:url("fonts/KtavYadCLM.woff") format("woff");font-display:swap}
+.ky{font-family:"Ktav Yad CLM",var(--heb);direction:rtl;unicode-bidi:isolate}
+.wr td.h{font-family:var(--heb);font-size:26px;line-height:1.3;white-space:nowrap}
+.wr td.kc{font-size:34px;line-height:1.5;white-space:nowrap;color:var(--blue)}
+.wr .kline{font-size:34px;line-height:1.6;color:var(--blue);text-align:right}
+.wr .big2{font-size:30px;text-align:right}
+.wr .pairs td{vertical-align:middle}
+.wr .wq{text-align:center}.wr .wq .big{font-size:96px;line-height:1.5;color:var(--blue);min-height:150px}
+.wr .wq .opts button{font-family:var(--heb);font-size:26px}
+.wr .task{border-top:1px solid var(--line);padding:8px 0}
+.wr ul li,.wr ol li{margin:5px 0}
+</style>
+<section data-view="writing" class="wrap wr" hidden>
+  <nav class="subnav" aria-label="Languages"><a href="#weeks">Hebrew weeks</a><a href="#writing">Writing Hebrew</a><a href="#scripts">Ancient scripts</a><a href="#aramaic">Aramaic weeks</a><a href="#greek">Greek weeks</a><a href="#grammar">Grammar reference</a><a href="#verses">Verses</a><a href="#roadmap">Roadmap</a></nav>
+  <div class="vhead"><h2>Writing Hebrew by hand</h2><p class="muted">How to write the printed letters you read in the Bible, and the cursive script Israelis use every day, with look-alikes to keep apart and practice.</p></div>
+  <div class="chips" id="wrchips"><button type="button" data-j="wr-two">Two scripts</button><button type="button" data-j="wr-rules">Basic rules</button><button type="button" data-j="wr-print">Print letters</button><button type="button" data-j="wr-cursive">Cursive chart</button><button type="button" data-j="wr-alike">Look-alikes</button><button type="button" data-j="wr-quiz">Quiz</button><button type="button" data-j="wr-practice">Practice</button><button type="button" data-j="wr-more">Other scripts</button></div>
+
+  <div class="card" id="wr-two"><h3>Two ways to write the same letters</h3>
+    <div class="two">
+      <div class="half"><span class="tag">For reading the Bible</span><h4>Print <span class="heb">כְּתַב דְּפוּס</span></h4><p class="heb big2">שָׁלוֹם</p><p class="small">The block letters of printed Bibles, books and this site. Write these when you copy verses or make flashcards, so your notes match the text you read.</p></div>
+      <div class="half"><span class="tag">For everyday writing</span><h4>Cursive <span class="heb">כְּתַב יָד</span></h4><p class="kline"><span class="ky" dir="rtl">שלום</span></p><p class="small">The handwriting of modern Israel, used for notes, letters and school work. It grew from the Ashkenazi cursive of Central and Eastern Europe. Some cursive letters look nothing like their print forms, so learn them as new shapes.</p></div>
+    </div>
+    <p class="small muted">Both are the same 22 letters with the same five final forms. Only the shapes differ.</p>
+  </div>
+
+  <div class="card" id="wr-rules"><h3>Rules for both scripts</h3>
+    <ul>
+      <li><b>Right to left.</b> Start each line at the right margin. Within a letter, most strokes also go from the right and from the top.</li>
+      <li><b>Letters stay separate.</b> Hebrew has no joining strokes like English cursive. Leave a little space between letters and a clear gap between words.</li>
+      <li><b>Keep an even height.</b> Print letters hang from an imaginary top line. Only <span class="heb">ל</span> rises above it, and only <span class="heb">ך ן ף ץ</span> and <span class="heb">ק</span> drop below the bottom line.</li>
+      <li><b>In cursive</b> the letters sit between two lines instead. <span class="heb">ל</span>, <span class="heb">ף</span> and <span class="heb">ץ</span> rise above, and <span class="heb">ך</span>, <span class="heb">ן</span> and <span class="heb">ק</span> drop below.</li>
+      <li><b>Vowels last.</b> If you add vowel points, write the whole word in consonants first, then add the dots and dashes, the dagesh and the shin/sin dot. Everyday cursive is written without vowels.</li>
+    </ul>
+  </div>
+
+  <div class="card" id="wr-print"><h3>Writing the print letters</h3>
+    <p>Hand-printed Hebrew uses simple strokes. Draw the <b>top stroke first, from right to left</b>, then the down strokes from top to bottom. The details below are the ones that tell letters apart, so exaggerate them a little.</p>
+    <table class="pairs"><tbody><tr><td class="h">ב כ</td><td><span class="heb">ב</span> has a little tail where the base sticks out on the right; <span class="heb">כ</span> is round with no tail.</td></tr><tr><td class="h">ג נ</td><td><span class="heb">ג</span> has a foot kicking out to the left at the bottom; <span class="heb">נ</span> sits on a flat base.</td></tr><tr><td class="h">ד ר ך</td><td><span class="heb">ד</span> has a sharp corner where the roof sticks out past the leg; <span class="heb">ר</span> is rounded; <span class="heb">ך</span>'s leg drops below the line.</td></tr><tr><td class="h">ה ח ת</td><td><span class="heb">ה</span> has a gap between the roof and its left leg; <span class="heb">ח</span>'s left leg touches the roof; <span class="heb">ת</span> has a little foot at the bottom left.</td></tr><tr><td class="h">ו ז ן י</td><td><span class="heb">ו</span> reaches the bottom line; <span class="heb">ז</span> has a wider cap; <span class="heb">ן</span> drops below the line; <span class="heb">י</span> is small and stays at the top.</td></tr><tr><td class="h">ם ס</td><td><span class="heb">ם</span> has square corners; <span class="heb">ס</span> is rounded at the bottom.</td></tr><tr><td class="h">ע צ</td><td><span class="heb">ע</span>'s two arms meet in a tail that sweeps left along the bottom; <span class="heb">צ</span> has a straight back with a small arm on the right.</td></tr></tbody></table>
+    <div class="note">Write the five final forms (ך ם ן ף ץ) only at the end of a word. In the middle of a word always use כ מ נ פ צ.</div>
+  </div>
+
+  <div class="card" id="wr-cursive"><h3>The cursive letters</h3>
+    <p>Print on the right, cursive next to it. The notes point out what to watch for. Handwriting varies from person to person; these are the standard shapes taught in Israel.</p>
+    <table class="stack wrc"><thead><tr><th>Print</th><th>Cursive</th><th>Name</th><th>Tip</th></tr></thead><tbody>
+<tr><td class="h">א</td><td class="kc"><span class="ky" dir="rtl">א</span></td><td><b>Alef</b></td><td class="small">A tall slanted stroke on the left and a small c beside it on the right.</td></tr>
+<tr><td class="h">ב</td><td class="kc"><span class="ky" dir="rtl">ב</span></td><td><b>Bet</b></td><td class="small">A rounded curve on a base line.</td></tr>
+<tr><td class="h">ג</td><td class="kc"><span class="ky" dir="rtl">ג</span></td><td><b>Gimel</b></td><td class="small"></td></tr>
+<tr><td class="h">ד</td><td class="kc"><span class="ky" dir="rtl">ד</span></td><td><b>Dalet</b></td><td class="small">Rounded, a little like a small 3. Don't copy the print corner.</td></tr>
+<tr><td class="h">ה</td><td class="kc"><span class="ky" dir="rtl">ה</span></td><td><b>He</b></td><td class="small">A curve plus a short separate stroke inside on the left.</td></tr>
+<tr><td class="h">ו</td><td class="kc"><span class="ky" dir="rtl">ו</span></td><td><b>Vav</b></td><td class="small">A short straight stroke.</td></tr>
+<tr><td class="h">ז</td><td class="kc"><span class="ky" dir="rtl">ז</span></td><td><b>Zayin</b></td><td class="small">Has a bend and hook, so it isn't confused with <span class="heb">ו</span>.</td></tr>
+<tr><td class="h">ח</td><td class="kc"><span class="ky" dir="rtl">ח</span></td><td><b>Het</b></td><td class="small">Like an n.</td></tr>
+<tr><td class="h">ט</td><td class="kc"><span class="ky" dir="rtl">ט</span></td><td><b>Tet</b></td><td class="small">A rounded loop.</td></tr>
+<tr><td class="h">י</td><td class="kc"><span class="ky" dir="rtl">י</span></td><td><b>Yod</b></td><td class="small">A small stroke up high.</td></tr>
+<tr><td class="h">כ</td><td class="kc"><span class="ky" dir="rtl">כ</span></td><td><b>Kaf</b></td><td class="small">Like a backwards c, curving all the way round the bottom.</td></tr>
+<tr><td class="h">ך</td><td class="kc"><span class="ky" dir="rtl">ך</span></td><td><b>Final kaf</b></td><td class="small">Drops below the line.</td></tr>
+<tr><td class="h">ל</td><td class="kc"><span class="ky" dir="rtl">ל</span></td><td><b>Lamed</b></td><td class="small">Rises above the line.</td></tr>
+<tr><td class="h">מ</td><td class="kc"><span class="ky" dir="rtl">מ</span></td><td><b>Mem</b></td><td class="small">A little like an N.</td></tr>
+<tr><td class="h">ם</td><td class="kc"><span class="ky" dir="rtl">ם</span></td><td><b>Final mem</b></td><td class="small"></td></tr>
+<tr><td class="h">נ</td><td class="kc"><span class="ky" dir="rtl">נ</span></td><td><b>Nun</b></td><td class="small">Like a J.</td></tr>
+<tr><td class="h">ן</td><td class="kc"><span class="ky" dir="rtl">ן</span></td><td><b>Final nun</b></td><td class="small">A long straight stroke that drops below the line.</td></tr>
+<tr><td class="h">ס</td><td class="kc"><span class="ky" dir="rtl">ס</span></td><td><b>Samekh</b></td><td class="small">A closed circle, like o.</td></tr>
+<tr><td class="h">ע</td><td class="kc"><span class="ky" dir="rtl">ע</span></td><td><b>Ayin</b></td><td class="small"></td></tr>
+<tr><td class="h">פ</td><td class="kc"><span class="ky" dir="rtl">פ</span></td><td><b>Pe</b></td><td class="small"></td></tr>
+<tr><td class="h">ף</td><td class="kc"><span class="ky" dir="rtl">ף</span></td><td><b>Final pe</b></td><td class="small">Rises above the line.</td></tr>
+<tr><td class="h">צ</td><td class="kc"><span class="ky" dir="rtl">צ</span></td><td><b>Tsade</b></td><td class="small">Like a 3.</td></tr>
+<tr><td class="h">ץ</td><td class="kc"><span class="ky" dir="rtl">ץ</span></td><td><b>Final tsade</b></td><td class="small">Rises above the line.</td></tr>
+<tr><td class="h">ק</td><td class="kc"><span class="ky" dir="rtl">ק</span></td><td><b>Qof</b></td><td class="small">A curved top and a separate stroke that drops below the line.</td></tr>
+<tr><td class="h">ר</td><td class="kc"><span class="ky" dir="rtl">ר</span></td><td><b>Resh</b></td><td class="small">Just a hooked stroke, open at the bottom.</td></tr>
+<tr><td class="h">ש</td><td class="kc"><span class="ky" dir="rtl">ש</span></td><td><b>Shin</b></td><td class="small">A little like an e.</td></tr>
+<tr><td class="h">ת</td><td class="kc"><span class="ky" dir="rtl">ת</span></td><td><b>Tav</b></td><td class="small">Like <span class="heb">ח</span> with a tail curling left at the bottom.</td></tr>
+    </tbody></table>
+    <p class="small muted">Cursive shown in the Ktav Yad font by Maxim Iorsh (Culmus project, GNU GPL v2).</p>
+  </div>
+
+  <div class="card" id="wr-alike"><h3>Look-alikes in cursive</h3>
+    <table class="pairs"><tbody><tr><td class="h">ח ת</td><td class="kc"><span class="ky" dir="rtl">ח ת</span></td><td><span class="heb">ת</span> is <span class="heb">ח</span> with a tail curling to the left at the bottom.</td></tr><tr><td class="h">כ ר</td><td class="kc"><span class="ky" dir="rtl">כ ר</span></td><td><span class="heb">כ</span> curves all the way round the bottom; <span class="heb">ר</span> is just a hook.</td></tr><tr><td class="h">ו י ן</td><td class="kc"><span class="ky" dir="rtl">ו י ן</span></td><td>Length is everything: <span class="heb">י</span> is a tick up high, <span class="heb">ו</span> reaches the line, <span class="heb">ן</span> drops below it.</td></tr><tr><td class="h">ד צ</td><td class="kc"><span class="ky" dir="rtl">ד צ</span></td><td>Both can look like a 3. <span class="heb">צ</span> is taller.</td></tr><tr><td class="h">ס ם</td><td class="kc"><span class="ky" dir="rtl">ס ם</span></td><td><span class="heb">ס</span> is a plain circle; <span class="heb">ם</span> has a tail at the bottom left.</td></tr></tbody></table>
+  </div>
+
+  <div class="card" id="wr-quiz"><h3>Quiz: read the cursive</h3>
+    <p>Which print letter is this? Twenty rounds, all 27 shapes in the mix.</p>
+    <div class="wq"><div class="ky big" id="wqL" dir="rtl"></div><div class="opts" id="wqO"></div><p class="small muted" id="wqS" aria-live="polite"></p><button class="btn" type="button" id="wqN">Start again</button></div>
+  </div>
+
+  <div class="card" id="wr-practice"><h3>Practice</h3>
+    <ol>
+      <li>Write the alphabet three times in print, saying each name aloud. Then write it three times in cursive.</li>
+      <li>Write the five final forms in both scripts, each next to its regular form.</li>
+      <li>Copy Genesis 1:1 in print with all the vowel points. Write the consonants first, then the points.</li>
+      <li>Turn each cursive line below into print, then check the answer.</li>
+    </ol>
+    <div class="tasks">
+<div class="task"><p>1.</p><p class="kline"><span class="ky" dir="rtl">שמע ישראל יהוה אלהינו יהוה אחד</span></p><details class="key"><summary>Answer</summary><p class="heb big2">שמע ישראל יהוה אלהינו יהוה אחד</p><p>שְׁמַע יִשְׂרָאֵל יְהוָה אֱלֹהֵינוּ יְהוָה אֶחָד, "Hear, O Israel: The LORD our God is one LORD" (Deut 6:4).</p></details></div>
+<div class="task"><p>2.</p><p class="kline"><span class="ky" dir="rtl">בראשית ברא אלהים את השמים ואת הארץ</span></p><details class="key"><summary>Answer</summary><p class="heb big2">בראשית ברא אלהים את השמים ואת הארץ</p><p>בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ, "In the beginning God created the heaven and the earth" (Gen 1:1).</p></details></div>
+<div class="task"><p>3.</p><p class="kline"><span class="ky" dir="rtl">אהבת לרעך כמוך</span></p><details class="key"><summary>Answer</summary><p class="heb big2">אהבת לרעך כמוך</p><p>וְאָהַבְתָּ לְרֵעֲךָ כָּמוֹךָ (the first word without its ו), "thou shalt love thy neighbour as thyself" (Lev 19:18).</p></details></div>
+    </div>
+  </div>
+
+  <div class="card" id="wr-more"><h3>Other Hebrew scripts you will meet</h3>
+    <ul>
+      <li><b>STaM script</b> (<span class="heb">סְתָ״ם</span>, from <i>sifrei Torah, tefillin, mezuzot</i>): the formal hand a trained scribe (<span class="heb">סוֹפֵר</span>) uses for Torah scrolls, written with a quill on parchment. Seven letters, <span class="heb">שעטנז ג״ץ</span>, get small crowns called <i>tagin</i>.</li>
+      <li><b>Rashi script</b>: a semi-cursive typeface used for centuries to print commentaries, especially Rashi's. It is named after him, though he did not write in it. If you open a rabbinic Bible (<i>Mikraot Gedolot</i>), the commentaries around the text are printed in it.</li>
+      <li><b>Paleo-Hebrew</b>: the older script of the kings and prophets. See <a href="#scripts">Ancient Hebrew scripts</a>.</li>
+    </ul>
+  </div>
+</section>
+<script>(()=>{const $=id=>document.getElementById(id);$('wrchips').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b)$(b.dataset.j).scrollIntoView({behavior:'smooth',block:'start'})});
+const A="אבגדהוזחטיכךלמםנןסעפףצץקרשת".split('');let r=0,ok=0,cur='',lock=false;
+const pick=()=>A[Math.floor(Math.random()*A.length)];
+function round(){if(r>=20){$('wqL').textContent='';$('wqO').innerHTML='';$('wqS').textContent='Done: '+ok+' of 20 right.';return}
+lock=false;let c=pick();while(c===cur)c=pick();cur=c;const o=new Set([c]);while(o.size<4)o.add(pick());
+$('wqL').textContent=c;$('wqO').innerHTML=[...o].sort(()=>Math.random()-.5).map(x=>'<button type="button" data-a="'+x+'">'+x+'</button>').join('');$('wqS').textContent='Round '+(r+1)+' of 20 · '+ok+' right'}
+$('wqO').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||lock)return;lock=true;const good=b.dataset.a===cur;if(good)ok++;b.classList.add(good?'right':'wrong');
+if(!good)$('wqO').querySelector('[data-a="'+cur+'"]').classList.add('right');r++;setTimeout(round,good?600:1300)});
+$('wqN').onclick=()=>{r=0;ok=0;round()};round()})()</script>
+
+<style>
 .phn{font-family:"Noto Sans Phoenician",var(--ui);unicode-bidi:isolate}
 .phn.big{font-size:30px;line-height:1.4}
 .sc td.pg .phn{font-size:38px;color:var(--blue);line-height:1.2}
@@ -342,7 +460,7 @@ details.key summary{cursor:pointer;color:var(--blue);font-weight:700;font-size:1
 .sc ul li{margin:5px 0}
 </style>
 <section data-view="scripts" class="wrap sc" hidden>
-  <nav class="subnav" aria-label="Languages"><a href="#weeks">Hebrew weeks</a><a href="#scripts">Ancient scripts</a><a href="#aramaic">Aramaic weeks</a><a href="#greek">Greek weeks</a><a href="#grammar">Grammar reference</a><a href="#verses">Verses</a><a href="#roadmap">Roadmap</a></nav>
+  <nav class="subnav" aria-label="Languages"><a href="#weeks">Hebrew weeks</a><a href="#writing">Writing Hebrew</a><a href="#scripts">Ancient scripts</a><a href="#aramaic">Aramaic weeks</a><a href="#greek">Greek weeks</a><a href="#grammar">Grammar reference</a><a href="#verses">Verses</a><a href="#roadmap">Roadmap</a></nav>
   <div class="vhead"><h2>Ancient Hebrew scripts</h2><p class="muted">Before the square letters: where the alphabet was born, the Old Hebrew script the kings and prophets wrote in, the inscriptions that survive, and why Hebrew is now written in Aramaic letters.</p></div>
   <div class="chips" id="scchips"><button type="button" data-j="sc-journey">A letter's journey</button><button type="button" data-j="sc-origins">Origins</button><button type="button" data-j="sc-phoen">Phoenician</button><button type="button" data-j="sc-paleo">Paleo-Hebrew</button><button type="button" data-j="sc-chart">Letter chart</button><button type="button" data-j="sc-ins">Inscriptions</button><button type="button" data-j="sc-late">After the exile</button><button type="button" data-j="sc-square">The square script</button><button type="button" data-j="sc-read">Try reading it</button></div>
 
@@ -496,7 +614,7 @@ details.key summary{cursor:pointer;color:var(--blue);font-weight:700;font-size:1
 <script>document.getElementById('scchips').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b)document.getElementById(b.dataset.j).scrollIntoView({behavior:'smooth',block:'start'})})</script>
 
 <section data-view="verses" class="wrap" hidden>
-  <nav class="subnav" aria-label="Languages"><a href="#weeks">Hebrew weeks</a><a href="#scripts">Ancient scripts</a><a href="#aramaic">Aramaic weeks</a><a href="#greek">Greek weeks</a><a href="#grammar">Grammar reference</a><a href="#verses">Verses</a><a href="#roadmap">Roadmap</a></nav>
+  <nav class="subnav" aria-label="Languages"><a href="#weeks">Hebrew weeks</a><a href="#writing">Writing Hebrew</a><a href="#scripts">Ancient scripts</a><a href="#aramaic">Aramaic weeks</a><a href="#greek">Greek weeks</a><a href="#grammar">Grammar reference</a><a href="#verses">Verses</a><a href="#roadmap">Roadmap</a></nav>
   <div class="vhead"><h2>Verses read</h2><p class="muted">Tap a word to see its gloss. Try to read the whole verse first.</p>
   <div class="tools"><button class="btn" id="showall" type="button">Show all glosses</button><button class="btn" id="hideall" type="button">Hide all</button></div></div>
   <div id="verselist"></div>
@@ -559,7 +677,7 @@ summary{cursor:pointer;font-weight:700;min-height:32px}
 .ck input:checked + span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
 </style>
 <section data-view="roadmap" class="wrap" hidden>
-  <nav class="subnav" aria-label="Languages"><a href="#weeks">Hebrew weeks</a><a href="#scripts">Ancient scripts</a><a href="#aramaic">Aramaic weeks</a><a href="#greek">Greek weeks</a><a href="#grammar">Grammar reference</a><a href="#verses">Verses</a><a href="#roadmap">Roadmap</a></nav>
+  <nav class="subnav" aria-label="Languages"><a href="#weeks">Hebrew weeks</a><a href="#writing">Writing Hebrew</a><a href="#scripts">Ancient scripts</a><a href="#aramaic">Aramaic weeks</a><a href="#greek">Greek weeks</a><a href="#grammar">Grammar reference</a><a href="#verses">Verses</a><a href="#roadmap">Roadmap</a></nav>
   <div class="vhead"><h2>Roadmap</h2><p class="muted">Hebrew first, then Aramaic, then Greek. Restarted from zero on 8 Dec 2026; the first pass reached chapter 12. Check-offs save in this browser.</p></div>
   <p class="small muted pubonly" id="pubprog"></p>
   <div id="roadmap"></div>
@@ -728,7 +846,7 @@ function route(){const h=location.hash.slice(1);if(h==='journal'){location.repla
   if(name==='weeks')showWeek(isG?(gwm?+gwm[1]:0):isA?(awm?+awm[1]:0):(wkm?+wkm[1]:0),isG?'g':isA?'a':'h');
   if(name==='course')openCourse(cp||curPage||'course-home');
   views.forEach(v=>v.hidden=v.dataset.view!==name);
-  const grp={weeks:'lang',scripts:'lang',grammar:'lang',verses:'lang',roadmap:'lang','deep-dives':'articles'}[name]||name;
+  const grp={weeks:'lang',writing:'lang',scripts:'lang',grammar:'lang',verses:'lang',roadmap:'lang','deep-dives':'articles'}[name]||name;
   document.querySelectorAll('#tabs a[data-g]').forEach(a=>{if(a.dataset.g===grp)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   document.querySelectorAll('.subnav a').forEach(a=>{if(a.getAttribute('href')==='#'+(isG?'greek':isA?'aramaic':name))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   window.scrollTo(0,0);if(name==='home')drawJourney()}
