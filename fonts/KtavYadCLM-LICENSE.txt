@@ -1,0 +1,11 @@
+Ktav Yad CLM
+Copyright (c) 2002-2013 Maxim Iorsh (iorsh@users.sourceforge.net), Culmus project.
+https://culmus.sourceforge.io/
+
+This font is free software; you can redistribute it and/or modify it under the terms of the
+GNU General Public License as published by the Free Software Foundation; version 2.
+It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the
+implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+License for more details: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+
+KtavYadCLM.woff here is converted unchanged from KtavYadCLM-MediumItalic (Type 1, Debian culmus-fancy 0.133) with FontForge.

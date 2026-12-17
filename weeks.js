@@ -32,6 +32,7 @@ grammar:`
 <tr><td class="h">ת</td><td>Tav</td><td>t</td><td>t</td></tr>
 </tbody></table>
 <p class="small muted">Sin and shin count as one letter in the alphabet. The second column of shapes (ך ם ן ף ץ) are final forms.</p>
+<p class="small muted">To learn to write them by hand, in print and in cursive, see <a href="#writing">Writing Hebrew</a>. These "square" letters are not the oldest Hebrew script. Before the exile, Hebrew was written in Paleo-Hebrew letters; see <a href="#scripts">Ancient Hebrew scripts</a>.</p>
 
 <h4>Five final forms</h4>
 <p>Five letters change shape at the end of a word: <b>כ → ך</b>, <b>מ → ם</b>, <b>נ → ן</b>, <b>פ → ף</b>, <b>צ → ץ</b>. Same letter, same sound, different shape. Four of them drop below the line; final mem is a closed box. Compare <b>מֶלֶךְ</b> "king": the כ at the end is written ך.</p>
@@ -2922,6 +2923,7 @@ grammar:`
 <h4>From scroll to printed page</h4>
 <ul>
 <li>The books were first written in Hebrew <b>consonants only</b>. Readers knew the vowels by tradition.</li>
+<li>Before the exile they were written in the <b>Paleo-Hebrew</b> script; after it, Jews adopted the Aramaic "square" script still used today (see <a href="#scripts">Ancient Hebrew scripts</a>).</li>
 <li>The <b>Dead Sea Scrolls</b> (copied about 250 BC to AD 68, found from 1947 on) include parts of every book of the Hebrew Bible except Esther. The Great Isaiah Scroll is a complete Isaiah more than a thousand years older than the next-oldest copy, and it is very close to the later text.</li>
 <li>The <b>Septuagint</b> (LXX) is the Greek translation, begun with the Torah in the 3rd century BC. The New Testament writers often quote it.</li>
 <li>The <b>Masoretes</b> (about AD 600–1000, mainly in Tiberias, Galilee) added the vowel points, the accents (Week 49), and notes in the margins called the <b>Masorah</b>. Their name comes from <b>מָסֹרֶת</b>, "tradition."</li>
