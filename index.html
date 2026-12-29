@@ -36,6 +36,7 @@ button{font:inherit;color:inherit}
 <script src="aramaic.js"></script>
 <script src="greek.js"></script>
 <script src="grammar-cards.js"></script>
+<script src="translit.js"></script>
 <script src="journal-seed.js"></script>
 <script src="progress.js"></script>
 </head>
@@ -753,6 +754,7 @@ input,select{font:16px var(--ui);color:var(--ink);background:var(--bg);border:1p
 .fc .f{font-size:clamp(30px,8vw,56px);line-height:1.35;display:block}
 .fc .f.heb{font-family:var(--heb)}
 .fc .f.fs{font-size:clamp(20px,4.5vw,30px)}
+.fc .tl{display:block;font-size:17px;color:var(--muted);margin-top:2px}.vtab .tl{display:block;font-size:13px;color:var(--muted);font-family:var(--ui,inherit)}
 .gcards summary{cursor:pointer;font-weight:700;margin:6px 0}.gcards td{font-size:15px;vertical-align:top}
 .fc .bk{margin-top:12px;font-family:var(--display);font-size:22px}
 .fc .nt{color:var(--muted);font-size:15px;margin-top:6px}
@@ -770,7 +772,7 @@ input,select{font:16px var(--ui);color:var(--ink);background:var(--bg);border:1p
     <div class="fbar" id="fbar"></div>
   </div>
   <div id="decks"></div>
-  <details class="card"><summary>How to import into Anki</summary><p>In Anki (desktop 2.1.55 or newer), choose <b>File → Import</b> and pick the downloaded .txt file. The note types, the deck name and the tags are set by the file: words and form tables use "Basic (and reversed card)", rules and verses from the lessons use "Basic". Before pressing Import, set <b>Match scope</b> to <b>Note type and deck</b>: many words appear in more than one deck, and with the default setting Anki would merge them instead of adding them to each deck. Each chapter lands in its own subdeck under "Scripture &amp; Languages." On AnkiMobile or AnkiDroid, open the file from your Files app.</p></details>
+  <details class="card"><summary>How to import into Anki</summary><p>In Anki (desktop 2.1.55 or newer), choose <b>File → Import</b> and pick the downloaded .txt file. The note types, the deck name and the tags are set by the file: words and form tables use "Basic (and reversed card)", rules and verses from the lessons use "Basic". Before pressing Import, set <b>Match scope</b> to <b>Note type and deck</b>: many words appear in more than one deck, and with the default setting Anki would merge them instead of adding them to each deck. Each chapter lands in its own subdeck under "Scripture &amp; Languages." Hebrew and Aramaic cards show the transliteration under the Hebrew, never on the English side, and a small mark ( ֫ ) over the stressed syllable when the stress is not on the last one, as in מֶ֫לֶךְ <i>mélekh</i>. If you imported these decks before December 29, 2026, delete the old Scripture &amp; Languages decks first: the Hebrew sides changed, so Anki would add them as new cards. On AnkiMobile or AnkiDroid, open the file from your Files app.</p></details>
 </section>
 </main>
 
@@ -986,6 +988,10 @@ const HEB=/[֐-׿]/,GRK=/[Ͱ-Ͽ]/,PHN=/[\u{10900}-\u{1091F}]/u;
 const WK=window.WEEKS||[];
 const AW=window.ARAM_WEEKS||[];const GW=window.GREEK_WEEKS||[];
 const GC=id=>(window.GCARDS||{})[id]||[];
+/* Hebrew/Aramaic fronts: stress mark (֫ on words not stressed on the last syllable) and transliteration, shown on the Hebrew side.
+   Left off the alphabet, vowel and syllable drills (bbh01–03) and the lesson cards of Hebrew weeks 1–3 and Aramaic week 1, where the sound is the answer. */
+const TRM=window.TRANSLIT||{};
+function trx(c,id){if(!c||!TRM[c[0]]||/^bbh0[1-3]$/.test(id||''))return null;if(c[3]&&/^(w0[1-3]|a01)$/.test(id||''))return null;const r=TRM[c[0]];return [r[0]||c[0],r[1]]}
 const DK=WK.map(w=>({id:'w'+String(w.n).padStart(2,'0'),g:'Hebrew weekly vocabulary',name:'Week '+String(w.n).padStart(2,'0')+' · '+w.title,cards:w.vocab.concat(GC('w'+String(w.n).padStart(2,'0')))})).concat(AW.map(w=>({id:'a'+String(w.n).padStart(2,'0'),g:'Aramaic weekly vocabulary',name:'Aramaic week '+String(w.n).padStart(2,'0')+' · '+w.title,cards:w.vocab.concat(GC('a'+String(w.n).padStart(2,'0')))}))).concat(GW.map(w=>({id:'g'+String(w.n).padStart(2,'0'),g:'Greek weekly vocabulary',name:'Greek week '+String(w.n).padStart(2,'0')+' · '+w.title,cards:w.vocab.concat(GC('g'+String(w.n).padStart(2,'0')))}))).concat(window.DECKS||[]);let known=store.get('sl-known',{});
 const wrapHeb=s=>esc(s).replace(/([֐-׿][֐-׿\s־׳״'·]*[֐-׿]|[֐-׿])/g,'<span class="h2" dir="rtl">$1</span>');
 const ABC=['bbh01','bbh02','paleo','grk1','grk2'];
@@ -995,7 +1001,7 @@ renderDecks();
 const clean=s=>String(s).replace(/[\t\r\n]+/g,' ');
 /* lesson cards: c[3] 'g' = rule (front to back), 'gr' = form (both ways), 'v' = verse quoted in the lesson (front to back) */
 const NT2='Basic (and reversed card)',NT1='Basic';
-function ankiRow(c,d,all){const big=(HEB.test(c[0])||PHN.test(c[0]))&&!/[A-Za-z0-9]/.test(c[0]);const front=big?`<div dir="rtl" style="font-size:2em">${esc(clean(c[0]))}</div>`:HEB.test(c[0])?`<div dir="auto">${esc(clean(c[0]))}</div>`:esc(clean(c[0]));
+function ankiRow(c,d,all){const big=(HEB.test(c[0])||PHN.test(c[0]))&&!/[A-Za-z0-9]/.test(c[0]);const tr=big?trx(c,d.id):null;const front=tr?`<div dir="rtl" style="font-size:2em">${esc(clean(tr[0]))}</div><div style="color:#777">${esc(tr[1])}</div>`:big?`<div dir="rtl" style="font-size:2em">${esc(clean(c[0]))}</div>`:HEB.test(c[0])?`<div dir="auto">${esc(clean(c[0]))}</div>`:esc(clean(c[0]));
   const back=esc(clean(c[1]))+(c[2]?`<br><small style="color:#777">${esc(clean(c[2]))}</small>`:'');
   const tag='SL '+d.id+' '+d.g.replace(/\s+/g,'_')+(c[3]==='v'?' lesson_verse':c[3]?' lesson_grammar':'');return [front,back,tag,c[3]==='g'||c[3]==='v'?NT1:NT2].concat(all?['Scripture & Languages::'+d.name.replace(/::/g,' ')]:[]).join('\t')}
 function ankiFile(ds){const all=ds.length>1;const h=['#separator:tab','#html:true','#tags column:3','#notetype column:4'];
@@ -1011,11 +1017,11 @@ $('decks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   if(b.dataset.study)startDeck(b.dataset.study)});
 function startDeck(id){const d=DK.find(x=>x.id===id);const q=d.cards.map((c,i)=>i).sort(()=>Math.random()-.5);
   q.sort((a,b)=>(known[id+':'+a]?1:0)-(known[id+':'+b]?1:0));FS={d,q,flip:false,done:0};$('study').hidden=false;$('sname').textContent=d.name;drawCard();$('study').scrollIntoView({behavior:'smooth',block:'start'})}
-function face(s,big,small){const cls=(HEB.test(s)?'f heb':'f')+(small?' fs':'');return big?`<span class="${cls}" ${HEB.test(s)?'dir="rtl"':''}>${esc(s)}</span>`:wrapHeb(s)}
+function face(s,big,small,tr){const cls=(HEB.test(s)?'f heb':'f')+(small?' fs':'');if(tr)s=tr[0];return big?`<span class="${cls}" ${HEB.test(s)?'dir="rtl"':''}>${esc(s)}</span>${tr?`<span class="tl">${esc(tr[1])}</span>`:''}`:wrapHeb(s)}
 function drawCard(){if(!FS)return;const {d,q}=FS;
   if(!q.length){$('fc').innerHTML=`<span class="bk">Deck done. ${FS.done} cards marked known this round.</span><div class="nt">Tap to go again.</div>`;$('fbar').innerHTML='';$('sprog').textContent='';return}
-  const c=d.cards[q[0]];const [a,b]=rev?[c[1],c[0]]:[c[0],c[1]];
-  $('fc').innerHTML=(rev?`<span class="bk" style="font-size:26px">${wrapHeb(a)}</span>`:face(a,true,c[3]&&a.length>14))+(FS.flip?`<div class="bk">${rev?face(b,true,c[3]&&b.length>14):wrapHeb(b)}</div>${c[2]?`<div class="nt">${wrapHeb(c[2])}</div>`:''}`:'<div class="nt">Tap to reveal</div>');
+  const c=d.cards[q[0]];const [a,b]=rev?[c[1],c[0]]:[c[0],c[1]];const tr=trx(c,d.id);
+  $('fc').innerHTML=(rev?`<span class="bk" style="font-size:26px">${wrapHeb(a)}</span>`:face(a,true,c[3]&&a.length>14,tr))+(FS.flip?`<div class="bk">${rev?face(b,true,c[3]&&b.length>14,tr):wrapHeb(b)}</div>${c[2]?`<div class="nt">${wrapHeb(c[2])}</div>`:''}`:'<div class="nt">Tap to reveal</div>');
   $('fbar').innerHTML=FS.flip?'<button class="btn" type="button" data-r="0">Again</button><button class="btn pri" type="button" data-r="1">Got it</button>':'';
   $('sprog').textContent=`${q.length} left · ${d.cards.filter((_,i)=>known[d.id+':'+i]).length} of ${d.cards.length} known overall`}
 $('fc').onclick=()=>{if(!FS)return;if(!FS.q.length){startDeck(FS.d.id);return}if(!FS.flip){FS.flip=true;drawCard()}};
@@ -1060,9 +1066,9 @@ function wkPage(n){const w=T.L.find(x=>x.n===n);if(!w)return false;const s=T.st[
     <p class="small muted">${intro}</p>
     ${tot?`<p class="small">This week's Anki deck has <b>${tot} cards</b>: ${parts}. ${gcs.length?'The lesson cards cover everything else the lesson teaches: the forms, endings and paradigms, the rules and grammar terms, and the verses it quotes.':''}</p>
     <div class="tools"><button class="btn pri" type="button" data-wa="anki">Download for Anki</button><button class="btn" type="button" data-wa="study">Study here</button></div><p class="small muted" id="wkmsg" aria-live="polite"></p>`:''}
-    ${nv?`<table class="vtab"><thead><tr><th style="text-align:${T===TRK.g?'left':'right'}">${T.lang}</th><th>Meaning</th><th>Notes</th></tr></thead><tbody>${w.vocab.map(([h,g,nt])=>`<tr><td class="${T===TRK.g?'g':'h'}">${esc(h)}</td><td>${esc(g)}</td><td class="n">${hebHTML(esc(nt||''))}</td></tr>`).join('')}</tbody></table>`:''}
-    ${gcs.length?`<details class="gcards"><summary>The ${gcs.length} cards from the lesson</summary><table class="vtab"><thead><tr><th>Front</th><th>Back</th><th>Notes</th></tr></thead><tbody>${gcs.map(([f,b,nt])=>`<tr><td>${hebHTML(esc(f))}</td><td>${hebHTML(esc(b))}</td><td class="n">${hebHTML(esc(nt||''))}</td></tr>`).join('')}</tbody></table></details>`:''}
-    ${tot?`<p class="small muted">The file imports into Anki in a deck called <i>${deckName}</i>. Words and form tables are studied in both directions; rules and verses from front to back. In Anki choose File → Import and pick the file.</p>`:''}</div>`})()}
+    ${nv?`<table class="vtab"><thead><tr><th style="text-align:${T===TRK.g?'left':'right'}">${T.lang}</th><th>Meaning</th><th>Notes</th></tr></thead><tbody>${w.vocab.map(([h,g,nt])=>{const tr=T===TRK.g?null:trx([h],did);return `<tr><td class="${T===TRK.g?'g':'h'}">${esc(tr?tr[0]:h)}${tr?`<span class="tl">${esc(tr[1])}</span>`:''}</td><td>${esc(g)}</td><td class="n">${hebHTML(esc(nt||''))}</td></tr>`}).join('')}</tbody></table>`:''}
+    ${gcs.length?`<details class="gcards"><summary>The ${gcs.length} cards from the lesson</summary><table class="vtab"><thead><tr><th>Front</th><th>Back</th><th>Notes</th></tr></thead><tbody>${gcs.map(c=>{const [f,b,nt]=c,tr=!/[A-Za-z0-9]/.test(f)?trx(c,did):null;return `<tr><td>${hebHTML(esc(tr?tr[0]:f))}${tr?`<span class="tl">${esc(tr[1])}</span>`:''}</td><td>${hebHTML(esc(b))}</td><td class="n">${hebHTML(esc(nt||''))}</td></tr>`}).join('')}</tbody></table></details>`:''}
+    ${tot?`<p class="small muted">The file imports into Anki in a deck called <i>${deckName}</i>. Words and form tables are studied in both directions; rules and verses from front to back. Hebrew sides show the transliteration and, when the stress is not on the last syllable, a stress mark ( ֫ ). In Anki choose File → Import and pick the file.</p>`:''}</div>`})()}
   <div class="card"><h3><span class="secn">3</span>Homework</h3><p class="small muted">Do the tasks in order. Try each one before opening its answer key, and tick it off when you're done.</p>
     ${w.hw.map(([t,b,k],i)=>`<div class="task"><label class="ck"><input type="checkbox" data-t="${i}" ${s.t&&s.t[i]?'checked':''}><span>${i+1}. ${hebHTML(esc(t))}</span></label><div class="tb">${hebHTML(b)}${k?`<details class="key"><summary>Answer key</summary>${hebHTML(k)}</details>`:''}</div></div>`).join('')}</div>
   <div class="card"><h3><span class="secn">4</span>Finish the week</h3><p>You're ready for the next week when you can do this without notes: <b>${hebHTML(esc(w.goal.charAt(0).toLowerCase()+w.goal.slice(1)))}</b> And when you know about nine of every ten words in the deck.</p>
